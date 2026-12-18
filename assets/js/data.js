@@ -163,17 +163,33 @@ const SHOES = [
     desc: 'رملي هادي، أفتح من الأبيض وشوية أدفأ. بيتبهدل أقل من الأبيض في الشارع.' }
 ];
 
-/* خلفية شاشة الجزمة: من لون الجزمة نفسها (غامق فوق، أفتح تحت) */
-const SHOE_BG = {
-  'sneaker-white': ['#2B2E34', '#474D58', false],
-  'sn-black':      ['#0B0C0F', '#26272E', false],
-  'sn-teal':       ['#0C3F38', '#217467', true],
-  'sn-rust':       ['#6F2A18', '#B2552F', true],
-  'sn-sand':       ['#6D5C44', '#9E8968', false]
+/* ثيم كل لون: الصفحة كلها بتتغير مع اللون — خلفية، نص، ظل، إطار السداسية.
+   bgA/bgB خلفية من فوق لتحت، ink النص، sub النص الهادي، pale الأبيض،
+   gold الذهبي بتاع البراند، sh الظل، disc دواير الألوان، keyInk النص على الأبيض،
+   hexS إطار السداسية، esp الغامق، tip لمعة الحرف، glow الهالة ورا الجزمة. */
+const SHOE_THEME = {
+  'sneaker-white': {bgA:'#2B2E34', bgB:'#474D58', bgDeep:'#17191D', glow:'#A6AFBD', ink:'#F7F5F0', sub:'#B9BEC8',
+                    esp:'#101215', gold:'#F3D26D', tip:'#F3D26D', pale:'#FFFFFF', sh:'#090B0E',
+                    disc:'#EFECE5', keyInk:'#16181C', hexS:'#F3D26D', season:false},
+  'sn-black':      {bgA:'#0B0C0F', bgB:'#26272E', bgDeep:'#000000', glow:'#4C515C', ink:'#F4F2EE', sub:'#A8A8AF',
+                    esp:'#000000', gold:'#F3D26D', tip:'#F3D26D', pale:'#FFFFFF', sh:'#000000',
+                    disc:'#E9E6DF', keyInk:'#0B0C0F', hexS:'#F3D26D', season:false},
+  'sn-teal':       {bgA:'#0C3F38', bgB:'#217467', bgDeep:'#05211D', glow:'#46B39C', ink:'#EFFAF6', sub:'#A6CEC5',
+                    esp:'#05211D', gold:'#F3D26D', tip:'#8FE8D3', pale:'#FFFFFF', sh:'#03150F',
+                    disc:'#E6F0EC', keyInk:'#05211D', hexS:'#F3D26D', season:true},
+  'sn-rust':       {bgA:'#6F2A18', bgB:'#B2552F', bgDeep:'#3E160C', glow:'#DE9463', ink:'#FFF4EC', sub:'#E3B7A3',
+                    esp:'#3E160C', gold:'#F3D26D', tip:'#FFC491', pale:'#FFFFFF', sh:'#280C05',
+                    disc:'#F6EAE3', keyInk:'#3E160C', hexS:'#F3D26D', season:true},
+  'sn-sand':       {bgA:'#6D5C44', bgB:'#9E8968', bgDeep:'#3B3125', glow:'#D3C09C', ink:'#FCF7EE', sub:'#DDD0B7',
+                    esp:'#3B3125', gold:'#F3D26D', tip:'#EFDFBB', pale:'#FFFFFF', sh:'#221B12',
+                    disc:'#F6F0E5', keyInk:'#3B3125', hexS:'#F3D26D', season:false}
 };
 SHOES.forEach(function (s) {
-  var b = SHOE_BG[s.id] || ['#1F2E5B', '#3B4689', false];
-  s.b1 = b[0]; s.b2 = b[1]; s.season = b[2];
+  var t = SHOE_THEME[s.id] || SHOE_THEME['sneaker-white'];
+  s.theme = t; s.b1 = t.bgA; s.b2 = t.bgB; s.season = t.season;
+  var f = 'assets/img/' + s.id.replace('sneaker-', 'sn-');
+  s.hero = f + '-hero.webp';
+  s.thumb = f + '-th.webp';
 });
 
 /* بيدخلوا المتجر والسلة زي أي قطعة تانية */

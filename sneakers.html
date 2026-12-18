@@ -3,88 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B2E34">
 <title>سنيكرز — خيط</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/pages.css">
-<link rel="stylesheet" href="assets/css/sneakers.css?v=2">
+<link rel="stylesheet" href="assets/css/fonts.css?v=1">
+<link rel="stylesheet" href="assets/css/pages.css?v=3">
+<link rel="stylesheet" href="assets/css/sneakers.css?v=3">
+<link rel="stylesheet" href="assets/css/stage.css?v=1">
 </head>
-<body>
-<header class="top">
-  <a class="logo" href="index.html">خيط</a>
-  <nav>
-    <a href="index.html">الرئيسية</a>
-    <a href="shop.html">المتجر</a>
-    <a href="sneakers.html" class="on">سنيكرز</a>
-    <a href="about.html">الحكاية</a>
-    <span class="bag"><svg width="19" height="21" viewBox="0 0 24 26" fill="none" stroke="#111" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><span id="count">0</span></span>
-  </nav>
-</header>
-<main>
-<div class="wrap">
-  <div class="ph"><small>القسم</small><h1>السنيكرز</h1>
-    <p>سنيكرز واحد بخمس نسخ لون: أبيض، أسود، تركواز، طوب، ورملي. جلد طبيعي ونعل فوم، ومن غير أي لوجو. كل لون ليه صفحته.</p></div>
-</div>
-<div class="sklist" id="list"></div>
-</main>
-<footer class="foot"><div class="wrap">
-  <div class="cols">
-    <div><div style="font-weight:800;font-size:15px;color:#111">خيط</div>
-      <p style="margin-top:8px;max-width:34ch">قطع أساسية بعدد محدود، بتتعمل في مصر. الكولكشن الأول: تيشيرتات، بناطيل واسعة، وسنيكرز.</p></div>
-    <div><h4>الموقع</h4><ul><li><a href="shop.html">المتجر</a></li><li><a href="sneakers.html">سنيكرز</a></li><li><a href="index.html">اللوكات</a></li><li><a href="about.html">الحكاية</a></li><li><a href="bag.html">السلة</a></li></ul></div>
-    <div><h4>الطلب</h4><ul><li style="color:#9a9a9a">رقم الواتساب لسه ما اتحددش</li><li><a href="bag.html">إتمام الطلب</a></li></ul></div>
+<body class="stagebody">
+<main class="stage pre" id="stage">
+  <div class="si">
+
+    <div class="sitop">
+      <div class="sibrand">
+        <a class="silogo" href="index.html">خيط</a>
+        <span class="simark">Sneakers</span>
+      </div>
+      <div class="sinav">
+        <a class="sibtn" href="shop.html" aria-label="رجوع للمتجر"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></a>
+        <a class="sibtn" id="bag" href="bag.html" aria-label="السلة"><svg width="19" height="21" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><em class="sibadge" id="badge">٠</em></a>
+      </div>
+    </div>
+
+    <div class="siprod">
+      <span class="sinhex"><svg class="hx" width="50" height="56" viewBox="0 0 34 38" preserveAspectRatio="none"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10" fill="#fff" stroke="var(--hexS)" stroke-width="2.4"/></svg><span class="mask"><span id="num">٠١</span></span></span>
+      <div class="sinm">
+        <h1 class="mask"><span id="mname">أوريجن</span></h1>
+        <small class="mask"><span id="sub">أساسي · أبيض</span></small>
+      </div>
+    </div>
+
+    <div class="sichips">
+      <span class="sichip"><span class="hexw"><svg class="hx" width="32" height="36" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15.5c3.4-3.6 8-5.2 12-3.6 2.6 1 4 2.3 6 5.6"/><path d="M3 19h18"/></svg></span><span><b>نعل فوم</b><i>توسيد</i></span></span>
+      <span class="sichip"><span class="hexw"><svg class="hx" width="32" height="36" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.4 2.6"><circle cx="12" cy="12" r="7.2"/></svg></span><span><b>جلد طبيعي</b><i>وش</i></span></span>
+      <span class="sichip"><span class="hexw"><svg class="hx" width="32" height="36" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 5.5l11 4.2-11 4.3 11 4.2"/></svg></span><span><b>رباط قطني</b><i>إيكو</i></span></span>
+    </div>
+
+    <div class="sihero">
+      <div class="sighost" id="ghost" aria-hidden="true"></div>
+      <div class="sishadow" id="shadow"></div>
+      <div class="sishoe"><div class="sifloat" id="float"></div></div>
+    </div>
+
+    <div class="sisel">
+      <button class="siarw" id="prev" type="button" aria-label="اللون اللي قبله"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="sirail"><div class="sitrack" id="track"><span class="sipill" id="pill"></span></div></div>
+      <button class="siarw" id="next" type="button" aria-label="اللون اللي بعده"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </div>
+
+    <p class="sidesc" id="desc">النسخة البيضا اللي الموديلز لابسينها في اللوكات. جلد طبيعي، نعل فوم، ومن غير أي لوجو.</p>
+
+    <div class="siprice">
+      <span class="sihexbox"><svg class="hx" width="26" height="30" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg><svg class="box" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3.2l7 3.9v9.8l-7 3.9-7-3.9V7.1z"/><path d="M5 7.1l7 3.9 7-3.9M12 11v9.8"/></svg></span>
+      <span class="sipill2"><span>السعر عند الطلب</span></span>
+      <span class="siship"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 6h11v10H2zM13 9h5l3 3.2V16h-8z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>الشحن على الواتساب</span>
+    </div>
+
+    <div class="siacts">
+      <button class="siack" id="guide" type="button"><i>X</i>دليل المقاسات</button>
+      <a class="siack" id="more" href="sneaker.html?id=sneaker-white"><i>Y</i>تفاصيل الجزمة</a>
+      <button class="siadd" id="add" type="button">ضيف للسلة<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 5l7 7-7 7"/></svg></button>
+    </div>
+
   </div>
-  <div class="bt"><span>© <span id="yr">2026</span> خيط</span><span>CAIRO · EGYPT</span></div>
-</div></footer>
-<script src="assets/js/data.js?v=2"></script>
-<script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-var BAGKEY='khet-bag-v1';
-function bagGet(){try{return JSON.parse(localStorage.getItem(BAGKEY)||'[]')}catch(e){return []}}
-function bagCount(){return bagGet().reduce(function(n,l){return n+l.qty},0)}
-document.getElementById('count').textContent=bagCount();
-function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+</main>
 
-var HEX='<svg class="hx" width="34" height="38" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg>';
-function ic(k){
-  if(k==='sole')return '<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15.5c3.4-3.6 8-5.2 12-3.6 2.6 1 4 2.3 6 5.6"/><path d="M3 19h18"/></svg>';
-  if(k==='upper')return '<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.4 2.6"><circle cx="12" cy="12" r="7.2"/></svg>';
-  return '<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 5.5l11 4.2-11 4.3 11 4.2"/></svg>';
-}
-function chips(){
-  return SHOE_SPECS.map(function(s){
-    return '<span class="skchip"><span class="hexw">'+HEX+ic(s.icon)+'</span><span class="sctx"><b>'+s.t+'</b><i>'+s.s+'</i></span></span>';
-  }).join('');
-}
-function dots(sel){
-  return SHOES.map(function(s){
-    return '<span class="dot'+(s.season?' season':'')+(s.id===sel?' on':'')+'"><img src="'+s.shots[1]+'" alt=""></span>';
-  }).join('');
-}
+<div class="sheet" id="sheet">
+  <div class="scrim" data-close></div>
+  <div class="card">
+    <button class="x" data-close aria-label="قفل">✕</button>
+    <div id="sheetbody"></div>
+  </div>
+</div>
+<div class="sktoast" id="toast"></div>
 
-document.getElementById('list').innerHTML=SHOES.map(function(s,i){
-  return '<a class="skcard2" href="sneaker.html?id='+s.id+'" style="--b1:'+s.b1+';--b2:'+s.b2+'">'+
-    '<div class="skid"><span class="sknum"><svg class="hx" width="34" height="38" viewBox="0 0 34 38" preserveAspectRatio="none"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10" fill="#fff" stroke="#F3D26D" stroke-width="2.6"/></svg><b>'+ar(i+1)+'</b></span>'+
-      '<div class="sknm"><b>'+s.name+'</b><small>'+s.sub+'</small></div></div>'+
-    '<div class="skchips">'+chips()+'</div>'+
-    '<div class="skstage"><span class="skghost"><b>'+s.latin+'</b></span><img src="'+s.shots[1]+'" alt="سنيكرز '+s.name+'"></div>'+
-    '<div class="skpick"><div class="skdots">'+dots(s.id)+'</div></div>'+
-    '<div class="skprice"><span class="pill">السعر عند الطلب</span></div>'+
-  '</a>';
-}).join('');
-
-function fitGhosts(){
-  [].forEach.call(document.querySelectorAll('.skcard2'),function(c){
-    var st=c.querySelector('.skstage'), g=c.querySelector('.skghost b'), im=c.querySelector('.skstage img');
-    if(!st||!g)return;
-    g.style.fontSize='100px';
-    var w=g.getBoundingClientRect().width||1;
-    var cap=(im.getBoundingClientRect().height||200)*0.46;
-    var fs=Math.min(cap,Math.max(32,100*(st.clientWidth*1.45)/w));
-    g.style.fontSize=fs.toFixed(1)+'px';
-  });
-}
-fitGhosts();
-window.addEventListener('resize',fitGhosts);
-</script>
+<script src="assets/js/data.js?v=3"></script>
+<script src="assets/js/stage.js?v=1"></script>
 </body>
 </html>
