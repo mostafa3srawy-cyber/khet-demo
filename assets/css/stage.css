@@ -41,7 +41,7 @@ body.stagebody{overflow:hidden;background:var(--bgA);font-family:'Almarai',Helve
       color-mix(in oklab, var(--bgA) 55%, var(--bgB)) 46%, var(--bgB) 66%,
       color-mix(in oklab, var(--bgA) 70%, var(--bgB)) 84%, color-mix(in oklab, var(--bgA) 88%, var(--bgDeep)) 100%)}
 .si{position:relative;z-index:2;width:min(100%, calc(1440 * var(--u)));display:flex;flex-direction:column;
-  padding:calc(12 * var(--u)) calc(16 * var(--u)) calc(14 * var(--u));row-gap:calc(5 * var(--u));min-height:0}
+  padding:calc(12 * var(--u)) max(16px, calc(16 * var(--u))) calc(14 * var(--u));row-gap:calc(5 * var(--u));min-height:0}
 
 /* ===== فوق ===== */
 .sitop{display:flex;align-items:center;justify-content:space-between;flex:none;height:calc(28 * var(--u))}
@@ -70,7 +70,7 @@ body.stagebody{overflow:hidden;background:var(--bgA);font-family:'Almarai',Helve
 .mask>span{display:block}
 
 /* ===== شيبس المواصفات ===== */
-.sichips{display:grid;grid-template-columns:1fr 1fr;gap:calc(4 * var(--u)) calc(10 * var(--u));flex:none;align-self:flex-start;width:100%}
+.sichips{display:grid;grid-template-columns:1fr;gap:calc(5 * var(--u));flex:none;align-self:flex-start;width:auto;max-width:100%}
 .sichip{display:flex;align-items:center;gap:calc(7 * var(--u));min-width:0}
 .hexw{position:relative;width:calc(32 * var(--u));height:calc(36 * var(--u));flex:none;display:grid;place-items:center;color:var(--ink)}
 .hexw svg.hx{position:absolute;inset:0;width:100%;height:100%}
@@ -80,7 +80,7 @@ body.stagebody{overflow:hidden;background:var(--bgA);font-family:'Almarai',Helve
 
 /* ===== الجزمة + الاسم الكبير ===== */
 .sihero{position:relative;flex:1 1 auto;min-height:calc(170 * var(--u));margin:calc(2 * var(--u)) 0;overflow:hidden}
-.sighost{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;white-space:nowrap;
+.sighost{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);display:flex;white-space:nowrap;
   font-weight:800;letter-spacing:-.045em;line-height:.92;color:var(--pale);direction:ltr;pointer-events:none;user-select:none;opacity:.97}
 .sighost .w{display:flex;overflow:hidden;padding:0 .02em .1em;margin-bottom:-.1em}
 .sighost .ch{display:inline-block}
@@ -132,7 +132,7 @@ body.stagebody{overflow:hidden;background:var(--bgA);font-family:'Almarai',Helve
   font-size:max(12px, calc(12.5 * var(--u)));line-height:1.25;color:var(--ink);opacity:.95}
 .siship svg{width:calc(19 * var(--u));height:calc(19 * var(--u));flex:none}
 
-.siacts{display:flex;align-items:center;gap:calc(8 * var(--u));flex:none;margin-top:calc(2 * var(--u))}
+.siacts{display:flex;align-items:center;gap:calc(15 * var(--u));flex:none;margin-top:calc(2 * var(--u));padding:0 calc(2 * var(--u))}
 .siack{display:flex;align-items:center;gap:calc(5 * var(--u));font-size:max(10px, calc(11 * var(--u)));font-weight:700;color:var(--ink);flex:none;line-height:1.2}
 .siack i{font-style:normal;width:calc(22 * var(--u));height:calc(22 * var(--u));border-radius:50%;background:var(--pale);color:var(--keyInk);
   display:grid;place-items:center;font-size:max(9px, calc(10 * var(--u)));font-weight:800;flex:none}
@@ -162,8 +162,8 @@ body.stagebody{overflow:hidden;background:var(--bgA);font-family:'Almarai',Helve
   .sitop{height:calc(34 * var(--u))}
   /* بلوك المنتج على اليمين، فوق صورة الجزمة زي المرجع */
   .siprod{position:absolute;top:calc(96 * var(--u));inset-inline-start:calc(56 * var(--u));align-self:auto;margin-top:0}
-  .sichips{position:absolute;top:calc(196 * var(--u));inset-inline-start:calc(56 * var(--u));width:calc(300 * var(--u));max-width:none;
-    grid-template-columns:1fr;gap:calc(7 * var(--u));align-self:auto}
+  .sichips{position:absolute;top:calc(200 * var(--u));inset-inline-start:calc(56 * var(--u));width:calc(320 * var(--u));max-width:none;
+    gap:calc(7 * var(--u));align-self:auto}
   .sinhex{width:calc(64 * var(--u));height:calc(72 * var(--u))}
   .sinhex .mask{position:relative;z-index:1}
 .sinhex .mask>span{font-size:calc(23 * var(--u))}
@@ -175,7 +175,7 @@ body.stagebody{overflow:hidden;background:var(--bgA);font-family:'Almarai',Helve
   .hexw svg.ic{width:calc(20 * var(--u));height:calc(20 * var(--u))}
   .sihero{margin:calc(4 * var(--u)) 0 calc(2 * var(--u))}
   .sishoe{width:min(64%, calc(600 * var(--u)))}
-  .sighost{top:42%}
+  .sighost{top:30%}
   .sishadow{width:calc(360 * var(--u));height:calc(40 * var(--u));bottom:9%}
   .sith{width:calc(58 * var(--u));height:calc(58 * var(--u))}
   .sipill{width:calc(58 * var(--u));height:calc(92 * var(--u));margin-top:calc(-52 * var(--u));border-radius:calc(30 * var(--u))}
@@ -195,6 +195,13 @@ body.stagebody{overflow:hidden;background:var(--bgA);font-family:'Almarai',Helve
 /* حماية: أي SVG من غير مقاس ميتفردش لو الستايل اتأخر */
 svg.hx{width:32px;height:36px}
 .sinhex svg.hx,.hexw svg.hx,.sihexbox svg.hx{position:absolute;inset:0;width:100%;height:100%}
+
+@media(max-width:559px){
+  .siack i{display:none}
+  .siack{font-size:max(11.5px, calc(12 * var(--u)))}
+  .siack+.siack{position:relative}
+  .siack+.siack::before{content:'·';position:absolute;inset-inline-start:calc(-9 * var(--u));color:var(--ink);opacity:.55}
+}
 
 @media(prefers-reduced-motion:reduce){
   :root{transition:none}
