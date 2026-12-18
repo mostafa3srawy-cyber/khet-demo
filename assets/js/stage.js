@@ -59,10 +59,10 @@
   var gTok = 0;
   function fitGhost() {
     if (!ghost || !heroEl) return;
-    var maxW = heroEl.clientWidth * 0.94;
+    var maxW = heroEl.clientWidth * 0.99;
     ghost.style.fontSize = '100px';
     var w = ghost.getBoundingClientRect().width || 1;
-    var base = (isDesk() ? 176 : 112) * UP;
+    var base = (isDesk() ? 205 : 136) * UP;
     var fs = Math.min(base, (maxW / w) * 100);
     ghost.style.fontSize = fs.toFixed(1) + 'px';
   }

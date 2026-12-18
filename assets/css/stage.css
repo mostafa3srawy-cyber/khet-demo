@@ -88,7 +88,7 @@ body.stagebody{overflow:hidden;background:var(--bgA);font-family:'Almarai',Helve
 .sishadow{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:calc(230 * var(--u));height:calc(26 * var(--u));
   border-radius:50%;filter:blur(calc(4 * var(--u)));z-index:1;
   background:radial-gradient(closest-side, color-mix(in srgb, var(--sh) 42%, transparent), color-mix(in srgb, var(--sh) 12%, transparent) 62%, transparent)}
-.sishoe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(84%, calc(340 * var(--u)));aspect-ratio:1;
+.sishoe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%, calc(364 * var(--u)));aspect-ratio:1;
   max-height:100%;z-index:2;perspective:calc(1200 * var(--u))}
 .sifloat{position:absolute;inset:0;transform-style:preserve-3d}
 .shoe{position:absolute;inset:0;opacity:0}
@@ -177,7 +177,7 @@ body.stagebody{overflow:hidden;background:var(--bgA);font-family:'Almarai',Helve
   .hexw{width:calc(44 * var(--u));height:calc(50 * var(--u))}
   .hexw svg.ic{width:calc(20 * var(--u));height:calc(20 * var(--u))}
   .sihero{margin:calc(4 * var(--u)) 0 calc(2 * var(--u))}
-  .sishoe{width:min(62%, calc(560 * var(--u)))}
+  .sishoe{width:min(64%, calc(600 * var(--u)))}
   .sighost{top:42%}
   .sishadow{width:calc(360 * var(--u));height:calc(40 * var(--u));bottom:9%}
   .sith{width:calc(58 * var(--u));height:calc(58 * var(--u))}
