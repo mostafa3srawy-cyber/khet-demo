@@ -178,7 +178,7 @@ function render(){
   /* wide screens: one continuous chain, each figure tucked behind the one in front */
   let wx=null;
   if(wide){ wx=[]; let edge=0;
-    for(let k=0;k<N;k++){ wx.push(edge); edge+=fw*(1/(1+.20*k))*0.92; }
+    for(let k=0;k<N;k++){ wx.push(edge); edge+=fw*(1/(1+.20*k))*0.82; }
   }
   const chainAt=d=>{ const a=Math.floor(d), f=d-a;
     const g=i=>i<wx.length?wx[i]:wx[wx.length-1]+(i-wx.length+1)*fw*0.5;
