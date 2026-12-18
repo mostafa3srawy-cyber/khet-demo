@@ -6,7 +6,7 @@
 <title>سنيكرز — خيط</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/pages.css">
-<link rel="stylesheet" href="assets/css/sneakers.css">
+<link rel="stylesheet" href="assets/css/sneakers.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -16,7 +16,7 @@
     <a href="shop.html">المتجر</a>
     <a href="sneakers.html" class="on">سنيكرز</a>
     <a href="about.html">الحكاية</a>
-    <span class="bag"><svg viewBox="0 0 24 26" fill="none" stroke="#111" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><span id="count">0</span></span>
+    <span class="bag"><svg width="19" height="21" viewBox="0 0 24 26" fill="none" stroke="#111" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><span id="count">0</span></span>
   </nav>
 </header>
 <main>
@@ -35,7 +35,7 @@
   </div>
   <div class="bt"><span>© <span id="yr">2026</span> خيط</span><span>CAIRO · EGYPT</span></div>
 </div></footer>
-<script src="assets/js/data.js"></script>
+<script src="assets/js/data.js?v=2"></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 var BAGKEY='khet-bag-v1';
@@ -44,11 +44,11 @@ function bagCount(){return bagGet().reduce(function(n,l){return n+l.qty},0)}
 document.getElementById('count').textContent=bagCount();
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 
-var HEX='<svg class="hx" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg>';
+var HEX='<svg class="hx" width="34" height="38" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg>';
 function ic(k){
-  if(k==='sole')return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15.5c3.4-3.6 8-5.2 12-3.6 2.6 1 4 2.3 6 5.6"/><path d="M3 19h18"/></svg>';
-  if(k==='upper')return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.4 2.6"><circle cx="12" cy="12" r="7.2"/></svg>';
-  return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 5.5l11 4.2-11 4.3 11 4.2"/></svg>';
+  if(k==='sole')return '<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15.5c3.4-3.6 8-5.2 12-3.6 2.6 1 4 2.3 6 5.6"/><path d="M3 19h18"/></svg>';
+  if(k==='upper')return '<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.4 2.6"><circle cx="12" cy="12" r="7.2"/></svg>';
+  return '<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 5.5l11 4.2-11 4.3 11 4.2"/></svg>';
 }
 function chips(){
   return SHOE_SPECS.map(function(s){
@@ -63,7 +63,7 @@ function dots(sel){
 
 document.getElementById('list').innerHTML=SHOES.map(function(s,i){
   return '<a class="skcard2" href="sneaker.html?id='+s.id+'" style="--b1:'+s.b1+';--b2:'+s.b2+'">'+
-    '<div class="skid"><span class="sknum"><svg class="hx" viewBox="0 0 34 38" preserveAspectRatio="none"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10" fill="#fff" stroke="#F3D26D" stroke-width="2.6"/></svg><b>'+ar(i+1)+'</b></span>'+
+    '<div class="skid"><span class="sknum"><svg class="hx" width="34" height="38" viewBox="0 0 34 38" preserveAspectRatio="none"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10" fill="#fff" stroke="#F3D26D" stroke-width="2.6"/></svg><b>'+ar(i+1)+'</b></span>'+
       '<div class="sknm"><b>'+s.name+'</b><small>'+s.sub+'</small></div></div>'+
     '<div class="skchips">'+chips()+'</div>'+
     '<div class="skstage"><span class="skghost"><b>'+s.latin+'</b></span><img src="'+s.shots[1]+'" alt="سنيكرز '+s.name+'"></div>'+

@@ -18,7 +18,7 @@
 
 /* صف الرقم والاسم */
 .skid{display:flex;align-items:center;gap:11px;flex:none;margin-top:6px}
-.sknum{position:relative;width:52px;height:58px;flex:none;display:grid;place-items:center}
+.sknum{position:relative;width:52px;height:58px;flex:none;display:grid;place-items:center;overflow:hidden}
 .sknum svg.hx{position:absolute;inset:0;width:100%;height:100%}
 .sknum b{position:relative;font-size:19px;font-weight:800;color:#111;line-height:1}
 .sknm{min-width:0}
@@ -39,7 +39,7 @@
 .skstage{position:relative;flex:0 0 auto;min-height:0;margin:4px 0;display:grid;place-items:center;overflow:hidden}
 .skghost{position:absolute;inset:0;display:grid;place-items:start center;padding-top:2px;pointer-events:none;user-select:none}
 .skghost b{font-size:56px;font-weight:800;line-height:.92;letter-spacing:.01em;color:#fff;white-space:nowrap;text-transform:uppercase}
-.skstage img{position:relative;z-index:2;height:min(82vw,44vh);width:auto;max-width:none;
+.skstage img{position:relative;z-index:2;height:82vw;max-height:44vh;width:auto;max-width:none;
   filter:drop-shadow(0 20px 22px rgba(0,0,0,.42))}
 
 /* سترب الألوان */
@@ -80,7 +80,7 @@
 
 /* ===== كارت القسم ===== */
 .sklist{display:grid;gap:0;padding:0 0 34px}
-.skcard2{position:relative;display:flex;flex-direction:column;height:clamp(420px,72vh,540px);
+.skcard2{position:relative;display:flex;flex-direction:column;height:auto;
   padding:13px 15px 14px;overflow:hidden;color:#fff;
   background:linear-gradient(180deg,var(--b1,#1f2e5b) 0%,var(--b2,#3b4689) 100%)}
 .skcard2 .skid{margin-top:0}
@@ -93,7 +93,7 @@
 .skcard2 .skchip .sctx b{font-size:10.5px}
 .skcard2 .skstage{min-height:90px}
 .skcard2 .skghost b{font-size:44px}
-.skcard2 .skstage img{height:min(60vw,32vh)}
+.skcard2 .skstage img{height:auto;width:80%;max-height:100%;max-width:none;object-fit:contain}
 .skcard2 .skpick{margin-top:0}
 .skcard2 .skdots{padding-bottom:0}
 .skcard2 .skprice{margin-top:6px}
@@ -121,17 +121,26 @@
 
 /* شاشات قصيرة */
 @media(max-height:700px){
-  .skpin{padding:6px 14px 10px}
+  .skpin{padding:6px 14px 8px}
+  .skstage img{max-height:36vh}
+  .skpick{margin-top:0}
+  .skprice{margin-top:5px}
+  .skbar2{margin-top:6px}
   .sknum{width:44px;height:49px}
   .sknum b{font-size:16px}
   .sknm h1,.sknm b{font-size:21px}
   .skline{font-size:11.5px}
-  .skcard2{height:clamp(380px,66vh,470px)}
+  .skcard2{height:auto}
 }
 
 /* شاشات واسعة: نفس الشاشة في نص الصفحة */
 @media(min-width:820px){
   .skpin{max-width:460px;padding:16px 18px 20px}
-  .sklist{padding-bottom:44px}
-  .skcard2{height:560px}
+  .sklist{max-width:560px;margin:0 auto;padding-bottom:44px}
+  .skcard2{height:auto}
+  .skcard2 .skstage img{max-width:420px}
 }
+
+/* حماية: مقاسات ثابتة للسداسيات لو الستايل اتأخر في التحميل */
+svg.hx{width:34px;height:38px}
+.sknum svg.hx,.hexw svg.hx{position:absolute;inset:0;width:100%;height:100%}
