@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المتجر — خيط</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html">خيط</a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="shop.html" class="on">المتجر</a>
+    <a href="about.html">الحكاية</a>
+    <span class="bag"><svg viewBox="0 0 24 26" fill="none" stroke="#111" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><span id="count">0</span></span>
+  </nav>
+</header>
+<main>
+
+<div class="wrap">
+  <div class="ph"><small>الكولكشن الأول</small><h1>القطع</h1>
+    <p>سبع قطع: تلات تيشيرتات، تلات بناطيل، وسنيكرز. كلها بنفس القماش والقصّة، ومقاس من S لـ XL.</p></div>
+  <div class="filters" id="filters">
+    <button class="chip" data-c="all" aria-pressed="true">الكل</button>
+    <button class="chip" data-c="tees" aria-pressed="false">تيشيرتات</button>
+    <button class="chip" data-c="pants" aria-pressed="false">بناطيل</button>
+    <button class="chip" data-c="shoes" aria-pressed="false">سنيكرز</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><div style="font-weight:800;font-size:15px;color:#111">خيط</div>
+      <p style="margin-top:8px;max-width:34ch">قطع أساسية بعدد محدود، بتتعمل في مصر. الكولكشن الأول: تيشيرتات، بناطيل واسعة، وسنيكرز.</p></div>
+    <div><h4>الموقع</h4><ul><li><a href="shop.html">المتجر</a></li><li><a href="index.html">اللوكات</a></li><li><a href="about.html">الحكاية</a></li><li><a href="bag.html">السلة</a></li></ul></div>
+    <div><h4>الطلب</h4><ul><li style="color:#9a9a9a">رقم الواتساب لسه ما اتحددش</li><li><a href="bag.html">إتمام الطلب</a></li></ul></div>
+  </div>
+  <div class="bt"><span>© <span id="yr">2026</span> خيط</span><span>CAIRO · EGYPT</span></div>
+</div></footer>
+<script src="assets/js/data.js"></script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+var BAGKEY='khet-bag-v1';
+function bagGet(){try{return JSON.parse(localStorage.getItem(BAGKEY)||'[]')}catch(e){return []}}
+function bagSet(b){try{localStorage.setItem(BAGKEY,JSON.stringify(b))}catch(e){};bagPaint()}
+function bagCount(){return bagGet().reduce(function(n,l){return n+l.qty},0)}
+function bagPaint(){document.getElementById('count').textContent=bagCount()}
+function prod(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}
+function money(p){return p.price==null?'السعر عند الطلب':p.price+' ج.م'}
+bagPaint();
+
+var cur='all';
+function card(p){return '<a class="pc" href="product.html?id='+p.id+'"><div class="im"><img src="'+p.images[0]+'" alt="'+p.name+'"></div>'+
+ '<div class="tx"><b>'+p.name+'</b><span>'+p.colour+'</span><span>'+money(p)+'</span></div></a>'}
+function paint(){var g=document.getElementById('grid');
+ g.innerHTML=PRODUCTS.filter(function(p){return cur==='all'||p.cat===cur}).map(card).join('');
+ [].forEach.call(document.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',String(c.dataset.c===cur))})}
+document.getElementById('filters').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;cur=c.dataset.c;paint()});
+paint();
+</script>
+</body>
+</html>

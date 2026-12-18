@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>السلة — خيط</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html">خيط</a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="shop.html">المتجر</a>
+    <a href="about.html">الحكاية</a>
+    <span class="bag"><svg viewBox="0 0 24 26" fill="none" stroke="#111" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><span id="count">0</span></span>
+  </nav>
+</header>
+<main>
+
+<div class="wrap">
+  <div class="ph"><small>الطلب</small><h1>السلة</h1><p>راجع القطع، وبعدين ابعت الطلب على واتساب.</p></div>
+  <div class="pdp" style="grid-template-columns:1fr">
+    <div><div id="list"></div></div>
+    <div>
+      <div class="sum" id="sum"></div>
+      <div class="note">الأسعار لسه ما اتحددتش، فالإجمالي مش بيتحسب. أول ما تتحدد هيتحسب لوحده.</div>
+      <form id="order">
+        <div class="fld"><label>الاسم</label><input name="name" required></div>
+        <div class="fld"><label>الموبايل</label><input name="phone" inputmode="tel" required></div>
+        <div class="fld"><label>العنوان بالتفصيل</label><textarea name="address" required></textarea></div>
+        <div class="fld"><label>ملاحظات (اختياري)</label><input name="notes"></div>
+        <div class="note"><b>رقم الواتساب لسه ما اتحددش</b> — زرار التأكيد مقفول لحد ما صاحب البراند يبعته. البيانات مش بتتخزن، بتروح في رسالة الواتساب بس.</div>
+        <button class="btn" id="confirm" type="submit" disabled>تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><div style="font-weight:800;font-size:15px;color:#111">خيط</div>
+      <p style="margin-top:8px;max-width:34ch">قطع أساسية بعدد محدود، بتتعمل في مصر. الكولكشن الأول: تيشيرتات، بناطيل واسعة، وسنيكرز.</p></div>
+    <div><h4>الموقع</h4><ul><li><a href="shop.html">المتجر</a></li><li><a href="index.html">اللوكات</a></li><li><a href="about.html">الحكاية</a></li><li><a href="bag.html">السلة</a></li></ul></div>
+    <div><h4>الطلب</h4><ul><li style="color:#9a9a9a">رقم الواتساب لسه ما اتحددش</li><li><a href="bag.html">إتمام الطلب</a></li></ul></div>
+  </div>
+  <div class="bt"><span>© <span id="yr">2026</span> خيط</span><span>CAIRO · EGYPT</span></div>
+</div></footer>
+<script src="assets/js/data.js"></script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+var BAGKEY='khet-bag-v1';
+function bagGet(){try{return JSON.parse(localStorage.getItem(BAGKEY)||'[]')}catch(e){return []}}
+function bagSet(b){try{localStorage.setItem(BAGKEY,JSON.stringify(b))}catch(e){};bagPaint()}
+function bagCount(){return bagGet().reduce(function(n,l){return n+l.qty},0)}
+function bagPaint(){document.getElementById('count').textContent=bagCount()}
+function prod(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}
+function money(p){return p.price==null?'السعر عند الطلب':p.price+' ج.م'}
+bagPaint();
+
+function paintBag(){
+ var b=bagGet(),list=document.getElementById('list'),sum=document.getElementById('sum');
+ if(!b.length){list.innerHTML='<div class="empty">السلة فاضية. <a href="shop.html" style="border-bottom:1px solid #111">اتفرج على القطع</a></div>';sum.innerHTML='';return}
+ list.innerHTML=b.map(function(l,i){var p=prod(l.id);if(!p)return '';
+  return '<div class="cart"><img src="'+p.images[0]+'" alt=""><div class="ci"><b>'+p.name+'</b><small>'+p.colour+(l.size?' · مقاس '+l.size:'')+'</small>'+
+  '<div class="qty"><button data-q="-1" data-i="'+i+'">–</button><span>'+l.qty+'</span><button data-q="1" data-i="'+i+'">+</button></div></div>'+
+  '<div style="text-align:left"><div style="font-size:12px">'+money(p)+'</div><button class="rm" data-rm="'+i+'">شيل</button></div></div>'}).join('');
+ sum.innerHTML='<div class="r"><span>عدد القطع</span><span>'+bagCount()+'</span></div>'+
+  '<div class="r"><span>الشحن</span><span>بيتحسب عند التأكيد</span></div>'+
+  '<div class="r t"><span>الإجمالي</span><span>—</span></div>';
+}
+document.addEventListener('click',function(e){var q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]'),b=bagGet();
+ if(q){var i=+q.dataset.i;b[i].qty+=+q.dataset.q;if(b[i].qty<1)b.splice(i,1);bagSet(b);paintBag();return}
+ if(r){b.splice(+r.dataset.rm,1);bagSet(b);paintBag();return}});
+paintBag();
+</script>
+</body>
+</html>
