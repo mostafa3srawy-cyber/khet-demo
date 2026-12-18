@@ -84,10 +84,10 @@ const PRODUCTS = [
   },
   {
     id: 'sneaker-white', cat: 'shoes',
-    name: 'سنيكرز جلد',
+    name: 'سنيكرز أوريجن',
     colour: 'أبيض', hex: '#F4F2ED',
     price: null,
-    images: ['assets/img/p-sneaker-white.jpg', 'assets/img/p-sneaker-2.jpg'],
+    images: ['assets/img/sn-white-side.png', 'assets/img/sn-white-alt.png'],
     short: 'جلد طبيعي، نعل أبيض.',
     desc: 'سنيكرز لو-توب بجلد طبيعي ونعل مطاط أبيض. بسيط من غير أي لوجو، عشان يلبس مع أي حاجة.'
   }
@@ -128,6 +128,51 @@ const LOOKS = [
     ]
   }
 ];
+
+
+/* ==========================================================================
+   السنيكرز — سنيكرز واحد بخمس نسخ لون. نفس القطعة، لون مختلف.
+   ========================================================================== */
+const SHOE_SPECS = [
+  { icon: 'sole',  t: 'نعل فوم',    s: 'توسيد' },
+  { icon: 'upper', t: 'جلد طبيعي',  s: 'وش' },
+  { icon: 'lace',  t: 'رباط قطني',  s: 'إيكو' }
+];
+const SHOE_SIZES = ['40', '41', '42', '43', '44', '45'];
+
+const SHOES = [
+  { id: 'sneaker-white', name: 'أوريجن', latin: 'ORIGIN', colour: 'أبيض', sub: 'أساسي · أبيض',
+    hex: '#F4F2ED', tint: '#EFEDE8', ghost: '#D6CFBE',
+    shots: ['assets/img/sn-white-side.png', 'assets/img/sn-white-alt.png'],
+    desc: 'النسخة البيضا اللي الموديلز لابسينها في اللوكات. جلد طبيعي، نعل فوم، ومن غير أي لوجو.' },
+  { id: 'sn-black', name: 'نوكتورن', latin: 'NOCTURNE', colour: 'أسود', sub: 'أساسي · أسود',
+    hex: '#17161A', tint: '#EAE9E7', ghost: '#C9C6C1',
+    shots: ['assets/img/sn-black-side.png', 'assets/img/sn-black-alt.png'],
+    desc: 'نفس السنيكرز بالكامل أسود، حتى النعل. بيقعد مع البنطلون الأسود من غير ما يبان خط فاصل.' },
+  { id: 'sn-teal', name: 'مَدّ', latin: 'TIDE', colour: 'تركواز', sub: 'لون الموسم · تركواز',
+    hex: '#1E6B5C', tint: '#E2EDE9', ghost: '#B6D3C8',
+    shots: ['assets/img/sn-teal-side.png', 'assets/img/sn-teal-alt.png'],
+    desc: 'نفس اللون التركواز اللي في البنطلون الواسع. لو لبستهم مع بعض، اللون بيبان كامل.' },
+  { id: 'sn-rust', name: 'تيراكوتا', latin: 'TERRA', colour: 'طوب', sub: 'لون الموسم · طوب',
+    hex: '#A4482B', tint: '#F3E7E1', ghost: '#DEBFB0',
+    shots: ['assets/img/sn-rust-side.png', 'assets/img/sn-rust-alt.png'],
+    desc: 'لون طوب غامق بيدفّي الأسود والأبيض. أول لون بيشد العين في اللبسة كلها.' },
+  { id: 'sn-sand', name: 'كثيب', latin: 'DUNE', colour: 'رملي', sub: 'أساسي · رملي',
+    hex: '#C8B79A', tint: '#F2EEE5', ghost: '#DACDAF',
+    shots: ['assets/img/sn-sand-side.png', 'assets/img/sn-sand-alt.png'],
+    desc: 'رملي هادي، أفتح من الأبيض وشوية أدفأ. بيتبهدل أقل من الأبيض في الشارع.' }
+];
+
+/* بيدخلوا المتجر والسلة زي أي قطعة تانية */
+SHOES.forEach(function (s) {
+  if (PRODUCTS.some(function (p) { return p.id === s.id; })) return;
+  PRODUCTS.push({
+    id: s.id, cat: 'shoes', name: 'سنيكرز ' + s.name, colour: s.colour, hex: s.hex,
+    price: null, images: s.shots, sizes: SHOE_SIZES,
+    short: 'لو-توب جلد طبيعي، نعل فوم.',
+    desc: s.desc
+  });
+});
 
 const FEATURED = ['tee-black', 'pants-black', 'tee-white', 'pants-teal', 'jeans-blue', 'sneaker-white', 'top-black'];
 

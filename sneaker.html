@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سنيكرز — خيط</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/sneakers.css">
+</head>
+<body class="sk">
+<header class="top">
+  <a class="logo" href="index.html">خيط</a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="shop.html">المتجر</a>
+    <a href="sneakers.html" class="on">سنيكرز</a>
+    <a href="about.html">الحكاية</a>
+    <span class="bag"><svg viewBox="0 0 24 26" fill="none" stroke="#111" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><span id="count">0</span></span>
+  </nav>
+</header>
+<main>
+<div class="wrap">
+  <div class="skhead">
+    <span class="skno" id="no">٠١</span>
+    <div class="who"><h1 id="name">—</h1><small id="sub">—</small></div>
+    <div class="skspecs" id="specs"></div>
+  </div>
+  <div class="skhero" id="hero">
+    <span class="skghost" id="ghost">—</span>
+    <img id="shoe" src="" alt="">
+  </div>
+  <div class="skcolours">
+    <button class="nav" id="prev" aria-label="اللون اللي قبله">‹</button>
+    <div class="skdots" id="dots"></div>
+    <button class="nav" id="next" aria-label="اللون اللي بعده">›</button>
+  </div>
+  <p class="skdesc" id="desc"></p>
+  <div class="skthumbs" id="thumbs"></div>
+  <div class="skbuy">
+    <span class="lbl">المقاس</span>
+    <div class="sizes" id="sizes"></div>
+    <div class="acc"><details><summary>دليل المقاسات</summary><p>المقاسات بالأوروبي. ٤٠ = ٢٥ سم، ٤١ = ٢٥٫٥ سم، ٤٢ = ٢٦٫٥ سم، ٤٣ = ٢٧ سم، ٤٤ = ٢٨ سم، ٤٥ = ٢٩ سم. لو بين مقاسين، خد الأكبر.</p></details>
+      <details><summary>الشحن والاستبدال</summary><p>الشحن لكل المحافظات، والاستبدال خلال ١٤ يوم بشرط إن الجزمة ما اتلبستش بره.</p></details></div>
+  </div>
+</div>
+<div class="skbar">
+  <div class="p">السعر عند الطلب<small>الدفع عند الاستلام</small></div>
+  <button class="guide" id="guide">دليل المقاسات</button>
+  <button class="btn" id="add" disabled>اختار المقاس</button>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><div style="font-weight:800;font-size:15px;color:#111">خيط</div>
+      <p style="margin-top:8px;max-width:34ch">قطع أساسية بعدد محدود، بتتعمل في مصر. الكولكشن الأول: تيشيرتات، بناطيل واسعة، وسنيكرز.</p></div>
+    <div><h4>الموقع</h4><ul><li><a href="shop.html">المتجر</a></li><li><a href="sneakers.html">سنيكرز</a></li><li><a href="index.html">اللوكات</a></li><li><a href="about.html">الحكاية</a></li><li><a href="bag.html">السلة</a></li></ul></div>
+    <div><h4>الطلب</h4><ul><li style="color:#9a9a9a">رقم الواتساب لسه ما اتحددش</li><li><a href="bag.html">إتمام الطلب</a></li></ul></div>
+  </div>
+  <div class="bt"><span>© <span id="yr">2026</span> خيط</span><span>CAIRO · EGYPT</span></div>
+</div></footer>
+<script src="assets/js/data.js"></script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+var BAGKEY='khet-bag-v1';
+function bagGet(){try{return JSON.parse(localStorage.getItem(BAGKEY)||'[]')}catch(e){return []}}
+function bagSet(b){try{localStorage.setItem(BAGKEY,JSON.stringify(b))}catch(e){};bagPaint()}
+function bagCount(){return bagGet().reduce(function(n,l){return n+l.qty},0)}
+function bagPaint(){document.getElementById('count').textContent=bagCount()}
+function money(p){return p.price==null?'السعر عند الطلب':p.price+' ج.م'}
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function icon(k){
+ if(k==='sole')return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M3 15.5c3.4-3.6 8-5.2 12-3.6 2.6 1 4 2.3 6 5.6"/><path d="M3 19h18"/></svg>';
+ if(k==='upper')return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.6 2.6"><circle cx="12" cy="12" r="7.4"/></svg>';
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M6 5.5l11 4.2-11 4.3 11 4.2"/></svg>';
+}
+function specs(){return SHOE_SPECS.map(function(s){return '<span class="skchip">'+icon(s.icon)+'<i>'+s.t+'<small>'+s.s+'</small></i></span>'}).join('')}
+bagPaint();
+
+var id=new URLSearchParams(location.search).get('id');
+var cur=SHOES.filter(function(s){return s.id===id})[0]||SHOES[0];
+var size=null;
+
+document.getElementById('sizes').innerHTML=SHOE_SIZES.map(function(s){return '<button data-s="'+s+'">'+s+'</button>'}).join('');
+document.getElementById('specs').innerHTML=specs();
+document.getElementById('dots').innerHTML=SHOES.map(function(s){
+ return '<button class="dot" data-id="'+s.id+'"><span class="cir"><img src="'+s.shots[0]+'" alt=""></span><em></em></button>'}).join('');
+
+function paint(s){
+  cur=s; size=null;
+  document.title='سنيكرز '+s.name+' — خيط';
+  document.getElementById('no').textContent=ar(SHOES.indexOf(s)+1);
+  document.getElementById('name').textContent=s.name;
+  document.getElementById('sub').textContent=s.sub;
+  document.getElementById('ghost').textContent=s.latin;
+  var hero=document.getElementById('hero');
+  hero.style.setProperty('--tint',s.tint);
+  hero.style.setProperty('--ghost',s.ghost);
+  var im=document.getElementById('shoe'); im.src=s.shots[0]; im.alt='سنيكرز '+s.name;
+  document.getElementById('desc').textContent=s.desc;
+  document.getElementById('thumbs').innerHTML=s.shots.map(function(x,k){
+    return '<button data-k="'+k+'" aria-pressed="'+String(k===0)+'"><img src="'+x+'" alt=""></button>'}).join('');
+  [].forEach.call(document.querySelectorAll('.dot'),function(d){
+    var on=d.dataset.id===s.id; d.classList.toggle('on',on); d.querySelector('em').textContent=on?'مختار':'';});
+  [].forEach.call(document.querySelectorAll('#sizes button'),function(b){b.setAttribute('aria-pressed','false')});
+  var a=document.getElementById('add'); a.disabled=true; a.textContent='اختار المقاس';
+  document.getElementById('prev').disabled=SHOES.indexOf(s)===0;
+  document.getElementById('next').disabled=SHOES.indexOf(s)===SHOES.length-1;
+  history.replaceState(null,'','sneaker.html?id='+s.id);
+}
+paint(cur);
+
+document.getElementById('dots').addEventListener('click',function(e){
+  var d=e.target.closest('.dot'); if(!d)return; paint(SHOES.filter(function(s){return s.id===d.dataset.id})[0]);});
+document.getElementById('prev').addEventListener('click',function(){var i=SHOES.indexOf(cur); if(i>0)paint(SHOES[i-1])});
+document.getElementById('next').addEventListener('click',function(){var i=SHOES.indexOf(cur); if(i<SHOES.length-1)paint(SHOES[i+1])});
+document.getElementById('thumbs').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b)return;
+  document.getElementById('shoe').src=cur.shots[+b.dataset.k];
+  [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',String(x===b))});});
+document.getElementById('sizes').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b)return; size=b.dataset.s;
+  [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',String(x===b))});
+  var a=document.getElementById('add'); a.disabled=false; a.textContent='ضيف للسلة';});
+document.getElementById('add').addEventListener('click',function(){
+  if(!size)return;
+  var b=bagGet(); var l=b.filter(function(x){return x.id===cur.id&&x.size===size})[0];
+  if(l)l.qty++; else b.push({id:cur.id,size:size,qty:1});
+  bagSet(b); location.href='bag.html';});
+document.getElementById('guide').addEventListener('click',function(){
+  var d=document.querySelector('.acc details'); d.open=true; d.scrollIntoView({behavior:'smooth',block:'center'});});
+</script>
+</body>
+</html>

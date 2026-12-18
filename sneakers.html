@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سنيكرز — خيط</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/sneakers.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html">خيط</a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="shop.html">المتجر</a>
+    <a href="sneakers.html" class="on">سنيكرز</a>
+    <a href="about.html">الحكاية</a>
+    <span class="bag"><svg viewBox="0 0 24 26" fill="none" stroke="#111" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><span id="count">0</span></span>
+  </nav>
+</header>
+<main>
+<div class="wrap">
+  <div class="ph"><small>القسم</small><h1>السنيكرز</h1>
+    <p>سنيكرز واحد بخمس نسخ لون: أبيض، أسود، تركواز، طوب، ورملي. جلد طبيعي ونعل فوم، ومن غير أي لوجو. كل لون ليه صفحته.</p></div>
+  <div class="sklist" id="list"></div>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><div style="font-weight:800;font-size:15px;color:#111">خيط</div>
+      <p style="margin-top:8px;max-width:34ch">قطع أساسية بعدد محدود، بتتعمل في مصر. الكولكشن الأول: تيشيرتات، بناطيل واسعة، وسنيكرز.</p></div>
+    <div><h4>الموقع</h4><ul><li><a href="shop.html">المتجر</a></li><li><a href="sneakers.html">سنيكرز</a></li><li><a href="index.html">اللوكات</a></li><li><a href="about.html">الحكاية</a></li><li><a href="bag.html">السلة</a></li></ul></div>
+    <div><h4>الطلب</h4><ul><li style="color:#9a9a9a">رقم الواتساب لسه ما اتحددش</li><li><a href="bag.html">إتمام الطلب</a></li></ul></div>
+  </div>
+  <div class="bt"><span>© <span id="yr">2026</span> خيط</span><span>CAIRO · EGYPT</span></div>
+</div></footer>
+<script src="assets/js/data.js"></script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+var BAGKEY='khet-bag-v1';
+function bagGet(){try{return JSON.parse(localStorage.getItem(BAGKEY)||'[]')}catch(e){return []}}
+function bagSet(b){try{localStorage.setItem(BAGKEY,JSON.stringify(b))}catch(e){};bagPaint()}
+function bagCount(){return bagGet().reduce(function(n,l){return n+l.qty},0)}
+function bagPaint(){document.getElementById('count').textContent=bagCount()}
+function money(p){return p.price==null?'السعر عند الطلب':p.price+' ج.م'}
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function icon(k){
+ if(k==='sole')return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M3 15.5c3.4-3.6 8-5.2 12-3.6 2.6 1 4 2.3 6 5.6"/><path d="M3 19h18"/></svg>';
+ if(k==='upper')return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.6 2.6"><circle cx="12" cy="12" r="7.4"/></svg>';
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M6 5.5l11 4.2-11 4.3 11 4.2"/></svg>';
+}
+function specs(){return SHOE_SPECS.map(function(s){return '<span class="skchip">'+icon(s.icon)+'<i>'+s.t+'<small>'+s.s+'</small></i></span>'}).join('')}
+bagPaint();
+
+document.getElementById('list').innerHTML=SHOES.map(function(s,i){
+ return '<a class="skcard" href="sneaker.html?id='+s.id+'" style="--tint:'+s.tint+';--ghost:'+s.ghost+'">'+
+  '<div class="skcard-top"><span class="skno">'+ar(i+1)+'</span>'+
+   '<div class="skt"><b>'+s.name+'</b><small>'+s.sub+'</small></div>'+
+   '<span class="skprice">السعر عند الطلب</span></div>'+
+  '<div class="skstage"><span class="skghost">'+s.latin+'</span><img src="'+s.shots[0]+'" alt="سنيكرز '+s.name+'"></div>'+
+  '<div class="skspecs">'+specs()+'</div></a>'}).join('');
+</script>
+</body>
+</html>
