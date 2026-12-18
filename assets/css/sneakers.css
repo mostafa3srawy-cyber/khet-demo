@@ -62,3 +62,16 @@ body.sk{padding-bottom:78px}
   body.sk{padding-bottom:0}
   .skbar .btn{max-width:320px}
 }
+
+/* شاشات واسعة: صف تلاتة وأول كارت بياخد عمودين، وصورة أكبر */
+@media(min-width:1100px){
+  .sklist{grid-template-columns:repeat(3,1fr);gap:16px}
+  .skcard:first-child{grid-column:span 2}
+  .skstage{height:280px}
+  .skcard:first-child .skstage{height:300px}
+  .skcard .skghost{font-size:44px}
+  .skcard:first-child .skghost{font-size:74px}
+  .skhero{height:520px}
+  .skhero .skghost{font-size:120px;padding-top:26px}
+  .skhero img{max-height:86%}
+}
