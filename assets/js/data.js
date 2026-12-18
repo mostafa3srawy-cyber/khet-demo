@@ -163,6 +163,19 @@ const SHOES = [
     desc: 'رملي هادي، أفتح من الأبيض وشوية أدفأ. بيتبهدل أقل من الأبيض في الشارع.' }
 ];
 
+/* خلفية شاشة الجزمة: من لون الجزمة نفسها (غامق فوق، أفتح تحت) */
+const SHOE_BG = {
+  'sneaker-white': ['#2B2E34', '#474D58', false],
+  'sn-black':      ['#0B0C0F', '#26272E', false],
+  'sn-teal':       ['#0C3F38', '#217467', true],
+  'sn-rust':       ['#6F2A18', '#B2552F', true],
+  'sn-sand':       ['#6D5C44', '#9E8968', false]
+};
+SHOES.forEach(function (s) {
+  var b = SHOE_BG[s.id] || ['#1F2E5B', '#3B4689', false];
+  s.b1 = b[0]; s.b2 = b[1]; s.season = b[2];
+});
+
 /* بيدخلوا المتجر والسلة زي أي قطعة تانية */
 SHOES.forEach(function (s) {
   if (PRODUCTS.some(function (p) { return p.id === s.id; })) return;

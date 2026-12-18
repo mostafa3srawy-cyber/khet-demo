@@ -23,9 +23,8 @@
 <div class="wrap">
   <div class="ph"><small>القسم</small><h1>السنيكرز</h1>
     <p>سنيكرز واحد بخمس نسخ لون: أبيض، أسود، تركواز، طوب، ورملي. جلد طبيعي ونعل فوم، ومن غير أي لوجو. كل لون ليه صفحته.</p></div>
-  <div class="sklist" id="list"></div>
 </div>
-
+<div class="sklist" id="list"></div>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="cols">
@@ -41,26 +40,51 @@
 document.getElementById('yr').textContent=new Date().getFullYear();
 var BAGKEY='khet-bag-v1';
 function bagGet(){try{return JSON.parse(localStorage.getItem(BAGKEY)||'[]')}catch(e){return []}}
-function bagSet(b){try{localStorage.setItem(BAGKEY,JSON.stringify(b))}catch(e){};bagPaint()}
 function bagCount(){return bagGet().reduce(function(n,l){return n+l.qty},0)}
-function bagPaint(){document.getElementById('count').textContent=bagCount()}
-function money(p){return p.price==null?'السعر عند الطلب':p.price+' ج.م'}
+document.getElementById('count').textContent=bagCount();
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
-function icon(k){
- if(k==='sole')return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M3 15.5c3.4-3.6 8-5.2 12-3.6 2.6 1 4 2.3 6 5.6"/><path d="M3 19h18"/></svg>';
- if(k==='upper')return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.6 2.6"><circle cx="12" cy="12" r="7.4"/></svg>';
- return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M6 5.5l11 4.2-11 4.3 11 4.2"/></svg>';
+
+var HEX='<svg class="hx" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg>';
+function ic(k){
+  if(k==='sole')return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15.5c3.4-3.6 8-5.2 12-3.6 2.6 1 4 2.3 6 5.6"/><path d="M3 19h18"/></svg>';
+  if(k==='upper')return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.4 2.6"><circle cx="12" cy="12" r="7.2"/></svg>';
+  return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 5.5l11 4.2-11 4.3 11 4.2"/></svg>';
 }
-function specs(){return SHOE_SPECS.map(function(s){return '<span class="skchip">'+icon(s.icon)+'<i>'+s.t+'<small>'+s.s+'</small></i></span>'}).join('')}
-bagPaint();
+function chips(){
+  return SHOE_SPECS.map(function(s){
+    return '<span class="skchip"><span class="hexw">'+HEX+ic(s.icon)+'</span><span class="sctx"><b>'+s.t+'</b><i>'+s.s+'</i></span></span>';
+  }).join('');
+}
+function dots(sel){
+  return SHOES.map(function(s){
+    return '<span class="dot'+(s.season?' season':'')+(s.id===sel?' on':'')+'"><img src="'+s.shots[1]+'" alt=""></span>';
+  }).join('');
+}
 
 document.getElementById('list').innerHTML=SHOES.map(function(s,i){
- return '<a class="skcard" href="sneaker.html?id='+s.id+'" style="--tint:'+s.tint+';--ghost:'+s.ghost+'">'+
-  '<div class="skcard-top"><span class="skno">'+ar(i+1)+'</span>'+
-   '<div class="skt"><b>'+s.name+'</b><small>'+s.sub+'</small></div>'+
-   '<span class="skprice">السعر عند الطلب</span></div>'+
-  '<div class="skstage"><span class="skghost">'+s.latin+'</span><img src="'+s.shots[0]+'" alt="سنيكرز '+s.name+'"></div>'+
-  '<div class="skspecs">'+specs()+'</div></a>'}).join('');
+  return '<a class="skcard2" href="sneaker.html?id='+s.id+'" style="--b1:'+s.b1+';--b2:'+s.b2+'">'+
+    '<div class="skid"><span class="sknum"><svg class="hx" viewBox="0 0 34 38" preserveAspectRatio="none"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10" fill="#fff" stroke="#F3D26D" stroke-width="2.6"/></svg><b>'+ar(i+1)+'</b></span>'+
+      '<div class="sknm"><b>'+s.name+'</b><small>'+s.sub+'</small></div></div>'+
+    '<div class="skchips">'+chips()+'</div>'+
+    '<div class="skstage"><span class="skghost"><b>'+s.latin+'</b></span><img src="'+s.shots[1]+'" alt="سنيكرز '+s.name+'"></div>'+
+    '<div class="skpick"><div class="skdots">'+dots(s.id)+'</div></div>'+
+    '<div class="skprice"><span class="pill">السعر عند الطلب</span></div>'+
+  '</a>';
+}).join('');
+
+function fitGhosts(){
+  [].forEach.call(document.querySelectorAll('.skcard2'),function(c){
+    var st=c.querySelector('.skstage'), g=c.querySelector('.skghost b'), im=c.querySelector('.skstage img');
+    if(!st||!g)return;
+    g.style.fontSize='100px';
+    var w=g.getBoundingClientRect().width||1;
+    var cap=(im.getBoundingClientRect().height||200)*0.46;
+    var fs=Math.min(cap,Math.max(32,100*(st.clientWidth*1.45)/w));
+    g.style.fontSize=fs.toFixed(1)+'px';
+  });
+}
+fitGhosts();
+window.addEventListener('resize',fitGhosts);
 </script>
 </body>
 </html>
