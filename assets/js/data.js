@@ -33,7 +33,7 @@ const PRODUCTS = [
     name: 'تيشيرت قطن تقيل',
     colour: 'أسود', hex: '#17161A',
     price: null,
-    images: ['assets/img/p-tee-black-2.jpg', 'assets/img/p-tee-black-1.jpg'],
+    images: ['assets/img/p-tee-black.jpg', 'assets/img/p-tee-black-2.jpg'],
     short: 'قطن تقيل، قصّة واسعة، رقبة مدورة.',
     desc: 'قطن تقيل ٢٤٠ جرام، قصّة واسعة شوية على الجسم، ورقبة مدورة بتقعد مظبوطة بعد الغسيل. القطعة اللي بتلبسها لوحدها أو تحت حاجة.'
   },
@@ -42,7 +42,7 @@ const PRODUCTS = [
     name: 'تيشيرت قطن تقيل',
     colour: 'أبيض', hex: '#F2F0EA',
     price: null,
-    images: ['assets/img/p-tee-white-1.jpg', 'assets/img/p-tee-white-2.jpg'],
+    images: ['assets/img/p-tee-white.jpg', 'assets/img/p-tee-white-2.jpg'],
     short: 'نفس التيشيرت، لون أبيض مكسور.',
     desc: 'نفس القصّة والقماش بتاع التيشيرت الأسود، بلون أبيض مكسور مش بيلمع. بيتبهدل مع الغسيل زي أي أبيض، وعشان كده بنعمله قطن تقيل يستحمل.'
   },
@@ -51,7 +51,7 @@ const PRODUCTS = [
     name: 'لونج سليف ضيّق',
     colour: 'أسود', hex: '#17161A',
     price: null,
-    images: ['assets/img/p-top-1.jpg', 'assets/img/p-top-2.jpg'],
+    images: ['assets/img/p-top-black.jpg', 'assets/img/p-top-1.jpg'],
     short: 'كم طويل، قصّة على الجسم.',
     desc: 'لونج سليف قصّة على الجسم، قماش فيه ليكرا خفيفة فبيتحرك معاك من غير ما يشد. بيتلبس تحت تيشيرت أو لوحده.'
   },
@@ -60,7 +60,7 @@ const PRODUCTS = [
     name: 'بنطلون واسع',
     colour: 'أسود', hex: '#17161A',
     price: null,
-    images: ['assets/img/p-pants-black-1.jpg', 'assets/img/p-pants-black-2.jpg'],
+    images: ['assets/img/p-pants-black.jpg', 'assets/img/p-pants-black-2.jpg'],
     short: 'واسع من فوق لتحت، حزام مطاط.',
     desc: 'بنطلون واسع من الوسط لحد الكعب، حزام مطاط مخفي وجيوب على الجناب. القصّة بتخلي السنيكرز تبين.'
   },
@@ -69,7 +69,7 @@ const PRODUCTS = [
     name: 'بنطلون واسع',
     colour: 'تركواز', hex: '#1E6B5C',
     price: null,
-    images: ['assets/img/p-pants-teal-1.jpg', 'assets/img/p-pants-teal-2.jpg'],
+    images: ['assets/img/p-pants-teal.jpg', 'assets/img/p-pants-teal-2.jpg'],
     short: 'نفس القصّة، لون تركواز غامق.',
     desc: 'نفس بنطلون الواسع، بلون تركواز غامق بيفتح شوية في النور. اللون اللي بيكسر الأسود والأبيض.'
   },
@@ -78,7 +78,7 @@ const PRODUCTS = [
     name: 'جينز واسع',
     colour: 'أزرق', hex: '#2E5C8A',
     price: null,
-    images: ['assets/img/p-jeans-1.jpg', 'assets/img/p-jeans-2.jpg'],
+    images: ['assets/img/p-jeans-blue.jpg', 'assets/img/p-jeans-2.jpg'],
     short: 'دنيم تقيل، واسع من الوسط.',
     desc: 'دنيم تقيل بلون أزرق متوسط، واسع من الوسط وبيقع على الكعب. بياخد شكله أحسن مع كل لبسة.'
   },
@@ -87,7 +87,7 @@ const PRODUCTS = [
     name: 'سنيكرز جلد',
     colour: 'أبيض', hex: '#F4F2ED',
     price: null,
-    images: ['assets/img/p-sneaker-1.jpg', 'assets/img/p-sneaker-2.jpg'],
+    images: ['assets/img/p-sneaker-white.jpg', 'assets/img/p-sneaker-2.jpg'],
     short: 'جلد طبيعي، نعل أبيض.',
     desc: 'سنيكرز لو-توب بجلد طبيعي ونعل مطاط أبيض. بسيط من غير أي لوجو، عشان يلبس مع أي حاجة.'
   }
