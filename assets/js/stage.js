@@ -40,7 +40,6 @@
     var d = document.createElement('span'); d.className = 'disc';
     var t = new Image(); t.src = s.thumb; t.alt = ''; d.appendChild(t);
     b.appendChild(d);
-    if (s.season) { var dot = document.createElement('i'); dot.className = 'dot'; b.appendChild(dot); }
     b.addEventListener('click', function () { stopAuto(); go(i); });
     track.appendChild(b); thumbs.push(b);
   });
