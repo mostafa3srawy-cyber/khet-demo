@@ -231,8 +231,8 @@
     var layer = layers[cur];
     var im = curImg();
     if (!layer || !im) return;
-    /* الاتجاه بيتبع ترتيب شريط الألوان: رايح = لفة ناحية، راجع = العكس */
-    var dir = (k >= (st.lastK == null ? -1 : st.lastK)) ? 1 : -1;
+    /* اتجاه واحد ثابت لكل الألوان: لون قبل أو بعد الحالي، اللفة ناحية واحدة */
+    var dir = 1;
     st.lastK = k;
     im.getAnimations().forEach(function (a) { a.cancel(); });
     im.style.transform = ''; im.style.opacity = '';
