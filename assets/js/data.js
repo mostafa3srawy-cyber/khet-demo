@@ -214,6 +214,39 @@ const PRODUCTS = [
   }
 ];
 
+/* ==========================================================================
+   زيادة الكتالوج — سطر واحد لكل حاجة.
+   addColour: لون جديد لقطعة موجودة. بياخد اسمها وقصّتها ومقاساتها أوتوماتيك،
+   وبيبقى منتج لوحده في المتجر وله صفحة، وبيبقى نقطة في شريط ألوان القطعة.
+       addColour('tee-black', 'SAND', 'رملي', '#C8B79A', 450, 'piece-tee-sand.webp');
+
+   addProduct: صنف جديد خالص (هودي، شورت، كاب…). حط صورته في assets/img الأول.
+       addProduct({ id:'hoodie-black', cat:'tees', name:'هودي قطن تقيل', latin:'HOODIE',
+                    colour:'أسود', hex:'#17161A', price:950,
+                    images:['assets/img/p-hoodie-black.jpg'],
+                    short:'قطن تقيل، قصّة واسعة.', desc:'…' });
+   ========================================================================== */
+function addProduct(o) {
+  if (!o || !o.id) return null;
+  var have = PRODUCTS.filter(function (p) { return p.id === o.id; })[0];
+  if (have) return have;
+  PRODUCTS.push(o);
+  return o;
+}
+function addColour(baseId, latin, colour, hex, price, img, desc) {
+  var base = PRODUCTS.filter(function (p) { return p.id === baseId; })[0];
+  if (!base || !img) return null;
+  var stem = baseId.replace(/-[a-z0-9]+$/, '');
+  var id = stem + '-' + String(latin || colour).toLowerCase().replace(/\s+/g, '-');
+  return addProduct({
+    id: id, latin: latin, cat: base.cat, name: base.name, colour: colour, hex: hex,
+    price: (price == null ? base.price : price), sw: 1,
+    specs: base.specs, images: [img],
+    short: 'نفس ' + base.name + '، لون ' + colour + '.',
+    desc: desc || ('نفس ' + base.name + ' بلون ' + colour + '.')
+  });
+}
+
 /* اللوكات — كل لوك صورة واحدة + نقط على القطع
    x و y نسب من الصورة (0 لـ 1) */
 const LOOKS = [
