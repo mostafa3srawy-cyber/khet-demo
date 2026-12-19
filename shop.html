@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="favicon-180.png">
-<link rel="stylesheet" href="assets/css/pages.css?v=7">
+<link rel="stylesheet" href="assets/css/pages.css?v=9">
 <link rel="stylesheet" href="assets/css/chrome.css?v=4">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 </head>
@@ -73,7 +73,7 @@
   </div>
   <div class="ftr-bar"><span>© <span id="yr">2026</span> زرار — BUTTON</span><span>CAIRO · EGYPT</span></div>
 </footer>
-<script src="assets/js/data.js?v=9"></script>
+<script src="assets/js/data.js?v=10"></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 var BAGKEY='button-bag-v1';
@@ -86,7 +86,7 @@ function money(p){return p.price==null?'السعر عند الطلب':p.price+' 
 bagPaint();
 
 var cur='all';
-function card(p){return '<a class="pc'+(p.cat==='shoes'?' shoe':'')+'" href="'+(p.cat==='shoes'?'sneaker.html?id=':'product.html?id=')+p.id+'"><div class="im"><img src="'+p.images[0]+'" alt="'+p.name+'"></div>'+
+function card(p){return '<a class="pc'+(p.cat==='shoes'?' shoe':'')+'" href="'+(p.cat==='shoes'?'sneaker.html?id=':'product.html?id=')+p.id+'"><div class="im"><span class="pcw" aria-hidden="true">'+(p.latin||'')+'</span><img src="'+p.images[0]+'" alt="'+p.name+'"></div>'+
  '<div class="tx"><b>'+p.name+'</b><span>'+p.colour+'</span><span>'+money(p)+'</span></div></a>'}
 function paint(){var g=document.getElementById('grid');
  g.innerHTML=PRODUCTS.filter(function(p){return p.sw!==1&&(cur==='all'||p.cat===cur)}).map(card).join('');

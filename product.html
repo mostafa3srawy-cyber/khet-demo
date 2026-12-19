@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="favicon-180.png">
-<link rel="stylesheet" href="assets/css/pages.css?v=7">
+<link rel="stylesheet" href="assets/css/pages.css?v=9">
 <link rel="stylesheet" href="assets/css/chrome.css?v=4">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 </head>
@@ -61,7 +61,7 @@
   </div>
   <div class="ftr-bar"><span>© <span id="yr">2026</span> زرار — BUTTON</span><span>CAIRO · EGYPT</span></div>
 </footer>
-<script src="assets/js/data.js?v=9"></script>
+<script src="assets/js/data.js?v=10"></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 var BAGKEY='button-bag-v1';
@@ -78,7 +78,7 @@ var p=prod(id)||PRODUCTS[0];
 document.title=p.name+' — زرار';
 var size=null;
 document.getElementById('pdp').innerHTML=
- '<div class="gal">'+p.images.map(function(s){return '<img'+(p.cat==='shoes'?' class="shoe"':'')+' src="'+s+'" alt="'+p.name+'">'}).join('')+'</div>'+
+ '<div class="gal"><span class="galw" aria-hidden="true">'+(p.latin||'')+'</span>'+p.images.map(function(s){return '<img'+(p.cat==='shoes'?' class="shoe"':'')+' src="'+s+'" alt="'+p.name+'">'}).join('')+'</div>'+
  '<div class="info"><h1>'+p.name+'</h1><div class="price">'+money(p)+' · '+p.colour+'</div>'+
  '<p class="desc">'+p.desc+'</p>'+
  '<span class="lbl">المقاس</span><div class="sizes" id="sizes">'+SIZES.map(function(s){return '<button data-s="'+s+'">'+s+'</button>'}).join('')+'</div>'+

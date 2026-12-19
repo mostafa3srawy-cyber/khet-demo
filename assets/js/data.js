@@ -29,7 +29,7 @@ const SIZES = ['S', 'M', 'L', 'XL'];
    price: 450   = بيتعرض «450 ج.م» */
 const PRODUCTS = [
   {
-    id: 'tee-black', cat: 'tees',
+    id: 'tee-black', latin: 'TEE', cat: 'tees',
     name: 'تيشيرت قطن تقيل',
     colour: 'أسود', hex: '#17161A',
     price: 450,
@@ -44,7 +44,7 @@ const PRODUCTS = [
     desc: 'قطن تقيل ٢٤٠ جرام، قصّة واسعة شوية على الجسم، ورقبة مدورة بتقعد مظبوطة بعد الغسيل. القطعة اللي بتلبسها لوحدها أو تحت حاجة.'
   },
   {
-    id: 'tee-clay', cat: 'tees',
+    id: 'tee-clay', latin: 'CLAY', cat: 'tees',
     name: 'تيشيرت قطن تقيل',
     colour: 'طوب', hex: '#A4482B',
     price: 450, sw: 1,
@@ -53,7 +53,7 @@ const PRODUCTS = [
     desc: 'نفس القطن التقيل والقصّة الواسعة، بلون طوب غامق بيدفّي الشكل. اللون اللي بيتلبس لوحده من غير مجهود.'
   },
   {
-    id: 'tee-sand', cat: 'tees',
+    id: 'tee-sand', latin: 'SAND', cat: 'tees',
     name: 'تيشيرت قطن تقيل',
     colour: 'رملي', hex: '#C8B79A',
     price: 450, sw: 1,
@@ -62,7 +62,7 @@ const PRODUCTS = [
     desc: 'نفس التيشيرت بلون رملي فاتح، بيفتح الصورة وبيمشي مع الأسود والجينز.'
   },
   {
-    id: 'tee-teal', cat: 'tees',
+    id: 'tee-teal', latin: 'TEAL', cat: 'tees',
     name: 'تيشيرت قطن تقيل',
     colour: 'تركواز', hex: '#1E6B5C',
     price: 450, sw: 1,
@@ -71,7 +71,7 @@ const PRODUCTS = [
     desc: 'نفس التيشيرت بلون تركواز غامق، نفس تركواز البنطلون بالظبط عشان يتلبسوا طقم.'
   },
   {
-    id: 'tee-white', cat: 'tees', story: false,
+    id: 'tee-white', latin: 'WHITE', cat: 'tees', story: false,
     name: 'تيشيرت قطن تقيل',
     colour: 'أبيض', hex: '#F2F0EA',
     price: 450,
@@ -80,7 +80,7 @@ const PRODUCTS = [
     desc: 'نفس القصّة والقماش بتاع التيشيرت الأسود، بلون أبيض مكسور مش بيلمع. بيتبهدل مع الغسيل زي أي أبيض، وعشان كده بنعمله قطن تقيل يستحمل.'
   },
   {
-    id: 'top-black', cat: 'tees',
+    id: 'top-black', latin: 'SLEEVE', cat: 'tees',
     name: 'لونج سليف ضيّق',
     colour: 'أسود', hex: '#17161A',
     price: 550,
@@ -94,7 +94,7 @@ const PRODUCTS = [
     desc: 'لونج سليف قصّة على الجسم، قماش فيه ليكرا خفيفة فبيتحرك معاك من غير ما يشد. بيتلبس تحت تيشيرت أو لوحده.'
   },
   {
-    id: 'top-clay', cat: 'tees',
+    id: 'top-clay', latin: 'CLAY', cat: 'tees',
     name: 'لونج سليف ضيّق',
     colour: 'طوب', hex: '#A4482B',
     price: 550, sw: 1,
@@ -103,7 +103,7 @@ const PRODUCTS = [
     desc: 'نفس القصّة الضيّقة والليكرا الخفيفة، بلون طوب غامق. بيتلبس تحت تيشيرت أو لوحده.'
   },
   {
-    id: 'top-sand', cat: 'tees',
+    id: 'top-sand', latin: 'SAND', cat: 'tees',
     name: 'لونج سليف ضيّق',
     colour: 'رملي', hex: '#C8B79A',
     price: 550, sw: 1,
@@ -112,7 +112,7 @@ const PRODUCTS = [
     desc: 'نفس اللونج سليف بلون رملي فاتح، بيبان ناعم تحت الجاكيت أو التيشيرت.'
   },
   {
-    id: 'top-teal', cat: 'tees',
+    id: 'top-teal', latin: 'TEAL', cat: 'tees',
     name: 'لونج سليف ضيّق',
     colour: 'تركواز', hex: '#1E6B5C',
     price: 550, sw: 1,
@@ -121,7 +121,7 @@ const PRODUCTS = [
     desc: 'نفس اللونج سليف بلون تركواز غامق، نفس تركواز البنطلون.'
   },
   {
-    id: 'pants-black', cat: 'pants',
+    id: 'pants-black', latin: 'PANTS', cat: 'pants',
     name: 'بنطلون واسع',
     colour: 'أسود', hex: '#17161A',
     price: 750,
@@ -136,7 +136,7 @@ const PRODUCTS = [
     desc: 'بنطلون واسع من الوسط لحد الكعب، حزام مطاط مخفي وجيوب على الجناب. القصّة بتخلي السنيكرز تبين.'
   },
   {
-    id: 'pants-teal', cat: 'pants',
+    id: 'pants-teal', latin: 'TEAL', cat: 'pants',
     name: 'بنطلون واسع',
     colour: 'تركواز', hex: '#1E6B5C',
     price: 750,
@@ -145,7 +145,7 @@ const PRODUCTS = [
     desc: 'نفس بنطلون الواسع، بلون تركواز غامق بيفتح شوية في النور. اللون اللي بيكسر الأسود والأبيض.'
   },
   {
-    id: 'pants-sand', cat: 'pants',
+    id: 'pants-sand', latin: 'SAND', cat: 'pants',
     name: 'بنطلون واسع',
     colour: 'رملي', hex: '#C8B79A',
     price: 750, sw: 1,
@@ -154,7 +154,7 @@ const PRODUCTS = [
     desc: 'نفس البنطلون الواسع بلون رملي فاتح، بيبان مع الأسود والأبيض من غير ما يشد العين.'
   },
   {
-    id: 'pants-clay', cat: 'pants',
+    id: 'pants-clay', latin: 'CLAY', cat: 'pants',
     name: 'بنطلون واسع',
     colour: 'طوب', hex: '#A4482B',
     price: 750, sw: 1,
@@ -163,7 +163,7 @@ const PRODUCTS = [
     desc: 'نفس القصّة والحزام المطاط، بلون طوب غامق بيكسر أي طقم غامق.'
   },
   {
-    id: 'jeans-blue', cat: 'pants',
+    id: 'jeans-blue', latin: 'JEANS', cat: 'pants',
     name: 'جينز واسع',
     colour: 'أزرق', hex: '#2E5C8A',
     price: 850,
@@ -177,7 +177,7 @@ const PRODUCTS = [
     desc: 'دنيم تقيل بلون أزرق متوسط، واسع من الوسط وبيقع على الكعب. بياخد شكله أحسن مع كل لبسة.'
   },
   {
-    id: 'jeans-black', cat: 'pants',
+    id: 'jeans-black', latin: 'BLACK', cat: 'pants',
     name: 'جينز واسع',
     colour: 'أسود', hex: '#17161A',
     price: 850, sw: 1,
@@ -186,7 +186,7 @@ const PRODUCTS = [
     desc: 'نفس الدنيم التقيل بلون أسود مغسول، بيفتح شوية عند الركبة زي أي دنيم.'
   },
   {
-    id: 'jeans-sand', cat: 'pants',
+    id: 'jeans-sand', latin: 'SAND', cat: 'pants',
     name: 'جينز واسع',
     colour: 'رملي', hex: '#C8B79A',
     price: 850, sw: 1,
@@ -195,7 +195,7 @@ const PRODUCTS = [
     desc: 'نفس الجينز بلون رملي، دنيم فاتح بيمشي مع التيشيرت الأبيض والأسود.'
   },
   {
-    id: 'jeans-teal', cat: 'pants',
+    id: 'jeans-teal', latin: 'DENIM', cat: 'pants',
     name: 'جينز واسع',
     colour: 'تركواز', hex: '#1E6B5C',
     price: 850, sw: 1,
@@ -317,7 +317,7 @@ SHOES.forEach(function (s) {
 SHOES.forEach(function (s) {
   if (PRODUCTS.some(function (p) { return p.id === s.id; })) return;
   PRODUCTS.push({
-    id: s.id, cat: 'shoes', name: 'سنيكرز ' + s.name, colour: s.colour, hex: s.hex,
+    id: s.id, latin: s.latin, cat: 'shoes', name: 'سنيكرز ' + s.name, colour: s.colour, hex: s.hex,
     price: 2200, images: s.shots, sizes: SHOE_SIZES,
     short: 'لو-توب جلد طبيعي، نعل فوم.',
     desc: s.desc
@@ -327,7 +327,7 @@ SHOES.forEach(function (s) {
 /* السنيكرز بياخدوا السعر من نفس بيانات المتجر */
 SHOES.forEach(function (s) {
   var p = PRODUCTS.filter(function (x) { return x.id === s.id; })[0];
-  if (p) s.price = p.price;
+  if (p) { s.price = p.price; p.latin = p.latin || s.latin; }
 });
 
 const FEATURED = ['tee-black', 'pants-black', 'tee-white', 'pants-teal', 'jeans-blue', 'sneaker-white', 'top-black'];

@@ -94,7 +94,7 @@
 
   /* ---------- نسخ الألوان لكل قطعة ---------- */
   var SHOEVAR = SHOES.map(function (s) {
-    return { id: s.id, colour: s.colour, img: s.hero, cw: PAL_OF_SHOE[s.id] || 'paper', price: (prod(s.id) || {}).price, name: 'سنيكرز ' + s.name, sub: s.colour, desc: s.desc || '' };
+    return { id: s.id, colour: s.colour, img: s.hero, cw: PAL_OF_SHOE[s.id] || 'paper', price: (prod(s.id) || {}).price, name: 'سنيكرز ' + s.name, sub: s.colour, latin: s.latin, desc: s.desc || '' };
   });
   function variantsOf(st) {
     if (st.shoe) return SHOEVAR;
@@ -102,7 +102,7 @@
     if (!base) return null;
     var same = PRODUCTS.filter(function (q) { return q.cat === base.cat && q.name === base.name && q.story !== false; });
     return same.map(function (q) {
-      return { id: q.id, colour: q.colour, img: PIECE[q.id] || q.images[0], cw: CW_OF[q.colour] || 'paper', price: q.price, name: q.name, sub: q.colour, desc: q.desc || q.short || '' };
+      return { id: q.id, colour: q.colour, img: PIECE[q.id] || q.images[0], cw: CW_OF[q.colour] || 'paper', price: q.price, name: q.name, sub: q.colour, latin: q.latin || latinOf(q.id), desc: q.desc || q.short || '' };
     });
   }
 
@@ -112,7 +112,7 @@
 
   function stageFor(pid) {
     var p = prod(pid); if (!p) return null;
-    return { kind: 'piece', name: p.name, sub: p.colour, latin: LAT[p.id] || 'PIECE',
+    return { kind: 'piece', name: p.name, sub: p.colour, latin: p.latin || LAT[p.id] || latinOf(p.id),
       cw: CW_OF[p.colour] || 'paper', img: PIECE[p.id] || p.images[0],
       price: p.price, priceLabel: 'السعر', desc: p.desc || p.short || '', det: 'product.html?id=' + p.id,
       detText: 'التفاصيل', addText: 'ضيف للسلة', pid: p.id, shoe: p.cat === 'shoes' };
@@ -207,6 +207,7 @@
     st.vcur = k;
     var v = st.vars[k];
     st.img = v.img; st.cw = v.cw; st.sub = v.sub; st.price = v.price; st.desc = v.desc;
+    if (v.latin && v.latin !== st.latin) { st.latin = v.latin; buildGhost(v.latin); }
     var im = curImg();
     if (im) { im.getAnimations().forEach(function (a) { a.cancel(); }); im.style.transform = ''; im.style.opacity = ''; im.src = v.img; }
     varBtns.forEach(function (b, j) {
