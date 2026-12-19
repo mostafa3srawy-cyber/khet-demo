@@ -73,7 +73,7 @@
   </div>
   <div class="ftr-bar"><span>© <span id="yr">2026</span> زرار — BUTTON</span><span>CAIRO · EGYPT</span></div>
 </footer>
-<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/data.js?v=6"></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 var BAGKEY='button-bag-v1';
@@ -89,7 +89,7 @@ var cur='all';
 function card(p){return '<a class="pc'+(p.cat==='shoes'?' shoe':'')+'" href="'+(p.cat==='shoes'?'sneaker.html?id=':'product.html?id=')+p.id+'"><div class="im"><img src="'+p.images[0]+'" alt="'+p.name+'"></div>'+
  '<div class="tx"><b>'+p.name+'</b><span>'+p.colour+'</span><span>'+money(p)+'</span></div></a>'}
 function paint(){var g=document.getElementById('grid');
- g.innerHTML=PRODUCTS.filter(function(p){return cur==='all'||p.cat===cur}).map(card).join('');
+ g.innerHTML=PRODUCTS.filter(function(p){return p.sw!==1&&(cur==='all'||p.cat===cur)}).map(card).join('');
  [].forEach.call(document.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',String(c.dataset.c===cur))})}
 document.getElementById('filters').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;cur=c.dataset.c;paint()});
 paint();

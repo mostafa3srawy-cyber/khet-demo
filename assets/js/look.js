@@ -17,13 +17,29 @@
   /* القصّات الشفافة — الخلفية البيضا اتشالت عشان القطعة تقعد على أي لون */
   var PIECE = {
     'top-black': 'assets/img/piece-top-black.webp',
+    'top-clay': 'assets/img/piece-top-clay.webp',
+    'top-sand': 'assets/img/piece-top-sand.webp',
+    'top-teal': 'assets/img/piece-top-teal.webp',
     'tee-black': 'assets/img/piece-tee-black.webp',
+    'tee-clay': 'assets/img/piece-tee-clay.webp',
+    'tee-sand': 'assets/img/piece-tee-sand.webp',
+    'tee-teal': 'assets/img/piece-tee-teal.webp',
     'tee-white': 'assets/img/p-tee-white.jpg',
     'jeans-blue': 'assets/img/piece-jeans-blue.webp',
-    'pants-black': 'assets/img/piece-pants-black.webp',
+    'jeans-black': 'assets/img/piece-jeans-black.webp',
+    'jeans-sand': 'assets/img/piece-jeans-sand.webp',
+    'jeans-teal': 'assets/img/piece-jeans-teal.webp',
+    'pants-black': 'assets/img/piece-pants-black.webp?v=2',
     'pants-teal': 'assets/img/piece-pants-teal.webp',
+    'pants-sand': 'assets/img/piece-pants-sand.webp',
+    'pants-clay': 'assets/img/piece-pants-clay.webp',
     'sneaker-white': 'assets/img/sn-white-hero.webp'
   };
+  function latinOf(id) {
+    if (LAT[id]) return LAT[id];
+    var head = String(id).split('-')[0];
+    return ({ tee: 'TEE', top: 'SLEEVE', pants: 'PANTS', jeans: 'JEANS' })[head] || 'PIECE';
+  }
   var CW_OF = { 'أسود': 'ink', 'أبيض': 'paper', 'أزرق': 'indigo', 'تركواز': 'teal', 'رملي': 'sand', 'طوب': 'clay' };
   var LAT = { 'top-black': 'SLEEVE', 'tee-black': 'TEE', 'tee-white': 'TEE', 'jeans-blue': 'JEANS', 'pants-black': 'PANTS', 'pants-teal': 'PANTS', 'sneaker-white': 'ORIGIN' };
   var PAL_OF_SHOE = { 'sneaker-white': 'paper', 'sn-black': 'ink', 'sn-teal': 'teal', 'sn-rust': 'clay', 'sn-sand': 'sand' };
@@ -36,7 +52,7 @@
     if (st.shoe) return SHOEVAR;
     var base = prod(st.pid);
     if (!base) return null;
-    var same = PRODUCTS.filter(function (q) { return q.cat === base.cat && q.name === base.name; });
+    var same = PRODUCTS.filter(function (q) { return q.cat === base.cat && q.name === base.name && q.story !== false; });
     return same.map(function (q) {
       return { id: q.id, colour: q.colour, img: PIECE[q.id] || q.images[0], cw: CW_OF[q.colour] || 'paper', price: q.price, name: q.name, sub: q.colour };
     });

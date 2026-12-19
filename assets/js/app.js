@@ -174,7 +174,7 @@
     var grid = $('#shopGrid'); if (!grid) return;
     var active = 'all';
     function paint() {
-      var list = PRODUCTS.filter(function (p) { return active === 'all' || p.cat === active; });
+      var list = PRODUCTS.filter(function (p) { return p.sw !== 1 && (active === 'all' || p.cat === active); });
       grid.innerHTML = list.map(function (p) { return productCard(p, ''); }).join('');
       $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.cat === active)); });
       observeReveal();
@@ -229,7 +229,7 @@
 
     // related
     var rel = $('#related');
-    if (rel) rel.innerHTML = PRODUCTS.filter(function (x) { return x.id !== p.id; }).slice(0, 4).map(function (x) { return productCard(x, ''); }).join('');
+    if (rel) rel.innerHTML = PRODUCTS.filter(function (x) { return x.id !== p.id && x.sw !== 1; }).slice(0, 4).map(function (x) { return productCard(x, ''); }).join('');
   }
 
   function paintBagPage() {

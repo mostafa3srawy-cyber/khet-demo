@@ -38,7 +38,34 @@ const PRODUCTS = [
     desc: 'قطن تقيل ٢٤٠ جرام، قصّة واسعة شوية على الجسم، ورقبة مدورة بتقعد مظبوطة بعد الغسيل. القطعة اللي بتلبسها لوحدها أو تحت حاجة.'
   },
   {
-    id: 'tee-white', cat: 'tees',
+    id: 'tee-clay', cat: 'tees',
+    name: 'تيشيرت قطن تقيل',
+    colour: 'طوب', hex: '#A4482B',
+    price: 450, sw: 1,
+    images: ['assets/img/piece-tee-clay.webp'],
+    short: 'نفس التيشيرت، لون طوب غامق.',
+    desc: 'نفس القطن التقيل والقصّة الواسعة، بلون طوب غامق بيدفّي الشكل. اللون اللي بيتلبس لوحده من غير مجهود.'
+  },
+  {
+    id: 'tee-sand', cat: 'tees',
+    name: 'تيشيرت قطن تقيل',
+    colour: 'رملي', hex: '#C8B79A',
+    price: 450, sw: 1,
+    images: ['assets/img/piece-tee-sand.webp'],
+    short: 'نفس التيشيرت، لون رملي.',
+    desc: 'نفس التيشيرت بلون رملي فاتح، بيفتح الصورة وبيمشي مع الأسود والجينز.'
+  },
+  {
+    id: 'tee-teal', cat: 'tees',
+    name: 'تيشيرت قطن تقيل',
+    colour: 'تركواز', hex: '#1E6B5C',
+    price: 450, sw: 1,
+    images: ['assets/img/piece-tee-teal.webp'],
+    short: 'نفس التيشيرت، لون تركواز غامق.',
+    desc: 'نفس التيشيرت بلون تركواز غامق، نفس تركواز البنطلون بالظبط عشان يتلبسوا طقم.'
+  },
+  {
+    id: 'tee-white', cat: 'tees', story: false,
     name: 'تيشيرت قطن تقيل',
     colour: 'أبيض', hex: '#F2F0EA',
     price: 450,
@@ -54,6 +81,33 @@ const PRODUCTS = [
     images: ['assets/img/p-top-black.jpg', 'assets/img/p-top-1.jpg'],
     short: 'كم طويل، قصّة على الجسم.',
     desc: 'لونج سليف قصّة على الجسم، قماش فيه ليكرا خفيفة فبيتحرك معاك من غير ما يشد. بيتلبس تحت تيشيرت أو لوحده.'
+  },
+  {
+    id: 'top-clay', cat: 'tees',
+    name: 'لونج سليف ضيّق',
+    colour: 'طوب', hex: '#A4482B',
+    price: 550, sw: 1,
+    images: ['assets/img/piece-top-clay.webp'],
+    short: 'نفس اللونج سليف، لون طوب.',
+    desc: 'نفس القصّة الضيّقة والليكرا الخفيفة، بلون طوب غامق. بيتلبس تحت تيشيرت أو لوحده.'
+  },
+  {
+    id: 'top-sand', cat: 'tees',
+    name: 'لونج سليف ضيّق',
+    colour: 'رملي', hex: '#C8B79A',
+    price: 550, sw: 1,
+    images: ['assets/img/piece-top-sand.webp'],
+    short: 'نفس اللونج سليف، لون رملي.',
+    desc: 'نفس اللونج سليف بلون رملي فاتح، بيبان ناعم تحت الجاكيت أو التيشيرت.'
+  },
+  {
+    id: 'top-teal', cat: 'tees',
+    name: 'لونج سليف ضيّق',
+    colour: 'تركواز', hex: '#1E6B5C',
+    price: 550, sw: 1,
+    images: ['assets/img/piece-top-teal.webp'],
+    short: 'نفس اللونج سليف، لون تركواز.',
+    desc: 'نفس اللونج سليف بلون تركواز غامق، نفس تركواز البنطلون.'
   },
   {
     id: 'pants-black', cat: 'pants',
@@ -74,6 +128,24 @@ const PRODUCTS = [
     desc: 'نفس بنطلون الواسع، بلون تركواز غامق بيفتح شوية في النور. اللون اللي بيكسر الأسود والأبيض.'
   },
   {
+    id: 'pants-sand', cat: 'pants',
+    name: 'بنطلون واسع',
+    colour: 'رملي', hex: '#C8B79A',
+    price: 750, sw: 1,
+    images: ['assets/img/piece-pants-sand.webp'],
+    short: 'نفس البنطلون، لون رملي.',
+    desc: 'نفس البنطلون الواسع بلون رملي فاتح، بيبان مع الأسود والأبيض من غير ما يشد العين.'
+  },
+  {
+    id: 'pants-clay', cat: 'pants',
+    name: 'بنطلون واسع',
+    colour: 'طوب', hex: '#A4482B',
+    price: 750, sw: 1,
+    images: ['assets/img/piece-pants-clay.webp'],
+    short: 'نفس البنطلون، لون طوب.',
+    desc: 'نفس القصّة والحزام المطاط، بلون طوب غامق بيكسر أي طقم غامق.'
+  },
+  {
     id: 'jeans-blue', cat: 'pants',
     name: 'جينز واسع',
     colour: 'أزرق', hex: '#2E5C8A',
@@ -81,6 +153,33 @@ const PRODUCTS = [
     images: ['assets/img/p-jeans-blue.jpg', 'assets/img/p-jeans-2.jpg'],
     short: 'دنيم تقيل، واسع من الوسط.',
     desc: 'دنيم تقيل بلون أزرق متوسط، واسع من الوسط وبيقع على الكعب. بياخد شكله أحسن مع كل لبسة.'
+  },
+  {
+    id: 'jeans-black', cat: 'pants',
+    name: 'جينز واسع',
+    colour: 'أسود', hex: '#17161A',
+    price: 850, sw: 1,
+    images: ['assets/img/piece-jeans-black.webp'],
+    short: 'نفس الجينز، أسود مغسول.',
+    desc: 'نفس الدنيم التقيل بلون أسود مغسول، بيفتح شوية عند الركبة زي أي دنيم.'
+  },
+  {
+    id: 'jeans-sand', cat: 'pants',
+    name: 'جينز واسع',
+    colour: 'رملي', hex: '#C8B79A',
+    price: 850, sw: 1,
+    images: ['assets/img/piece-jeans-sand.webp'],
+    short: 'نفس الجينز، رملي.',
+    desc: 'نفس الجينز بلون رملي، دنيم فاتح بيمشي مع التيشيرت الأبيض والأسود.'
+  },
+  {
+    id: 'jeans-teal', cat: 'pants',
+    name: 'جينز واسع',
+    colour: 'تركواز', hex: '#1E6B5C',
+    price: 850, sw: 1,
+    images: ['assets/img/piece-jeans-teal.webp'],
+    short: 'نفس الجينز، تركواز.',
+    desc: 'نفس الجينز بلون تركواز غامق، أجرأ لون في الدنيم.'
   },
   {
     id: 'sneaker-white', cat: 'shoes',
