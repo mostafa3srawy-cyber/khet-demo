@@ -93,7 +93,8 @@ body.lookbody{padding-top:0;background:var(--bg);color:var(--ink)}
 .skpin .hexbox{color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .skpin .skbar2 .gd{color:var(--ink)}
 .skpin .skadd{color:var(--ink)}
-.skpin .skghost b{color:var(--ink);opacity:.075}
+.skpin .skghost b{color:var(--ink);opacity:.075;display:inline-block;white-space:nowrap}
+.skghost b .ch{display:inline-block;will-change:transform}
 .skpin .arw{background:color-mix(in srgb,var(--ink) 96%,transparent);color:var(--bg)}
 .skpin .dot{background:color-mix(in srgb,var(--ink) 92%,transparent)}
 .skpin .dot.on em{color:var(--ink)}

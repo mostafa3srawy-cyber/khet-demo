@@ -207,9 +207,8 @@
     st.vcur = k;
     var v = st.vars[k];
     st.img = v.img; st.cw = v.cw; st.sub = v.sub; st.price = v.price; st.desc = v.desc;
-    if (v.latin && v.latin !== st.latin) { st.latin = v.latin; buildGhost(v.latin); }
-    var im = curImg();
-    if (im) { im.getAnimations().forEach(function (a) { a.cancel(); }); im.style.transform = ''; im.style.opacity = ''; im.src = v.img; }
+    if (v.latin && v.latin !== st.latin) { st.latin = v.latin; swapGhost(v.latin); }
+    slidePiece(v, k);
     varBtns.forEach(function (b, j) {
       var on = j === k;
       b.classList.toggle('on', on);
@@ -223,6 +222,39 @@
     setDesc(v.desc);
     updateArrows();
     fitGhost();
+  }
+  /* نفس حركة صفحة السنيكرز بالظبط: القديمة تلف وتخرج، والجديدة تدخل وراها */
+  var pBusy = false;
+  function slidePiece(v, k) {
+    var st = stages[cur];
+    var layer = layers[cur];
+    var im = curImg();
+    if (!layer || !im) return;
+    var dir = (k > (st.lastK == null ? k : st.lastK)) ? 1 : -1;
+    st.lastK = k;
+    im.getAnimations().forEach(function (a) { a.cancel(); });
+    im.style.transform = ''; im.style.opacity = '';
+
+    if (RM || !layer.animate) { im.src = v.img; return; }
+
+    /* صورة قديمة فوق الجديدة، تخرج بنفس حركة السنيكرز */
+    var lr = layer.getBoundingClientRect(), ir = im.getBoundingClientRect();
+    var old = im.cloneNode(false);
+    old.className = (im.className ? im.className + ' ' : '') + 'swclone';
+    old.style.cssText = 'position:absolute;z-index:2;pointer-events:none;object-fit:contain;' +
+      'left:' + (ir.left - lr.left) + 'px;top:' + (ir.top - lr.top) + 'px;' +
+      'width:' + ir.width + 'px;height:' + ir.height + 'px';
+    layer.appendChild(old);
+    old.animate([{ transform: 'none', opacity: 1 },
+      { transform: 'translateX(' + (-dir * 34) + '%) rotate(' + (-dir * 7) + 'deg)', opacity: 0 }],
+      { duration: 340, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
+    setTimeout(function () { if (old.parentNode) old.remove(); }, 700);
+
+    im.src = v.img;
+    im.animate([{ transform: 'translateX(' + (dir * 30) + '%) rotate(' + (dir * 6) + 'deg)', opacity: 0 },
+      { opacity: 1, offset: .3 },
+      { transform: 'none', opacity: 1 }],
+      { duration: 820, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
   }
   function pickVar(k) { applyVar(k); }
 
@@ -284,8 +316,36 @@
   /* ---------- الكلمة الكبيرة ورا القطعة ---------- */
   function buildGhost(txt) {
     if (!ghost) return;
-    ghost.textContent = txt || '';
+    var t = String(txt || '');
+    ghost.innerHTML = '';
+    t.split('').forEach(function (c) {
+      var sp = document.createElement('span');
+      sp.className = 'ch';
+      sp.textContent = c === ' ' ? '\u00A0' : c;
+      ghost.appendChild(sp);
+    });
     fitGhost();
+  }
+  /* نفس حركة صفحة السنيكرز: الحروف تخرج من تحت وتدخل من تحت بتتابع */
+  var gTok = 0;
+  function swapGhost(txt) {
+    if (!ghost) return;
+    var tok = ++gTok;
+    if (RM) { buildGhost(txt); return; }
+    var old = [].slice.call(ghost.querySelectorAll('.ch'));
+    if (!old.length) { buildGhost(txt); return; }
+    var anims = old.map(function (c, k) {
+      return c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(110%)' }],
+        { duration: 300, delay: k * 14, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+    });
+    Promise.all(anims.map(function (a) { return a.finished.catch(function () {}); })).then(function () {
+      if (tok !== gTok) return;
+      buildGhost(txt);
+      [].slice.call(ghost.querySelectorAll('.ch')).forEach(function (c, k) {
+        c.animate([{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }],
+          { duration: 760, delay: k * 30, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      });
+    });
   }
   function fitGhost() {
     var st = $('hero'), im = curImg();
@@ -303,7 +363,6 @@
     ghost.style.fontSize = fs.toFixed(1) + 'px';
     ghost.style.display = prevDisp || '';
   }
-  function swapGhost(txt) { buildGhost(txt); }
 
   /* ---------- النصوص المقنّعة ---------- */
   function slide(el, txt) {
@@ -326,7 +385,7 @@
     cur = i;
     var s = stages[i];
     setCw(s.cw);
-    buildGhost(s.latin);
+    swapGhost(s.latin);
     if ($('num')) $('num').textContent = AR(i + 1);
     if ($('nm')) $('nm').textContent = s.name;
     if ($('sb')) $('sb').textContent = s.sub;
@@ -485,7 +544,6 @@
         try { el.setPointerCapture(pid); } catch (err) {}
       }
       dx = ddx;
-      followDrag(dx);
     }, { passive: true });
     var end = function (e) {
       if (!active || e.pointerId !== pid) return;
