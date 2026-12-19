@@ -122,7 +122,7 @@
   /* opts = { pins:[productIds], name, fig? }  — من غير fig مفيش مرحلة شخصية */
   function mount(opts) {
     story = $('story'); stick = $('stick'); stack = $('stack');
-    pick = $('pick'); aPrev = $('lprev'); aNext = $('lnext');
+    pick = $('pick'); aPrev = $('lprev'); aNext = $('lnext'); heroEl = $('hero');
     ghost = $('ghost'); rail = $('rail'); prog = $('lprog') || $('prog'); hint = $('lhint') || $('hint');
     if (!story) return;
     opts = opts || {};
@@ -157,6 +157,7 @@
     prog.innerHTML = '';
     for (var j = 0; j < N; j++) prog.appendChild(document.createElement('i'));
     cur = -1; curCw = '';
+    attachSwipe(heroEl); attachSwipe(rail);
     buildGhost(stages[0].latin);
     setCw(stages[0].cw);
     setActive(0);
@@ -202,22 +203,29 @@
       updateArrows();
     });
   }
-  function pickVar(k) {
+  function centerRail(k) {
+    if (!varBtns[k]) return;
+    var r = rail.getBoundingClientRect(), b = varBtns[k].getBoundingClientRect();
+    rail.scrollLeft += (b.left - r.left) - (r.width - b.width) / 2;
+    setTimeout(updateArrows, 240);
+  }
+  function applyVar(k) {
     var st = stages[cur];
     if (!st || !st.vars || !st.vars[k]) return;
     st.vcur = k;
     var v = st.vars[k];
-    st.img = v.img; st.cw = v.cw; st.sub = v.sub; st.price = v.price;
-    var im = layers[cur].querySelector('img');
-    im.src = v.img;
+    st.img = v.img; st.cw = v.cw; st.sub = v.sub; st.price = v.price; st.desc = v.desc;
     varBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === k)); });
     setCw(v.cw); slide($('sb'), v.sub); slide($('prc'), money(v.price ? { price: v.price } : null));
     setDesc(v.desc);
-    if (varBtns[k]) {
-      var r = rail.getBoundingClientRect(), b = varBtns[k].getBoundingClientRect();
-      rail.scrollLeft += (b.left - r.left) - (r.width - b.width) / 2;
-      setTimeout(updateArrows, 240);
-    }
+    centerRail(k);
+  }
+  function pickVar(k) {
+    var st = stages[cur];
+    if (!st || !st.vars || !st.vars[k]) return;
+    applyVar(k);
+    var im = layers[cur] && layers[cur].querySelector('img');
+    if (im) { im.getAnimations().forEach(function (a) { a.cancel(); }); im.style.transform = ''; im.style.opacity = ''; im.src = st.vars[k].img; }
   }
 
   /* ---------- الثيم ---------- */
@@ -348,6 +356,7 @@
     var det = $('det'), add = $('add');
     det.href = s.det; det.textContent = s.detText;
     add.textContent = s.addText;
+    resetImgs();
     buildRail(i);
     buildChips(s.pid);
     setDesc(s.desc);
@@ -434,6 +443,115 @@
     var p = prod(s.pid);
     if (p) openSizes(p);
   });
+
+
+  /* ---------- سحب أفقي: بيغيّر اللون والقطعة بتتحرك في اتجاه السحب ---------- */
+  var heroEl = null, swBusy = false;
+  function heroW() { return (heroEl && heroEl.clientWidth) || 320; }
+  function curImg() { var l = layers[cur]; return l ? l.querySelector('img') : null; }
+  function resetImgs() {
+    for (var i = 0; i < layers.length; i++) {
+      var im = layers[i].querySelector('img');
+      if (im) { im.getAnimations().forEach(function (a) { a.cancel(); }); im.style.transform = ''; im.style.opacity = ''; }
+      var ex = layers[i].querySelector('.swclone');
+      if (ex) ex.remove();
+    }
+  }
+  function followDrag(dx) {
+    var im = curImg(); if (!im) return;
+    var w = heroW(), lim = w * 0.95;
+    var d = Math.max(-lim, Math.min(lim, dx));
+    var k = 1 - Math.min(0.06, Math.abs(d) / w * 0.12);
+    im.style.transform = 'translate3d(' + d.toFixed(1) + 'px,0,0) scale(' + k.toFixed(3) + ')';
+    im.style.opacity = String(1 - Math.min(0.35, Math.abs(d) / w * 0.55));
+  }
+  function springBack() {
+    var im = curImg(); if (!im) return;
+    im.animate([{ transform: im.style.transform || 'none', opacity: im.style.opacity || '1' },
+                { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 }],
+      { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = function () {
+      im.style.transform = ''; im.style.opacity = '';
+    };
+  }
+  function swipeTo(dir, fromDx) {
+    var st = stages[cur];
+    if (!st || !st.vars || !st.vars.length || swBusy) return;
+    var k = (st.vcur + (dir < 0 ? 1 : -1) + st.vars.length) % st.vars.length;
+    var im = curImg(); if (!im) { pickVar(k); return; }
+    var w = heroW();
+    var layer = layers[cur];
+    swBusy = true;
+    applyVar(k);
+    var v = st.vars[k];
+    var nimg = im.cloneNode(false);
+    nimg.className = 'swclone';
+    nimg.src = v.img; nimg.alt = v.colour;
+    nimg.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;';
+    layer.appendChild(nimg);
+    var outFrom = (typeof fromDx === 'number') ? 'translate3d(' + fromDx.toFixed(1) + 'px,0,0)' : 'translate3d(0,0,0)';
+    var out = im.animate([
+      { transform: outFrom, opacity: 1 },
+      { transform: 'translate3d(' + (dir * w * 0.9).toFixed(1) + 'px,0,0) scale(.96)', opacity: 0 }
+    ], { duration: 300, easing: 'cubic-bezier(.4,0,.7,1)', fill: 'forwards' });
+    var inn = nimg.animate([
+      { transform: 'translate3d(' + (-dir * w * 0.62).toFixed(1) + 'px,0,0) scale(.97)', opacity: 0 },
+      { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 }
+    ], { duration: 430, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+    var done = function () {
+      out.cancel(); inn.cancel();
+      im.style.transform = ''; im.style.opacity = '';
+      im.src = v.img;
+      nimg.remove();
+      swBusy = false;
+    };
+    Promise.all([out.finished.catch(function () {}), inn.finished.catch(function () {})]).then(done);
+    setTimeout(function () { if (swBusy) done(); }, 700);
+  }
+  var swallowClick = false;
+  function attachSwipe(el) {
+    if (!el) return;
+    var sx = 0, sy = 0, dx = 0, active = false, horiz = false, pid = null, t0 = 0;
+    el.addEventListener('pointerdown', function (e) {
+      if (swBusy) return;
+      var st = stages[cur];
+      if (!st || !st.vars || !st.vars.length) return;
+      if (e.target.closest && e.target.closest('.larw')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      active = true; horiz = false; dx = 0; sx = e.clientX; sy = e.clientY; t0 = performance.now(); pid = e.pointerId;
+    }, { passive: true });
+    el.addEventListener('pointermove', function (e) {
+      if (!active || e.pointerId !== pid) return;
+      var ddx = e.clientX - sx, ddy = e.clientY - sy;
+      if (!horiz) {
+        if (Math.abs(ddx) < 8 && Math.abs(ddy) < 8) return;
+        if (Math.abs(ddy) > Math.abs(ddx)) { active = false; return; }
+        horiz = true;
+        try { el.setPointerCapture(pid); } catch (err) {}
+      }
+      dx = ddx;
+      followDrag(dx);
+    }, { passive: true });
+    var end = function (e) {
+      if (!active || e.pointerId !== pid) return;
+      active = false;
+      if (!horiz) return;
+      horiz = false;
+      var w = heroW(), dt = Math.max(1, performance.now() - t0), vel = Math.abs(dx) / dt;
+      var go = Math.abs(dx) >= Math.max(42, w * 0.14) || (Math.abs(dx) >= Math.max(32, w * 0.09) && vel > 0.7);
+      swallowClick = true;
+      setTimeout(function () { swallowClick = false; }, 420);
+      if (go) swipeTo(dx < 0 ? -1 : 1, dx); else springBack();
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', function (e) {
+      if (!active || e.pointerId !== pid) return;
+      active = false;
+      if (horiz) { horiz = false; springBack(); }
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (swallowClick && e.target.closest && e.target.closest('#rail')) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
 
   /* ---------- أسهم صف الألوان ---------- */
   function step(k) {

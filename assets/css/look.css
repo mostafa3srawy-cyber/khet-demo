@@ -12,10 +12,10 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
-body.lookbody{padding-top:0;background:var(--bg);color:var(--ink)}
+body.lookbody{padding-top:0;background:var(--bg);color:var(--ink);transition:background-color .45s ease,color .45s ease}
 
 /* ===== الهيكل: مسرح ثابت بيتحرك محتواه بالسكرول ===== */
-.story{position:relative;background:var(--bg);color:var(--ink)}
+.story{position:relative;background:var(--bg);color:var(--ink);transition:background-color .45s ease,color .45s ease}
 .lstick{position:sticky;top:0;height:100svh;padding-top:var(--head);display:flex;justify-content:center;overflow:hidden}
 .lsi{position:relative;width:min(100%,var(--maxw));height:100%;display:flex;flex-direction:column;min-height:0;
   padding:calc(10 * var(--u)) var(--gutter) calc(18 * var(--u));gap:calc(6 * var(--u))}
@@ -33,7 +33,7 @@ body.lookbody{padding-top:0;background:var(--bg);color:var(--ink)}
 .lname small{display:block;font-size:max(10px,calc(10.5 * var(--u)));color:var(--muted);margin-top:calc(3 * var(--u));white-space:nowrap}
 
 /* ===== المسرح: القطعة + الكلمة الكبيرة ===== */
-.lhero{position:relative;flex:1 1 auto;min-height:calc(180 * var(--u));overflow:hidden}
+.lhero{position:relative;flex:1 1 auto;min-height:calc(180 * var(--u));overflow:hidden;touch-action:pan-y}
 .lspot{position:absolute;inset:-6% -10%;pointer-events:none;
   background:radial-gradient(closest-side at 50% 50%, rgba(255,255,255,.20), rgba(255,255,255,.06) 55%, transparent 74%)}
 .lghost{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);display:flex;width:max-content;
@@ -84,7 +84,8 @@ body.lookbody{padding-top:0;background:var(--bg);color:var(--ink)}
 .larw[disabled]{opacity:.28}
 .lpick:not(.has) .larw{display:none}
 .lshots{display:flex;align-items:flex-end;justify-content:safe center;gap:calc(6 * var(--u));flex:1 1 auto;
-  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:calc(3 * var(--u)) 2px calc(13 * var(--u))}
+  overflow-x:hidden;overflow-y:hidden;scrollbar-width:none;touch-action:pan-y;
+  padding:calc(3 * var(--u)) 2px calc(13 * var(--u))}
 .lshots::-webkit-scrollbar{display:none}
 .lshot{position:relative;flex:none;width:calc(34 * var(--u));height:calc(34 * var(--u));border-radius:50%;
   background:var(--surface);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ink) 20%, transparent);
