@@ -59,6 +59,21 @@
     });
   });
 
+  /* ---------- نسخ الألوان لكل قطعة (زي صف ألوان السنيكرز) ---------- */
+  var SHOEVAR = SHOES.map(function (s) {
+    return { id: s.id, colour: s.colour, img: s.hero, cw: PAL_OF_SHOE[s.id] || 'paper', price: (prod(s.id) || {}).price, name: 'سنيكرز ' + s.name, sub: s.colour };
+  });
+  function variantsOf(st) {
+    if (st.shoe) return SHOEVAR;
+    var base = prod(st.pid);
+    if (!base) return null;
+    var same = PRODUCTS.filter(function (q) { return q.cat === base.cat && q.name === base.name; });
+    return same.map(function (q) {
+      return { id: q.id, colour: q.colour, img: PIECE[q.id] || q.images[0], cw: CW_OF[q.colour] || 'paper', price: q.price, name: q.name, sub: q.colour };
+    });
+  }
+  stages.forEach(function (st) { st.vars = variantsOf(st); st.vcur = 0; if (st.vars) { st.vars.forEach(function (v, i) { if (v.id === st.pid) st.vcur = i; }); } });
+
   var N = stages.length;
   var story = $('story'), stick = $('stick'), stack = $('stack'), ghost = $('ghost'),
       rail = $('rail'), prog = $('prog'), hint = $('hint');
@@ -76,35 +91,32 @@
   layers[0].style.opacity = 1;
 
   /* ---------- شريط ألوان السنيكرز ---------- */
-  var shoeBtns = [], shoeIdx = 0;
-  SHOES.forEach(function (s, k) {
-    if (s.id === 'sneaker-white') shoeIdx = k;
-  });
-  SHOES.forEach(function (s, k) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'lsh';
-    b.setAttribute('aria-label', 'لون ' + s.colour);
-    b.setAttribute('aria-pressed', String(k === shoeIdx));
-    var im = new Image(); im.src = s.thumb; im.alt = ''; b.appendChild(im);
-    b.addEventListener('click', function () { pickShoe(k); });
-    rail.appendChild(b); shoeBtns.push(b);
-  });
-
-  var shoeStage = -1;
-  for (var k = 0; k < stages.length; k++) if (stages[k].shoe) shoeStage = k;
-
-  function pickShoe(k) {
-    shoeIdx = k;
-    var s = SHOES[k];
-    shoeBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === k)); });
-    if (shoeStage > -1) {
-      var st = stages[shoeStage];
-      st.img = s.hero; st.cw = PAL_OF_SHOE[s.id] || 'paper';
-      st.sub = s.colour;
-      var im = layers[shoeStage].querySelector('img');
-      im.src = s.hero;
-      if (cur === shoeStage) { setCw(st.cw); slide($('sb'), st.sub); }
-    }
+  var varBtns = [];
+  function buildRail(i) {
+    var st = stages[i];
+    rail.innerHTML = ''; varBtns = [];
+    if (!st.vars) return;
+    st.vars.forEach(function (v, k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'lsh';
+      b.setAttribute('aria-label', v.colour);
+      b.setAttribute('aria-pressed', String(k === st.vcur));
+      b.style.setProperty('--sw', (prod(v.id) || {}).hex || '#888');
+      b.innerHTML = '<span class="dot"></span>';
+      b.addEventListener('click', function () { pickVar(k); });
+      rail.appendChild(b); varBtns.push(b);
+    });
+  }
+  function pickVar(k) {
+    var st = stages[cur];
+    if (!st || !st.vars || !st.vars[k]) return;
+    st.vcur = k;
+    var v = st.vars[k];
+    st.img = v.img; st.cw = v.cw; st.sub = v.sub; st.price = v.price;
+    var im = layers[cur].querySelector('img');
+    im.src = v.img;
+    varBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === k)); });
+    setCw(v.cw); slide($('sb'), v.sub); slide($('prc'), money(v.price ? { price: v.price } : null));
   }
 
   /* ---------- الثيم ---------- */
@@ -198,7 +210,8 @@
     var det = $('det'), add = $('add');
     det.href = s.det; det.textContent = s.detText;
     add.textContent = s.addText;
-    rail.classList.toggle('on', s.shoe === true);
+    buildRail(i);
+    rail.classList.toggle('on', !!(s.vars && s.vars.length));
     document.title = s.name + ' — زرار';
     [].forEach.call(prog.children, function (b, j) { b.style.background = j === i ? 'var(--ink)' : 'var(--line)'; });
   }
