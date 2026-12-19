@@ -4,24 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f2e5b">
-<title>سنيكرز — خيط</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>سنيكرز — زرار</title>
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="favicon-180.png">
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
-<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/pages.css?v=4">
+<link rel="stylesheet" href="assets/css/chrome.css?v=1">
 <link rel="stylesheet" href="assets/css/sneakers.css?v=3">
+<script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 </head>
-<body>
+<body class="skbody">
+<header class="hdr">
+  <a class="hdr-brand" href="index.html" aria-label="زرار BUTTON — الرئيسية">
+    <span class="hdr-mark" aria-hidden="true"></span>
+    <span class="hdr-name"><b>BUTTON</b><i>زرار</i></span>
+  </a>
+  <nav class="hdr-nav" aria-label="أقسام الموقع">
+    <a href="index.html" data-nav="index">الرئيسية</a>
+    <a href="shop.html" data-nav="shop">المتجر</a>
+    <a href="sneakers.html" data-nav="sneakers">سنيكرز</a>
+    <a href="about.html" data-nav="about">الحكاية</a>
+  </nav>
+  <div class="hdr-acts">
+    <button class="hdr-cw" id="cwBtn" type="button" aria-expanded="false" aria-controls="cwPanel" aria-label="غيّر لون الموقع"><span class="cw-dot"></span></button>
+    <a class="hdr-bag" href="bag.html" aria-label="السلة"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><em id="count">٠</em></a>
+  </div>
+</header>
+<div class="cwp" id="cwPanel" hidden>
+  <b>لون الموقع</b>
+  <div class="cwp-list" id="cwList"></div>
+</div>
 <div class="skp" id="page">
   <div class="skpin">
-    <div class="sktop">
-      <span class="skmark">SNEAKERS</span>
-      <span class="skacts">
-        <a class="skback" href="sneakers.html" aria-label="رجوع"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        <a class="skbag" href="bag.html" aria-label="السلة"><svg width="19" height="21" viewBox="0 0 24 26" fill="none" stroke-width="1.5"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><em id="count">0</em></a>
-      </span>
-    </div>
-
-    <div class="skid">
+<div class="skid">
       <span class="sknum"><svg class="hx" width="34" height="38" viewBox="0 0 34 38" preserveAspectRatio="none"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10" fill="#fff" stroke="#F3D26D" stroke-width="2.6"/></svg><b id="no">١</b></span>
       <div class="sknm"><h1 id="name">—</h1><small id="sub">—</small></div>
     </div>
@@ -67,7 +83,7 @@
 
 <script src="assets/js/data.js?v=3"></script>
 <script>
-var BAGKEY='khet-bag-v1';
+var BAGKEY='button-bag-v1';
 function bagGet(){try{return JSON.parse(localStorage.getItem(BAGKEY)||'[]')}catch(e){return []}}
 function bagSet(b){try{localStorage.setItem(BAGKEY,JSON.stringify(b))}catch(e){};bagPaint()}
 function bagCount(){return bagGet().reduce(function(n,l){return n+l.qty},0)}
@@ -98,9 +114,11 @@ document.getElementById('dots').innerHTML=SHOES.map(function(s){
 
 function paint(s){
   cur=s; size=null;
-  document.title='سنيكرز '+s.name+' — خيط';
+  document.title='سنيكرز '+s.name+' — زرار';
   var page=document.getElementById('page');
   page.style.setProperty('--b1',s.b1); page.style.setProperty('--b2',s.b2);
+  document.documentElement.style.setProperty('--b1',s.b1);
+  document.documentElement.style.setProperty('--b2',s.b2);
   var m=document.querySelector('meta[name=theme-color]'); if(m)m.setAttribute('content',s.b1);
   document.getElementById('no').textContent=ar(SHOES.indexOf(s)+1);
   document.getElementById('name').textContent=s.name;
@@ -121,7 +139,7 @@ function fitGhost(){
   g.style.fontSize='100px';
   var w=g.getBoundingClientRect().width||1;
   var cap=(im.getBoundingClientRect().height||300)*0.46;
-  var fs=Math.min(cap,Math.max(40,100*(st.clientWidth*1.45)/w));
+  var fs=Math.min(cap,Math.max(40,100*(st.clientWidth*0.97)/w));
   g.style.fontSize=fs.toFixed(1)+'px';
 }
 window.addEventListener('resize',fitGhost);
@@ -170,5 +188,6 @@ function addToBag(){
 }
 document.getElementById('add').addEventListener('click',addToBag);
 </script>
+<script src="assets/js/chrome.js?v=1"></script>
 </body>
 </html>

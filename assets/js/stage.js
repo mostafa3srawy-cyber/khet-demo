@@ -9,11 +9,11 @@
   var KEYS = ['bgA', 'bgB', 'bgDeep', 'glow', 'ink', 'sub', 'esp', 'gold', 'tip', 'pale', 'sh', 'disc', 'keyInk', 'hexS'];
   var AR = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   var $ = function (id) { return document.getElementById(id); };
-  var BAGKEY = 'khet-bag-v1';
+  var BAGKEY = 'button-bag-v1';
 
   var stage = $('stage'), track = $('track'), pill = $('pill'), floatEl = $('float'),
       ghost = $('ghost'), heroEl = document.querySelector('.sihero'), shadow = $('shadow'),
-      bagBtn = $('bag'), badge = $('badge');
+      bagBtn = $('bag') || $('count'), badge = $('badge') || document.createElement('em');
 
   var layers = [], thumbs = [], cur = 0, busy = false, queued = null, started = false;
 
@@ -139,7 +139,7 @@
     slideText($('num'), AR(i + 1));
     slideText($('sub'), s.sub);
     slideText($('desc'), s.desc);
-    document.title = 'سنيكرز ' + s.name + ' — خيط';
+    document.title = 'سنيكرز ' + s.name + ' — زرار';
     var link = $('more'); if (link) link.href = 'sneaker.html?id=' + s.id;
     var done = function () { busy = false; if (queued !== null) { var q = queued; queued = null; go(q); } };
     if (RM) { old.classList.remove('on'); nw.classList.add('on'); done(); return; }

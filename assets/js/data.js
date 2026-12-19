@@ -1,12 +1,12 @@
 /* ==========================================================================
-   KHET / خيط — data.js
+   BUTTON / زرار — data.js
    Everything the site needs to become a real shop lives in this one file.
    Swap the values here, drop new photos into assets/img/, and the pages follow.
    ========================================================================== */
 
 const KHET = {
-  name: 'خيط',
-  latin: 'KHET',
+  name: 'زرار',
+  latin: 'BUTTON',
   /* ↓↓↓  اللي ناقص من صاحب البراند  ↓↓↓ */
   whatsapp: '',            // رقم الواتساب للطلبات — فاضي عن قصد. حط الرقم هنا (مثال: '2010xxxxxxxx')
   instagram: '',           // حساب الإنستجرام — فاضي عن قصد

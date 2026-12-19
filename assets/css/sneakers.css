@@ -2,7 +2,7 @@
 :root{--acc:#F3D26D}
 
 /* ===== الصفحة (شاشة واحدة، مفيش سكرول) ===== */
-.skp{position:fixed;inset:0;display:flex;justify-content:center;overflow:hidden;
+.skp{position:fixed;inset:var(--head) 0 0 0;display:flex;justify-content:center;overflow-x:hidden;overflow-y:auto;
   background:linear-gradient(180deg,var(--b1,#1f2e5b) 0%,var(--b2,#3b4689) 100%);color:#fff}
 .skpin{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:10px 16px 14px;min-height:0}
 .skp a{color:inherit;text-decoration:none}

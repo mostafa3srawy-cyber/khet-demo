@@ -1,0 +1,113 @@
+/* ==========================================================================
+   زرار / BUTTON — chrome.css
+   هيدر واحد وفوتر واحد لكل الصفحات + ثيم لون الموقع اللي بيفضل معاك وانت
+   بتتنقل. كل صفحة بتاخد نفس الماركب بالحرف، فمكان اللوجو ومكان السلة ثابتين.
+   ========================================================================== */
+
+:root{
+  --head:56px;
+  --surface:#fff; --ink2:#333;
+  --ease:.45s cubic-bezier(.4,0,.2,1);
+}
+
+/* ---------- ثيمات الموقع ---------- */
+html[data-cw="paper"]{--bg:#FBFAF7;--surface:#FFFFFF;--ink:#111111;--ink2:#333333;--muted:#6B6B6B;--line:#E7E3DC;--pill:#F4F1EC;--accent:#B3131F;--accent-ink:#FFFFFF}
+html[data-cw="sand"] {--bg:#F1E8DA;--surface:#FBF6EC;--ink:#241E17;--ink2:#4A3F33;--muted:#7C6B57;--line:#DFD1BC;--pill:#EAE0CE;--accent:#A9703F;--accent-ink:#FFF8EE}
+html[data-cw="clay"] {--bg:#241C19;--surface:#2B211D;--ink:#F7EDE5;--ink2:#E2D2C7;--muted:#B9A79C;--line:#3E302A;--pill:#332823;--accent:#D2664A;--accent-ink:#1A1210}
+html[data-cw="teal"] {--bg:#10201F;--surface:#162A28;--ink:#EAF6F2;--ink2:#CFE6E0;--muted:#93B3AC;--line:#25423E;--pill:#1B312E;--accent:#39BFA9;--accent-ink:#06201D}
+html[data-cw="ink"]  {--bg:#0E0E10;--surface:#16161A;--ink:#F5F2EC;--ink2:#DAD6CE;--muted:#9E9EA4;--line:#28282E;--pill:#1D1D22;--accent:#D8323F;--accent-ink:#FFFFFF}
+
+html,body{background:var(--bg)}
+body{color:var(--ink);transition:background-color var(--ease),color var(--ease)}
+
+/* ---------- الهيدر ---------- */
+.hdr{
+  position:fixed;inset:0 0 auto 0;height:var(--head);z-index:60;
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+  gap:clamp(8px,2vw,24px);
+  padding-inline:clamp(12px,4vw,48px);
+  background:var(--surface);color:var(--ink);
+  border-bottom:1px solid var(--line);
+  transition:background-color var(--ease),border-color var(--ease),color var(--ease);
+}
+.hdr-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.hdr-mark{display:block;width:30px;height:30px;flex:none;
+  background:url(../img/brand-mark-160.png) center/contain no-repeat}
+html[data-cw="clay"] .hdr-mark,html[data-cw="teal"] .hdr-mark,html[data-cw="ink"] .hdr-mark{
+  background-image:url(../img/brand-mark-inverse-160.png)}
+.hdr-name{display:flex;flex-direction:column;line-height:1;min-width:0}
+.hdr-name b{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:14px;letter-spacing:.16em}
+.hdr-name i{font-style:normal;font-size:10.5px;color:var(--muted);margin-top:3px;letter-spacing:0}
+
+.hdr-nav{justify-self:center;display:flex;align-items:center;gap:clamp(9px,1.8vw,26px);font-size:12.5px;font-weight:500;min-width:0}
+.hdr-nav a{color:inherit;opacity:.62;padding-bottom:2px;border-bottom:1px solid transparent;white-space:nowrap;transition:opacity .2s,border-color .2s}
+.hdr-nav a:hover{opacity:.9}
+.hdr-nav a.on{opacity:1;border-bottom-color:currentColor}
+
+.hdr-acts{justify-self:end;display:flex;align-items:center;gap:clamp(6px,1.6vw,12px)}
+.hdr-cw{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;background:var(--pill)}
+.hdr-cw .cw-dot{display:block;width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line)}
+.hdr-cw[aria-expanded="true"]{border-color:var(--ink)}
+.hdr-bag{display:flex;align-items:center;gap:5px;font-size:11px;color:inherit;flex:none}
+.hdr-bag svg{width:19px;height:21px;display:block}
+.hdr-bag em{font-style:normal;min-width:9px;text-align:center}
+.hdr-bag em:empty,.hdr-bag em[data-zero="1"]{display:none}
+
+/* ---------- لوحة لون الموقع ---------- */
+.cwp{position:fixed;top:calc(var(--head) + 8px);inset-inline-end:clamp(12px,4vw,48px);z-index:61;
+  width:190px;padding:12px;border-radius:16px;background:var(--surface);color:var(--ink);
+  border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.16)}
+.cwp[hidden]{display:none}
+.cwp>b{display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin-bottom:9px}
+.cwp-list{display:grid;gap:2px}
+.cwp-list button{display:flex;align-items:center;gap:9px;width:100%;padding:7px 8px;border-radius:10px;font-size:12.5px;text-align:start}
+.cwp-list button:hover{background:var(--pill)}
+.cwp-list button[aria-pressed="true"]{background:var(--pill);font-weight:700}
+.cwp-list .sw{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+
+/* ---------- الفوتر ---------- */
+.ftr{background:var(--surface);color:var(--ink);border-top:1px solid var(--line);margin-top:36px;
+  transition:background-color var(--ease),border-color var(--ease)}
+.ftr-in{max-width:1100px;margin:0 auto;padding:34px clamp(16px,4vw,40px) 0;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px;align-items:start}
+.ftr-lockup{display:block;width:186px;height:auto;
+  background:url(../img/brand-lockup-720.png) center/contain no-repeat;aspect-ratio:1308/443}
+html[data-cw="clay"] .ftr-lockup,html[data-cw="teal"] .ftr-lockup,html[data-cw="ink"] .ftr-lockup{
+  background-image:url(../img/brand-lockup-inverse-720.png)}
+.ftr-brand p{font-size:12px;line-height:1.75;color:var(--muted);margin-top:12px;max-width:34ch}
+.ftr h4{font-size:10.5px;font-weight:500;color:var(--muted);margin-bottom:10px}
+.ftr ul{list-style:none}
+.ftr li{margin-bottom:7px;font-size:12.5px}
+.ftr li a{color:inherit;opacity:.85}
+.ftr li a:hover{opacity:1}
+.ftr li.off{color:var(--muted);font-size:12px}
+.ftr-bar{max-width:1100px;margin:26px auto 0;padding:13px clamp(16px,4vw,40px) 18px;
+  border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;
+  font-size:10.5px;color:var(--muted)}
+
+@media(max-width:860px){
+  .ftr-in{grid-template-columns:1fr 1fr;gap:24px}
+  .ftr-brand{grid-column:1 / -1}
+  .ftr-lockup{width:168px}
+}
+@media(max-width:620px){
+  .hdr-name{display:none}
+  .hdr-mark{width:28px;height:28px}
+  .hdr-nav{gap:11px;font-size:11.5px}
+  .hdr-nav a[data-nav="index"]{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  body,.hdr,.ftr{transition:none}
+}
+
+/* الصفحات اللي شغالة على ستيدج السنيكرز: الهيدر ياخد لون الستيدج نفسه */
+body.stagebody{--bg:var(--bgA);--surface:var(--bgA);--ink2:var(--ink);--muted:var(--sub);
+  --line:color-mix(in srgb, var(--ink) 18%, transparent);--pill:color-mix(in srgb, var(--ink) 9%, transparent)}
+body.stagebody .hdr-mark{background-image:url(../img/brand-mark-inverse-160.png)}
+body.stagebody .ftr-lockup{background-image:url(../img/brand-lockup-inverse-720.png)}
+
+/* صفحة تفاصيل الجزمة: الهيدر بلون الجزمة نفسه */
+body.skbody{--bg:var(--b1,#1f2e5b);--surface:var(--b1,#1f2e5b);--ink:#FFFFFF;--ink2:#EDEFF7;
+  --muted:rgba(255,255,255,.74);--line:rgba(255,255,255,.18);--pill:rgba(255,255,255,.12)}
+body.skbody .hdr-mark{background-image:url(../img/brand-mark-inverse-160.png)}
+body.skbody .cwp{background:#fff;color:#111;--ink:#111;--muted:#6b6b6b;--line:#e8e8e8;--pill:#f4f4f6}

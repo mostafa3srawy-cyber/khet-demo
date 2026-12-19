@@ -3,36 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>القطعة — خيط</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/pages.css">
+<title>القطعة — زرار</title>
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="stylesheet" href="assets/css/pages.css?v=4">
+<link rel="stylesheet" href="assets/css/chrome.css?v=1">
+<script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="index.html">خيط</a>
-  <nav>
-    <a href="index.html">الرئيسية</a>
-    <a href="shop.html" class="on">المتجر</a>
-    <a href="sneakers.html">سنيكرز</a>
-    <a href="about.html">الحكاية</a>
-    <span class="bag"><svg viewBox="0 0 24 26" fill="none" stroke="#111" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><span id="count">0</span></span>
+<header class="hdr">
+  <a class="hdr-brand" href="index.html" aria-label="زرار BUTTON — الرئيسية">
+    <span class="hdr-mark" aria-hidden="true"></span>
+    <span class="hdr-name"><b>BUTTON</b><i>زرار</i></span>
+  </a>
+  <nav class="hdr-nav" aria-label="أقسام الموقع">
+    <a href="index.html" data-nav="index">الرئيسية</a>
+    <a href="shop.html" data-nav="shop">المتجر</a>
+    <a href="sneakers.html" data-nav="sneakers">سنيكرز</a>
+    <a href="about.html" data-nav="about">الحكاية</a>
   </nav>
+  <div class="hdr-acts">
+    <button class="hdr-cw" id="cwBtn" type="button" aria-expanded="false" aria-controls="cwPanel" aria-label="غيّر لون الموقع"><span class="cw-dot"></span></button>
+    <a class="hdr-bag" href="bag.html" aria-label="السلة"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><em id="count">٠</em></a>
+  </div>
 </header>
+<div class="cwp" id="cwPanel" hidden>
+  <b>لون الموقع</b>
+  <div class="cwp-list" id="cwList"></div>
+</div>
 <main>
 <div class="wrap"><div class="pdp" id="pdp"></div></div></main>
-<footer class="foot"><div class="wrap">
-  <div class="cols">
-    <div><div style="font-weight:800;font-size:15px;color:#111">خيط</div>
-      <p style="margin-top:8px;max-width:34ch">قطع أساسية بعدد محدود، بتتعمل في مصر. الكولكشن الأول: تيشيرتات، بناطيل واسعة، وسنيكرز.</p></div>
-    <div><h4>الموقع</h4><ul><li><a href="shop.html">المتجر</a></li><li><a href="sneakers.html">سنيكرز</a></li><li><a href="index.html">اللوكات</a></li><li><a href="about.html">الحكاية</a></li><li><a href="bag.html">السلة</a></li></ul></div>
-    <div><h4>الطلب</h4><ul><li style="color:#9a9a9a">رقم الواتساب لسه ما اتحددش</li><li><a href="bag.html">إتمام الطلب</a></li></ul></div>
+<footer class="ftr">
+  <div class="ftr-in">
+    <div class="ftr-brand">
+      <span class="ftr-lockup" role="img" aria-label="زرار — BUTTON"></span>
+      <p>قطع قليلة، نقصّها مرة واحدة صح، وتسيبها تعيش معاك سنين. الكولكشن الأول: تيشيرتات، بناطيل واسعة، وسنيكرز.</p>
+    </div>
+    <div class="ftr-col">
+      <h4>الموقع</h4>
+      <ul>
+        <li><a href="shop.html">المتجر</a></li>
+        <li><a href="sneakers.html">سنيكرز</a></li>
+        <li><a href="index.html">اللوكات</a></li>
+        <li><a href="about.html">الحكاية</a></li>
+        <li><a href="bag.html">السلة</a></li>
+      </ul>
+    </div>
+    <div class="ftr-col">
+      <h4>الطلب</h4>
+      <ul>
+        <li class="off">الطلب على واتساب — الرقم لسه ما اتحددش</li>
+        <li class="off">الأسعار عند الطلب</li>
+        <li>الشحن لكل المحافظات</li>
+      </ul>
+    </div>
   </div>
-  <div class="bt"><span>© <span id="yr">2026</span> خيط</span><span>CAIRO · EGYPT</span></div>
-</div></footer>
+  <div class="ftr-bar"><span>© <span id="yr">2026</span> زرار — BUTTON</span><span>CAIRO · EGYPT</span></div>
+</footer>
 <script src="assets/js/data.js"></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
-var BAGKEY='khet-bag-v1';
+var BAGKEY='button-bag-v1';
 function bagGet(){try{return JSON.parse(localStorage.getItem(BAGKEY)||'[]')}catch(e){return []}}
 function bagSet(b){try{localStorage.setItem(BAGKEY,JSON.stringify(b))}catch(e){};bagPaint()}
 function bagCount(){return bagGet().reduce(function(n,l){return n+l.qty},0)}
@@ -43,7 +75,7 @@ bagPaint();
 
 var id=new URLSearchParams(location.search).get('id');
 var p=prod(id)||PRODUCTS[0];
-document.title=p.name+' — خيط';
+document.title=p.name+' — زرار';
 var size=null;
 document.getElementById('pdp').innerHTML=
  '<div class="gal">'+p.images.map(function(s){return '<img'+(p.cat==='shoes'?' class="shoe"':'')+' src="'+s+'" alt="'+p.name+'">'}).join('')+'</div>'+
@@ -63,5 +95,6 @@ document.getElementById('add').addEventListener('click',function(){if(!size)retu
  var b=bagGet();var l=b.filter(function(x){return x.id===p.id&&x.size===size})[0];
  if(l)l.qty++;else b.push({id:p.id,size:size,qty:1});bagSet(b);location.href='bag.html'});
 </script>
+<script src="assets/js/chrome.js?v=1"></script>
 </body>
 </html>
