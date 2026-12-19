@@ -23,7 +23,7 @@
     }
     return p;
   }
-  var HX = '<svg class="hx" width="30" height="34" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg>';
+  var HX = '<svg class="hx" width="34" height="38" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg>';
   function icn(k) {
     var o = '<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
     if (k === 'fabric') return o + '<path d="M3 8c2.4 0 2.4 2 4.8 2S10.2 8 12.6 8s2.4 2 4.8 2S19.8 8 22 8"/><path d="M3 13.4c2.4 0 2.4 2 4.8 2s2.4-2 4.8-2 2.4 2 4.8 2 2.4-2 4.6-2"/><path d="M3 18.4h18"/></svg>';
@@ -52,10 +52,9 @@
   function buildChips(pid) {
     var box = $('chips'); if (!box) return;
     var sp = specsOf(pid);
-    if (!sp || !sp.length) { box.innerHTML = ''; box.classList.add('off'); return; }
-    box.classList.remove('off');
+    if (!sp || !sp.length) { box.innerHTML = ''; return; }
     box.innerHTML = sp.map(function (x) {
-      return '<span class="lchip"><span class="lhex">' + HX + icn(x.icon) + '</span><b>' + x.t + '<i>' + x.s + '</i></b></span>';
+      return '<span class="skchip"><span class="hexw">' + HX + icn(x.icon) + '</span><span class="sctx"><b>' + x.t + '</b><i>' + x.s + '</i></span></span>';
     }).join('');
   }
   function setDesc(txt) {
@@ -123,7 +122,7 @@
   function mount(opts) {
     story = $('story'); stick = $('stick'); stack = $('stack');
     pick = $('pick'); aPrev = $('lprev'); aNext = $('lnext'); heroEl = $('hero');
-    ghost = $('ghost'); rail = $('rail'); prog = $('lprog') || $('prog'); hint = $('lhint') || $('hint');
+    ghost = $('ghost'); rail = $('rail'); prog = $('lprog'); hint = $('lhint');
     if (!story) return;
     opts = opts || {};
     var pins = opts.pins || [];
@@ -149,13 +148,16 @@
       d.className = 'lpiece' + (s.fig ? ' fig' : '');
       var im = new Image();
       im.src = s.img; im.alt = s.name; im.decoding = 'async';
+      im.addEventListener('load', function () { fitGhost(); });
       d.appendChild(im);
       stack.appendChild(d);
       return d;
     });
     layers[0].style.opacity = 1;
-    prog.innerHTML = '';
-    for (var j = 0; j < N; j++) prog.appendChild(document.createElement('i'));
+    if (prog) {
+      prog.innerHTML = '';
+      for (var j = 0; j < N; j++) prog.appendChild(document.createElement('i'));
+    }
     cur = -1; curCw = '';
     attachSwipe(heroEl); attachSwipe(rail);
     buildGhost(stages[0].latin);
@@ -169,16 +171,11 @@
   /* ---------- شريط ألوان السنيكرز ---------- */
   var varBtns = [];
   var pick = null, aPrev = null, aNext = null;
-  function railOverflow() { return rail.scrollWidth > rail.clientWidth + 2; }
   function updateArrows() {
-    if (!pick) return;
-    var over = railOverflow();
-    pick.classList.toggle('has', over);
-    if (!over) return;
-    var max = rail.scrollWidth - rail.clientWidth;
-    var at = Math.abs(rail.scrollLeft);
-    aPrev.disabled = at <= 1;
-    aNext.disabled = at >= max - 1;
+    var st = stages[cur];
+    var n = (st && st.vars) ? st.vars.length : 0;
+    if (aPrev) aPrev.disabled = !n || !st || st.vcur <= 0;
+    if (aNext) aNext.disabled = !n || !st || st.vcur >= n - 1;
   }
   function buildRail(i) {
     var st = stages[i];
@@ -186,28 +183,17 @@
     if (!st.vars) return;
     st.vars.forEach(function (v, k) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'lshot';
+      b.type = 'button'; b.className = 'dot' + (k === st.vcur ? ' on' : '');
+      b.dataset.id = v.id;
       b.setAttribute('aria-label', v.colour);
       b.setAttribute('aria-pressed', String(k === st.vcur));
-      b.innerHTML = '<img src="' + v.img + '" alt="' + v.colour + '"><em>' + v.colour + '</em>';
+      b.innerHTML = '<img src="' + v.img + '" alt=""><em>' + v.colour + '</em>';
       b.addEventListener('click', function () { pickVar(k); });
       rail.appendChild(b); varBtns.push(b);
     });
-    rail.scrollLeft = 0;
-    requestAnimationFrame(function () {
-      var on = varBtns[st.vcur];
-      if (on) {
-        var r = rail.getBoundingClientRect(), b = on.getBoundingClientRect();
-        rail.scrollLeft += (b.left - r.left) - (r.width - b.width) / 2;
-      }
-      updateArrows();
-    });
-  }
-  function centerRail(k) {
-    if (!varBtns[k]) return;
-    var r = rail.getBoundingClientRect(), b = varBtns[k].getBoundingClientRect();
-    rail.scrollLeft += (b.left - r.left) - (r.width - b.width) / 2;
-    setTimeout(updateArrows, 240);
+    var on = rail.querySelector('.dot.on');
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    updateArrows();
   }
   function applyVar(k) {
     var st = stages[cur];
@@ -215,18 +201,23 @@
     st.vcur = k;
     var v = st.vars[k];
     st.img = v.img; st.cw = v.cw; st.sub = v.sub; st.price = v.price; st.desc = v.desc;
-    varBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === k)); });
-    setCw(v.cw); slide($('sb'), v.sub); slide($('prc'), money(v.price ? { price: v.price } : null));
+    var im = curImg();
+    if (im) { im.getAnimations().forEach(function (a) { a.cancel(); }); im.style.transform = ''; im.style.opacity = ''; im.src = v.img; }
+    varBtns.forEach(function (b, j) {
+      var on = j === k;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    var on = varBtns[k];
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    setCw(v.cw);
+    if ($('sb')) $('sb').textContent = v.sub;
+    if ($('prc')) $('prc').textContent = money(v.price ? { price: v.price } : null);
     setDesc(v.desc);
-    centerRail(k);
+    updateArrows();
+    fitGhost();
   }
-  function pickVar(k) {
-    var st = stages[cur];
-    if (!st || !st.vars || !st.vars[k]) return;
-    applyVar(k);
-    var im = layers[cur] && layers[cur].querySelector('img');
-    if (im) { im.getAnimations().forEach(function (a) { a.cancel(); }); im.style.transform = ''; im.style.opacity = ''; im.src = st.vars[k].img; }
-  }
+  function pickVar(k) { applyVar(k); }
 
   /* ---------- الثيم ---------- */
   /* --u ممكن تكون clamp، فبنقيسها بالبكسل مرة واحدة */
@@ -285,46 +276,21 @@
 
   /* ---------- الكلمة الكبيرة ورا القطعة ---------- */
   function buildGhost(txt) {
-    ghost.innerHTML = '';
-    txt.split(' ').forEach(function (w, wi) {
-      var m = document.createElement('span'); m.className = 'w';
-      w.split('').forEach(function (c) {
-        var ch = document.createElement('span'); ch.className = 'ch'; ch.textContent = c; m.appendChild(ch);
-      });
-      ghost.appendChild(m);
-      if (wi < txt.split(' ').length - 1) {
-        var sp = document.createElement('span'); sp.className = 'w'; sp.style.width = '.34em'; ghost.appendChild(sp);
-      }
-    });
+    if (!ghost) return;
+    ghost.textContent = txt || '';
     fitGhost();
   }
   function fitGhost() {
-    var hero = $('hero'); if (!hero || !ghost) return;
-    var maxW = hero.clientWidth * 0.94;
+    var st = $('hero'), im = curImg();
+    if (!st || !ghost) return;
     ghost.style.fontSize = '100px';
     var w = ghost.getBoundingClientRect().width || 1;
-    var base = Math.min(150, 190 * UP);
-    var fs = Math.min(base, (maxW / w) * 100);
+    var h = (im && im.getBoundingClientRect().height) || 300;
+    var cap = h * 0.46;
+    var fs = Math.min(cap, Math.max(40, 100 * (st.clientWidth * 0.97) / w));
     ghost.style.fontSize = fs.toFixed(1) + 'px';
   }
-  var gTok = 0;
-  function swapGhost(txt) {
-    if (RM) { buildGhost(txt); return; }
-    var tok = ++gTok;
-    var old = [].slice.call(ghost.querySelectorAll('.ch'));
-    var out = old.map(function (c, k) {
-      return c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(112%)' }],
-        { duration: 260, delay: k * 12, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
-    });
-    Promise.all(out.map(function (a) { return a.finished.catch(function () {}); })).then(function () {
-      if (tok !== gTok) return;
-      buildGhost(txt);
-      [].slice.call(ghost.querySelectorAll('.ch')).forEach(function (c, k) {
-        c.animate([{ transform: 'translateY(112%)' }, { transform: 'translateY(0)' }],
-          { duration: 720, delay: k * 26, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-      });
-    });
-  }
+  function swapGhost(txt) { buildGhost(txt); }
 
   /* ---------- النصوص المقنّعة ---------- */
   function slide(el, txt) {
@@ -347,22 +313,17 @@
     cur = i;
     var s = stages[i];
     setCw(s.cw);
-    swapGhost(s.latin);
-    slide($('num'), AR(i + 1));
-    slide($('nm'), s.name);
-    slide($('sb'), s.sub);
-    slide($('prc'), money(s.price ? { price: s.price } : null));
-    $('prcl').textContent = s.priceLabel;
-    var det = $('det'), add = $('add');
-    det.href = s.det; det.textContent = s.detText;
-    add.textContent = s.addText;
+    buildGhost(s.latin);
+    if ($('num')) $('num').textContent = AR(i + 1);
+    if ($('nm')) $('nm').textContent = s.name;
+    if ($('sb')) $('sb').textContent = s.sub;
+    if ($('prc')) $('prc').textContent = money(s.price ? { price: s.price } : null);
     resetImgs();
     buildRail(i);
     buildChips(s.pid);
     setDesc(s.desc);
-    if (pick) pick.classList.toggle('on', !!(s.vars && s.vars.length));
     document.title = s.name + ' — زرار';
-    [].forEach.call(prog.children, function (b, j) { b.style.background = j === i ? 'var(--ink)' : 'var(--line)'; });
+    if (prog) [].forEach.call(prog.children, function (b, j) { b.style.background = j === i ? 'var(--ink)' : 'var(--line)'; });
   }
 
   /* ---------- السكرول ---------- */
@@ -399,7 +360,7 @@
     }
     var act = Math.max(0, Math.min(N - 1, Math.floor(p + 0.45)));
     if (act !== cur) setActive(act);
-    hint.classList.toggle('off', p > 0.18);
+    if (hint) hint.classList.toggle('off', p > 0.18);
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
 
@@ -436,6 +397,13 @@
       bagSet(b); closeSheet(); say('اتضاف للسلة · مقاس ' + AR(chosen));
     });
   }
+  var detBtn = $('det');
+  if (detBtn) detBtn.addEventListener('click', function () {
+    var s = stages[cur];
+    if (!s) return;
+    if (s.kind === 'look') { location.href = 'shop.html'; return; }
+    var p = prod(s.pid); if (p) openSizes(p);
+  });
   $('add').addEventListener('click', function () {
     var s = stages[cur];
     if (!s) return;
@@ -473,39 +441,14 @@
       im.style.transform = ''; im.style.opacity = '';
     };
   }
-  function swipeTo(dir, fromDx) {
+  function swipeTo(dir) {
     var st = stages[cur];
-    if (!st || !st.vars || !st.vars.length || swBusy) return;
-    var k = (st.vcur + (dir < 0 ? 1 : -1) + st.vars.length) % st.vars.length;
-    var im = curImg(); if (!im) { pickVar(k); return; }
-    var w = heroW();
-    var layer = layers[cur];
-    swBusy = true;
+    if (!st || !st.vars || !st.vars.length) return;
+    var k = st.vcur + (dir < 0 ? 1 : -1);
+    if (k < 0 || k >= st.vars.length) { springBack(); return; }
+    var im = curImg();
+    if (im) { im.getAnimations().forEach(function (a) { a.cancel(); }); im.style.transform = ''; im.style.opacity = ''; }
     applyVar(k);
-    var v = st.vars[k];
-    var nimg = im.cloneNode(false);
-    nimg.className = 'swclone';
-    nimg.src = v.img; nimg.alt = v.colour;
-    nimg.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;';
-    layer.appendChild(nimg);
-    var outFrom = (typeof fromDx === 'number') ? 'translate3d(' + fromDx.toFixed(1) + 'px,0,0)' : 'translate3d(0,0,0)';
-    var out = im.animate([
-      { transform: outFrom, opacity: 1 },
-      { transform: 'translate3d(' + (dir * w * 0.9).toFixed(1) + 'px,0,0) scale(.96)', opacity: 0 }
-    ], { duration: 300, easing: 'cubic-bezier(.4,0,.7,1)', fill: 'forwards' });
-    var inn = nimg.animate([
-      { transform: 'translate3d(' + (-dir * w * 0.62).toFixed(1) + 'px,0,0) scale(.97)', opacity: 0 },
-      { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 }
-    ], { duration: 430, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
-    var done = function () {
-      out.cancel(); inn.cancel();
-      im.style.transform = ''; im.style.opacity = '';
-      im.src = v.img;
-      nimg.remove();
-      swBusy = false;
-    };
-    Promise.all([out.finished.catch(function () {}), inn.finished.catch(function () {})]).then(done);
-    setTimeout(function () { if (swBusy) done(); }, 700);
   }
   var swallowClick = false;
   function attachSwipe(el) {
@@ -515,7 +458,7 @@
       if (swBusy) return;
       var st = stages[cur];
       if (!st || !st.vars || !st.vars.length) return;
-      if (e.target.closest && e.target.closest('.larw')) return;
+      if (e.target.closest && e.target.closest('.arw')) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       active = true; horiz = false; dx = 0; sx = e.clientX; sy = e.clientY; t0 = performance.now(); pid = e.pointerId;
     }, { passive: true });
@@ -540,7 +483,7 @@
       var go = Math.abs(dx) >= Math.max(42, w * 0.14) || (Math.abs(dx) >= Math.max(32, w * 0.09) && vel > 0.7);
       swallowClick = true;
       setTimeout(function () { swallowClick = false; }, 420);
-      if (go) swipeTo(dx < 0 ? -1 : 1, dx); else springBack();
+      if (go) swipeTo(dx < 0 ? -1 : 1); else springBack();
     };
     el.addEventListener('pointerup', end);
     el.addEventListener('pointercancel', function (e) {
@@ -554,17 +497,8 @@
   }, true);
 
   /* ---------- أسهم صف الألوان ---------- */
-  function step(k) {
-    var max = rail.scrollWidth - rail.clientWidth;
-    var cur = Math.abs(rail.scrollLeft);
-    var t = Math.min(max, Math.max(0, cur + k * Math.max(40, rail.clientWidth * 0.6)));
-    var sign = rail.scrollLeft <= 0 ? -1 : 1;
-    rail.scrollTo({ left: sign * t, behavior: 'smooth' });
-    setTimeout(updateArrows, 320);
-  }
-  if (aPrev) aPrev.addEventListener('click', function () { step(-1); });
-  if (aNext) aNext.addEventListener('click', function () { step(1); });
-  if (rail) rail.addEventListener('scroll', function () { updateArrows(); }, { passive: true });
+  if (aPrev) aPrev.addEventListener('click', function () { var st = stages[cur]; if (st && st.vcur > 0) pickVar(st.vcur - 1); });
+  if (aNext) aNext.addEventListener('click', function () { var st = stages[cur]; if (st && st.vars && st.vcur < st.vars.length - 1) pickVar(st.vcur + 1); });
 
   /* ---------- تشغيل ---------- */
   addEventListener('scroll', onScroll, { passive: true });

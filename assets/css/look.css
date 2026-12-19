@@ -12,10 +12,10 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
-body.lookbody{padding-top:0;background:var(--bg);color:var(--ink);transition:background-color .45s ease,color .45s ease}
+body.lookbody{padding-top:0;background:var(--bg);color:var(--ink)}
 
 /* ===== الهيكل: مسرح ثابت بيتحرك محتواه بالسكرول ===== */
-.story{position:relative;background:var(--bg);color:var(--ink);transition:background-color .45s ease,color .45s ease}
+.story{position:relative;background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 90%,var(--ink)) 100%);color:var(--ink)}
 .lstick{position:sticky;top:0;height:100svh;padding-top:var(--head);display:flex;justify-content:center;overflow:hidden}
 .lsi{position:relative;width:min(100%,var(--maxw));height:100%;display:flex;flex-direction:column;min-height:0;
   padding:calc(10 * var(--u)) var(--gutter) calc(18 * var(--u));gap:calc(6 * var(--u))}
@@ -43,10 +43,10 @@ body.lookbody{padding-top:0;background:var(--bg);color:var(--ink);transition:bac
 .lghost .ch{display:inline-block}
 .lstack{position:absolute;inset:0}
 .lpiece{position:absolute;inset:0;display:grid;place-items:center;will-change:transform,opacity;opacity:0}
-.lpiece img{display:block;max-width:min(100%,calc(470 * var(--u)));max-height:100%;width:auto;height:auto;
+.lpiece img{display:block;height:82vw;max-height:44vh;width:auto;max-width:none;
   object-fit:contain;pointer-events:none;user-select:none;
-  filter:drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.22))}
-.lpiece.fig img{max-width:min(100%,calc(300 * var(--u)))}
+  filter:drop-shadow(0 20px 22px rgba(0,0,0,.42))}
+.lpiece.fig img{height:auto;max-height:100%;max-width:min(100%,calc(300 * var(--u)));filter:drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.22))}
 
 /* ===== تحت: السعر + الأزرار ===== */
 .lbar{display:flex;align-items:center;justify-content:space-between;gap:calc(10 * var(--u));flex:none}
@@ -61,49 +61,23 @@ body.lookbody{padding-top:0;background:var(--bg);color:var(--ink);transition:bac
 .lcta:active{transform:scale(.97)}
 .lcta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
 
-/* ===== شيبس المواصفات — نفس ستايل صفحة السنيكرز ===== */
-.lchips{display:grid;grid-template-columns:1fr 1fr;gap:calc(3 * var(--u)) calc(8 * var(--u));
-  flex:none;margin-top:calc(3 * var(--u))}
-.lchips.off{display:none}
-.lchip{display:flex;align-items:center;gap:calc(6 * var(--u));min-width:0}
-.lhex{position:relative;width:calc(30 * var(--u));height:calc(34 * var(--u));flex:none;
-  display:grid;place-items:center;color:var(--ink)}
-.lhex svg.hx{position:absolute;inset:0;width:100%;height:100%}
-.lhex svg.ic{position:relative;width:calc(15 * var(--u));height:calc(15 * var(--u))}
-.lchip b{display:block;font-size:max(9.5px,calc(10.5 * var(--u)));font-weight:700;line-height:1.15;letter-spacing:0}
-.lchip b i{display:block;font-style:normal;font-size:max(7.5px,calc(8 * var(--u)));font-weight:500;
-  color:var(--muted);margin-top:calc(1 * var(--u));letter-spacing:0}
-
-/* ===== صف الألوان بصور — نفس ستايل السنيكرز ===== */
-.lpick{display:flex;align-items:center;gap:calc(6 * var(--u));flex:none;
-  opacity:0;pointer-events:none;transition:opacity .35s}
-.lpick.on{opacity:1;pointer-events:auto}
-.larw{width:calc(30 * var(--u));height:calc(30 * var(--u));min-width:28px;min-height:28px;border-radius:50%;
-  background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none;
-  font-size:calc(15 * var(--u));line-height:1;padding-bottom:2px}
-.larw[disabled]{opacity:.28}
-.lpick:not(.has) .larw{display:none}
-.lshots{display:flex;align-items:flex-end;justify-content:safe center;gap:calc(6 * var(--u));flex:1 1 auto;
-  overflow-x:hidden;overflow-y:hidden;scrollbar-width:none;touch-action:pan-y;
-  padding:calc(3 * var(--u)) 2px calc(13 * var(--u))}
-.lshots::-webkit-scrollbar{display:none}
-.lshot{position:relative;flex:none;width:calc(34 * var(--u));height:calc(34 * var(--u));border-radius:50%;
-  background:var(--surface);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ink) 20%, transparent);
-  display:grid;place-items:center;transition:width .18s,height .18s,border-radius .18s,box-shadow .18s}
-.lshot img{width:88%;height:88%;object-fit:contain;display:block;pointer-events:none}
-.lshot[aria-pressed="true"]{width:calc(42 * var(--u));height:calc(58 * var(--u));border-radius:calc(21 * var(--u));
-  box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--surface)}
-.lshot em{display:none;position:absolute;bottom:calc(-12 * var(--u));inset-inline:0;text-align:center;
-  font-style:normal;font-size:max(8px,calc(8.5 * var(--u)));font-weight:700;color:var(--ink);white-space:nowrap}
-.lshot[aria-pressed="true"] em{display:block}
-
-/* ===== الوصف تحت الصف ===== */
-.lline{margin:calc(2 * var(--u)) 0 0;font-size:max(10px,calc(11 * var(--u)));line-height:1.55;
-  color:var(--ink);opacity:.86;flex:none;max-width:38ch;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lline:empty{display:none}
-/* سهم السكرول بيتشال عشان ميزحمش الصف والوصف */
-.lhint{display:none}
+/* الصف والشيبس والترتيب جايين من sneakers.css نفسه عشان يبقوا نسخة واحدة.
+   اللي تحت ده بس بيخلي ألوان النص تتبع لون صفحة القطعة (السنيكرز بيستخدم أبيض ثابت
+   وبيبان مقطوع على الصفحات الفاتحة). */
+.skstage{height:82vw;max-height:44vh;touch-action:pan-y}
+.skpin .skdots{touch-action:pan-y}
+.skpin .sknm small{color:color-mix(in srgb,var(--ink) 62%,transparent)}
+.skpin .hexw{color:color-mix(in srgb,var(--ink) 92%,transparent)}
+.skpin .skchip .sctx i{color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.skpin .skline{color:color-mix(in srgb,var(--ink) 92%,transparent)}
+.skpin .skprice .pill{border-color:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--ink)}
+.skpin .skprice .ship{color:color-mix(in srgb,var(--ink) 88%,transparent)}
+.skpin .skbar2 .gd{color:var(--ink)}
+.skpin .skadd{color:var(--ink)}
+.skpin .skghost b{color:var(--ink);opacity:.10}
+.skpin .arw{background:color-mix(in srgb,var(--ink) 96%,transparent);color:var(--bg)}
+.skpin .dot{background:color-mix(in srgb,var(--ink) 92%,transparent)}
+.skpin .dot.on em{color:var(--ink)}
 
 /* ===== اختيار الشخصية فوق السكرول ===== */
 .picker{max-width:var(--maxw);margin:0 auto;padding:calc(var(--head) + 12 * var(--u)) var(--gutter) calc(4 * var(--u))}

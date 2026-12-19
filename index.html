@@ -100,7 +100,8 @@ body.detail #gallery{opacity:0;visibility:hidden}
 </style>
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
 <link rel="stylesheet" href="assets/css/chrome.css?v=3">
-<link rel="stylesheet" href="assets/css/look.css?v=5">
+<link rel="stylesheet" href="assets/css/sneakers.css?v=4">
+<link rel="stylesheet" href="assets/css/look.css?v=7">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 </head>
 <body>
@@ -147,39 +148,31 @@ body.detail #gallery{opacity:0;visibility:hidden}
 
 <main class="story" id="story" style="height:calc(3 * 100svh)">
   <div class="lstick" id="stick">
-    <div class="lsi">
-      <div class="ltop">
-        <span class="lnum"><svg class="hx" width="40" height="45" viewBox="0 0 34 38" preserveAspectRatio="none" aria-hidden="true"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="mask"><span id="num">٠١</span></span></span>
-        <div class="lname">
-          <h1 class="mask"><span id="nm">—</span></h1>
-          <small class="mask"><span id="sb">—</span></small>
-        </div>
+        <div class="skpin">
+      <div class="skid">
+        <span class="sknum"><svg class="hx" width="34" height="38" viewBox="0 0 34 38" preserveAspectRatio="none" aria-hidden="true"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10" fill="#fff" stroke="#F3D26D" stroke-width="2.6"/></svg><b id="num">١</b></span>
+        <div class="sknm"><h1 id="nm">—</h1><small id="sb">—</small></div>
       </div>
-      <div class="lchips" id="chips"></div>
-
-      <div class="lhero" id="hero">
-        <div class="lspot" aria-hidden="true"></div>
-        <div class="lghost" id="ghost" aria-hidden="true"></div>
+      <div class="skchips" id="chips"></div>
+      <div class="skstage" id="hero">
+        <span class="skghost"><b id="ghost">—</b></span>
         <div class="lstack" id="stack"></div>
       </div>
-      <div class="lbar">
-        <div class="lprice">
-          <b class="mask"><span id="prc">—</span></b>
-          <span id="prcl">السعر</span>
-        </div>
-        <div class="lacts">
-          <a class="lcta ghost" id="det" href="shop.html">التفاصيل</a>
-          <button class="lcta" id="add" type="button">ضيف للسلة</button>
-        </div>
+      <div class="skpick">
+        <button class="arw" id="lprev" type="button" aria-label="اللون اللي قبله">›</button>
+        <div class="skdots" id="rail" aria-label="ألوان القطعة"></div>
+        <button class="arw" id="lnext" type="button" aria-label="اللون اللي بعده">‹</button>
       </div>
-      <div class="lpick" id="pick">
-        <button class="larw" id="lprev" type="button" aria-label="اللون اللي قبله">›</button>
-        <div class="lshots" id="rail" aria-label="ألوان القطعة"></div>
-        <button class="larw" id="lnext" type="button" aria-label="اللون اللي بعده">‹</button>
+      <p class="skline" id="lndesc"></p>
+      <div class="skprice">
+        <span class="hexbox"><svg width="28" height="32" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg><svg width="14" height="14" viewBox="0 0 24 24" style="position:absolute;width:14px;height:14px" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l7 3.9v9.8l-7 3.9-7-3.9V7.1z"/><path d="M5 7.1l7 3.9 7-3.9M12 11v9.8"/></svg></span>
+        <span class="pill" id="prc">—</span>
+        <span class="ship"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h5l3 3.2V16h-8z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>الشحن على الواتساب</span>
       </div>
-      <p class="lline" id="lndesc"></p>
-      <div class="lprog" id="lprog" aria-hidden="true"></div>
-      <div class="lhint" id="lhint" aria-hidden="true"><svg width="11" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>
+      <div class="skbar2">
+        <button class="gd" id="det" type="button">دليل المقاسات</button>
+        <button class="skadd" id="add" type="button">ضيف للسلة<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
+      </div>
     </div>
   </div>
 </main>
@@ -224,7 +217,7 @@ body.detail #gallery{opacity:0;visibility:hidden}
 
 <script>window.LOOK_STORY_EMBED=true;</script>
 <script src="assets/js/data.js?v=7"></script>
-<script src="assets/js/look.js?v=7"></script>
+<script src="assets/js/look.js?v=9"></script>
 <script>
 /* ---------- DATA ---------- */
 const GLOOKS=[
