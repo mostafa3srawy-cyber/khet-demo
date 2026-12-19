@@ -100,7 +100,7 @@ body.detail #gallery{opacity:0;visibility:hidden}
 </style>
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
 <link rel="stylesheet" href="assets/css/chrome.css?v=4">
-<link rel="stylesheet" href="assets/css/sneakers.css?v=7">
+<link rel="stylesheet" href="assets/css/sneakers.css?v=8">
 <link rel="stylesheet" href="assets/css/look.css?v=9">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 </head>
@@ -217,7 +217,7 @@ body.detail #gallery{opacity:0;visibility:hidden}
 
 <script>window.LOOK_STORY_EMBED=true;</script>
 <script src="assets/js/data.js?v=9"></script>
-<script src="assets/js/look.js?v=11"></script>
+<script src="assets/js/look.js?v=12"></script>
 <script>
 /* ---------- DATA ---------- */
 const GLOOKS=[
@@ -279,7 +279,10 @@ function render(){
   /* wide screens: one continuous chain, each figure tucked behind the one in front */
   let wx=null;
   if(wide){ wx=[]; let edge=0;
-    for(let k=0;k<N;k++){ wx.push(edge); edge+=fw*(1/(1+.20*k))*0.95; }
+    /* السلسلة لازم تملأ العرض: بنوزّع المسافة على قد الشاشة بدل ما تتكدس على اليمين */
+    let den=0; for(let k=0;k<N-1;k++) den+=1/(1+.20*k);
+    const span=Math.max(fw*1.4, W-28-fw*0.42), step=span/den;
+    for(let k=0;k<N;k++){ wx.push(edge); edge+=step/(1+.20*k); }
   }
   const chainAt=d=>{ const a=Math.floor(d), f=d-a;
     const g=i=>i<wx.length?wx[i]:wx[wx.length-1]+(i-wx.length+1)*fw*0.5;

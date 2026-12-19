@@ -158,6 +158,7 @@ body.stagebody{padding-top:var(--head);overflow-x:hidden;overflow-y:auto;backgro
 /* ===== واسع ===== */
 @media(min-width:820px) and (min-aspect-ratio:1/1){
   :root{--u:clamp(0.55px, min(100vw / 1440, (100svh - 56px) / 900), 1.6px)}
+  .si{max-width:1280px;margin-inline:auto;width:100%}
   .si{padding:calc(26 * var(--u)) var(--gutter,calc(56 * var(--u))) calc(30 * var(--u));row-gap:calc(6 * var(--u))}
   .sitop{height:calc(34 * var(--u))}
   /* بلوك المنتج على اليمين، فوق صورة الجزمة زي المرجع */
@@ -183,13 +184,15 @@ body.stagebody{padding-top:var(--head);overflow-x:hidden;overflow-y:auto;backgro
   .sitrack{gap:calc(12 * var(--u))}
   .siarw{width:calc(38 * var(--u));height:calc(38 * var(--u))}
   .sidesc{font-size:calc(13 * var(--u));max-width:46ch;align-self:flex-start}
-  .siprice{width:calc(470 * var(--u));align-self:center;margin-top:calc(2 * var(--u))}
+  .siprice{width:calc(470 * var(--u));align-self:flex-start;margin-top:calc(2 * var(--u))}
+  .siacts{justify-content:flex-start;gap:calc(18 * var(--u))}
   .sipill2{width:calc(240 * var(--u));height:calc(38 * var(--u));font-size:calc(13 * var(--u))}
   .siship{width:calc(150 * var(--u));font-size:calc(13 * var(--u))}
   .siacts{gap:calc(16 * var(--u))}
   .siack i{width:calc(28 * var(--u));height:calc(28 * var(--u));font-size:calc(12 * var(--u))}
   .siack{font-size:calc(13 * var(--u))}
   .siadd{height:calc(40 * var(--u));font-size:calc(13 * var(--u));padding:0 calc(18 * var(--u))}
+  .siacts .siadd{margin-inline-start:0}
 }
 
 /* حماية: أي SVG من غير مقاس ميتفردش لو الستايل اتأخر */

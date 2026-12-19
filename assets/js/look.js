@@ -192,8 +192,14 @@
       rail.appendChild(b); varBtns.push(b);
     });
     var on = rail.querySelector('.dot.on');
-    if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    centerIn(on, rail);
     updateArrows();
+  }
+  /* تمرير أفقي بس: scrollIntoView كان بيسحب الصفحة كلها لفوق عند التحميل */
+  function centerIn(el, box) {
+    if (!el || !box) return;
+    var a = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    box.scrollLeft += (a.left - b.left) - (box.clientWidth - a.width) / 2;
   }
   function applyVar(k) {
     var st = stages[cur];
@@ -209,7 +215,7 @@
       b.setAttribute('aria-pressed', String(on));
     });
     var on = varBtns[k];
-    if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    centerIn(on, rail);
     setCw(v.cw);
     if ($('sb')) $('sb').textContent = v.sub;
     if ($('prc')) $('prc').textContent = money(v.price ? { price: v.price } : null);

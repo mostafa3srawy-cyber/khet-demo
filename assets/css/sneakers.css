@@ -116,7 +116,7 @@ body.skbody{min-height:100svh;background:linear-gradient(180deg,var(--b1,#1f2e5b
 
 /* شاشات واسعة: القطعة على جنب والتفاصيل على الجنب التاني — مش عمود موبايل في النص */
 @media(min-width:900px){
-  .skpin{max-width:1080px;display:grid;height:auto;min-height:100%;
+  .skpin{max-width:1080px;margin-inline:auto;display:grid;height:auto;min-height:100%;
     grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
     grid-template-areas:"head stage" "chips stage" "pick stage" "desc stage" "price stage" "bar stage";
     align-content:center;column-gap:56px;row-gap:0;
@@ -125,7 +125,7 @@ body.skbody{min-height:100svh;background:linear-gradient(180deg,var(--b1,#1f2e5b
   .skchips{grid-area:chips;margin-top:14px;gap:8px 14px}
   .skstage{grid-area:stage;height:min(64vh,560px);max-height:none;margin:0}
   .skstage img{height:min(60vh,520px);max-height:none}
-  .skpick{grid-area:pick;margin-top:16px}
+  .skpick{grid-area:pick;margin-top:16px;justify-content:center}
   .skline{grid-area:desc;margin-top:14px;max-width:44ch;font-size:13.5px}
   .skprice{grid-area:price;margin-top:14px;max-width:420px}
   .skbar2{grid-area:bar;margin-top:16px;max-width:420px}
