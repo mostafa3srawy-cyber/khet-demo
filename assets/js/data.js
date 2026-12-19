@@ -251,7 +251,7 @@ function addColour(baseId, latin, colour, hex, price, img, desc) {
    x و y نسب من الصورة (0 لـ 1) */
 const LOOKS = [
   {
-    id: 'look-1', name: 'أسود على أسود', image: 'assets/img/look-1.jpg',
+    id: 'look-1', name: 'أسود على أسود', image: 'assets/img/look-1.jpg', fig: 'assets/img/fig-1.webp?v=2',
     pins: [
       { x: .50, y: .30, product: 'tee-black' },
       { x: .50, y: .60, product: 'pants-black' },
@@ -259,30 +259,14 @@ const LOOKS = [
     ]
   },
   {
-    id: 'look-2', name: 'تركواز', image: 'assets/img/look-2.jpg',
-    pins: [
-      { x: .50, y: .29, product: 'tee-white' },
-      { x: .50, y: .61, product: 'pants-teal' },
-      { x: .47, y: .92, product: 'sneaker-white' }
-    ]
-  },
-  {
-    id: 'look-3', name: 'جينز', image: 'assets/img/look-3.jpg',
+    id: 'look-3', name: 'جينز', image: 'assets/img/look-3.jpg', fig: 'assets/img/fig-3.webp?v=2',
     pins: [
       { x: .50, y: .28, product: 'top-black' },
       { x: .50, y: .60, product: 'jeans-blue' },
       { x: .46, y: .92, product: 'sneaker-white' }
     ]
-  },
-  {
-    id: 'look-4', name: 'الاتنين', image: 'assets/img/look-4.jpg',
-    pins: [
-      { x: .34, y: .45, product: 'top-black' },
-      { x: .66, y: .42, product: 'tee-black' }
-    ]
   }
 ];
-
 
 /* ==========================================================================
    السنيكرز — سنيكرز واحد بخمس نسخ لون. نفس القطعة، لون مختلف.

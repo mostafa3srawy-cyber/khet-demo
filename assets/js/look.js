@@ -653,11 +653,12 @@
 
   if (!window.LOOK_STORY_EMBED) {
     var q = new URLSearchParams(location.search);
-    var wantId = q.get('id') || 'look-3';
+    var wantId = q.get('id') || 'look-1';
     var li = 0, look = null;
     for (var i = 0; i < LOOKS.length; i++) { if (LOOKS[i].id === wantId) { li = i; look = LOOKS[i]; } }
-    if (!look) { li = 2; look = LOOKS[2]; }
-    mount({ name: look.name, fig: 'assets/img/fig-' + (li + 1) + '.webp',
+    if (!look) { li = 0; look = LOOKS[0]; }
+    /* الصورة بتيجي مع اللوك نفسه، عشان الموديلين ثابتين */
+    mount({ name: look.name, fig: look.fig || 'assets/img/fig-1.webp?v=2',
             pins: look.pins.map(function (p) { return p.product; }) });
   }
 })();

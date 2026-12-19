@@ -129,7 +129,7 @@ body.detail #gallery{opacity:0;visibility:hidden}
 
 <section class="view" id="gallery">
   <h1>جرّب اللوك.</h1>
-  <p class="sub">ست لوكات، متنسقين من فوق لتحت. دوس على النقطة تشوف القطعة.</p>
+  <p class="sub">موديل واحد وموديل واحدة. القطع هي اللي بتتغير. دوس على النقطة.</p>
   <div id="stage"></div>
   <div class="prog" id="prog"></div>
 </section>
@@ -217,8 +217,8 @@ body.detail #gallery{opacity:0;visibility:hidden}
 
 
 <script>window.LOOK_STORY_EMBED=true;</script>
-<script src="assets/js/data.js?v=11"></script>
-<script src="assets/js/look.js?v=20"></script>
+<script src="assets/js/data.js?v=12"></script>
+<script src="assets/js/look.js?v=22"></script>
 <script>
 /* ---------- DATA ---------- */
 const GLOOKS=[
@@ -226,29 +226,13 @@ const GLOOKS=[
   pieces:[["تيشيرت","تيشيرت قطن تقيل",null,"assets/img/p-tee-black.jpg"],
           ["بنطلون","بنطلون واسع",null,"assets/img/p-pants-black.jpg"],
           ["سنيكرز","سنيكرز جلد",null,"assets/img/p-sneaker-white.jpg"]]},
- {name:"تركواز", cw:"teal", img:"assets/img/fig-2.webp?v=2",
-  pieces:[["تيشيرت","تيشيرت قطن تقيل",null,"assets/img/p-tee-white.jpg"],
-          ["بنطلون","بنطلون واسع تركواز",null,"assets/img/p-pants-teal.jpg"],
-          ["سنيكرز","سنيكرز جلد",null,"assets/img/p-sneaker-white.jpg"]]},
  {name:"جينز", cw:"indigo", img:"assets/img/fig-3.webp?v=2",
   pieces:[["لونج سليف","لونج سليف ضيّق",null,"assets/img/p-top-black.jpg"],
           ["جينز","جينز واسع",null,"assets/img/p-jeans-blue.jpg"],
-          ["سنيكرز","سنيكرز جلد",null,"assets/img/p-sneaker-white.jpg"]]},
- {name:"تركواز تاني", cw:"sand", img:"assets/img/fig-5.webp?v=2",
-  pieces:[["لونج سليف","لونج سليف ضيّق",null,"assets/img/p-top-black.jpg"],
-          ["بنطلون","بنطلون واسع تركواز",null,"assets/img/p-pants-teal.jpg"],
-          ["سنيكرز","سنيكرز جلد",null,"assets/img/p-sneaker-white.jpg"]]},
- {name:"أسود طويل", cw:"ink", img:"assets/img/fig-6.webp?v=2",
-  pieces:[["لونج سليف","لونج سليف ضيّق",null,"assets/img/p-top-black.jpg"],
-          ["بنطلون","بنطلون واسع",null,"assets/img/p-pants-black.jpg"],
-          ["سنيكرز","سنيكرز جلد",null,"assets/img/p-sneaker-white.jpg"]]},
- {name:"الاتنين", cw:"paper", img:"assets/img/fig-4.webp?v=3",
-  pieces:[["لونج سليف","لونج سليف ضيّق",null,"assets/img/p-top-black.jpg"],
-          ["تيشيرت","تيشيرت قطن تقيل",null,"assets/img/p-tee-black.jpg"],
-          ["بنطلون","بنطلون واسع",null,"assets/img/p-pants-black.jpg"]]}
+          ["سنيكرز","سنيكرز جلد",null,"assets/img/p-sneaker-white.jpg"]]}
 ];
 const GSIZES=["S","M","L","XL"];
-const PINSETS=[[[.50,.33],[.50,.59],[.48,.945]],[[.50,.33],[.50,.59],[.48,.945]],[[.50,.32],[.50,.58],[.47,.945]],[[.34,.44],[.68,.33]],[[.50,.33],[.50,.59],[.48,.945]],[[.50,.34],[.50,.60]]];
+const PINSETS=[[[.50,.33],[.50,.59],[.48,.945]],[[.50,.32],[.50,.58],[.47,.945]]];
 
 /* ---------- state ---------- */
 const N=GLOOKS.length;
@@ -282,8 +266,14 @@ function render(){
   if(wide){ wx=[]; let edge=0;
     /* السلسلة لازم تملأ العرض: بنوزّع المسافة على قد الشاشة بدل ما تتكدس على اليمين */
     let den=0; for(let k=0;k<N-1;k++) den+=1/(1+.20*k);
-    const span=Math.max(fw*1.4, W-28-fw*0.42), step=span/den;
+    const span=Math.max(fw*1.4, W-28-fw*0.42);
+    let step=span/den;
+    /* موديلين بس: يقفوا جنب بعض في نص الشاشة مش على الطرفين */
+    const pair=N<=2;
+    if(pair) step=Math.min(step, fw*1.25);
     for(let k=0;k<N;k++){ wx.push(edge); edge+=step/(1+.20*k); }
+    if(pair){ const total=step*(N-1)+fw, shift=Math.max(0,(W-total)/2);
+      for(let k=0;k<N;k++) wx[k]+=shift; }
   }
   const chainAt=d=>{ const a=Math.floor(d), f=d-a;
     const g=i=>i<wx.length?wx[i]:wx[wx.length-1]+(i-wx.length+1)*fw*0.5;
