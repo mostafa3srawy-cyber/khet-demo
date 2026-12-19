@@ -15,7 +15,7 @@ html,body{overflow-x:clip}
 body.lookbody{padding-top:0;background:var(--bg);color:var(--ink)}
 
 /* ===== الهيكل: مسرح ثابت بيتحرك محتواه بالسكرول ===== */
-.story{position:relative}
+.story{position:relative;background:var(--bg);color:var(--ink)}
 .lstick{position:sticky;top:0;height:100svh;padding-top:var(--head);display:flex;justify-content:center;overflow:hidden}
 .lsi{position:relative;width:min(100%,var(--maxw));height:100%;display:flex;flex-direction:column;min-height:0;
   padding:calc(10 * var(--u)) var(--gutter) calc(18 * var(--u));gap:calc(6 * var(--u))}

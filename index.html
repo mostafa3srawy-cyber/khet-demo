@@ -15,7 +15,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{font-family:'Almarai',Helvetica Neue,Helvetica,Arial,system-ui,sans-serif;font-size:var(--fs-body,14px);line-height:var(--lh,1.65);color:var(--ink);background:var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:'Almarai',Helvetica Neue,Helvetica,Arial,system-ui,sans-serif;font-size:var(--fs-body,14px);line-height:var(--lh,1.65);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* header */
@@ -29,6 +29,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* gallery */
 .view{position:fixed;inset:var(--head) 0 0 0;transition:opacity .45s,visibility .45s}
+#gallery{position:relative;inset:auto;height:calc(100svh - var(--head));margin-top:var(--head);overflow:hidden;z-index:1}
 #gallery h1{font-weight:400;font-size:28px;letter-spacing:0;padding:22px max(var(--gutter,16px), calc((100% - var(--maxw,1100px))/2 + var(--gutter,16px))) 0}
 #gallery p.sub{font-size:11.5px;white-space:nowrap;color:var(--muted);padding:12px max(var(--gutter,16px), calc((100% - var(--maxw,1100px))/2 + var(--gutter,16px))) 0}
 #stage{position:absolute;left:0;right:0;top:130px;bottom:0;touch-action:pan-y;cursor:grab;overflow:hidden}
@@ -87,7 +88,8 @@ body.detail #gallery{opacity:0;visibility:hidden}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media (min-width:820px){
-  #gallery h1{padding:34px max(var(--gutter,16px), calc((100% - var(--maxw,1100px))/2 + var(--gutter,16px))) 0;font-size:40px}
+  #gallery{position:relative;inset:auto;height:calc(100svh - var(--head));margin-top:var(--head);overflow:hidden;z-index:1}
+#gallery h1{padding:34px max(var(--gutter,16px), calc((100% - var(--maxw,1100px))/2 + var(--gutter,16px))) 0;font-size:40px}
   #gallery p.sub{padding:14px max(var(--gutter,16px), calc((100% - var(--maxw,1100px))/2 + var(--gutter,16px))) 0;font-size:15px}
   .top{padding:0 48px}
   #stage{top:150px}
@@ -98,6 +100,7 @@ body.detail #gallery{opacity:0;visibility:hidden}
 </style>
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
 <link rel="stylesheet" href="assets/css/chrome.css?v=3">
+<link rel="stylesheet" href="assets/css/look.css?v=3">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 </head>
 <body>
@@ -142,9 +145,82 @@ body.detail #gallery{opacity:0;visibility:hidden}
 
 <div class="toast" id="toast"></div>
 
+<main class="story" id="story" style="height:calc(3 * 100svh)">
+  <div class="lstick" id="stick">
+    <div class="lsi">
+      <div class="ltop">
+        <span class="lnum"><svg class="hx" width="40" height="45" viewBox="0 0 34 38" preserveAspectRatio="none" aria-hidden="true"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="mask"><span id="num">٠١</span></span></span>
+        <div class="lname">
+          <h1 class="mask"><span id="nm">—</span></h1>
+          <small class="mask"><span id="sb">—</span></small>
+        </div>
+      </div>
+      <div class="lhero" id="hero">
+        <div class="lspot" aria-hidden="true"></div>
+        <div class="lghost" id="ghost" aria-hidden="true"></div>
+        <div class="lstack" id="stack"></div>
+      </div>
+      <div class="lbar">
+        <div class="lprice">
+          <b class="mask"><span id="prc">—</span></b>
+          <span id="prcl">السعر</span>
+        </div>
+        <div class="lacts">
+          <a class="lcta ghost" id="det" href="shop.html">التفاصيل</a>
+          <button class="lcta" id="add" type="button">ضيف للسلة</button>
+        </div>
+      </div>
+      <div class="lrail" id="rail" aria-label="ألوان القطعة"></div>
+      <div class="lprog" id="lprog" aria-hidden="true"></div>
+      <div class="lhint" id="lhint" aria-hidden="true"><svg width="11" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>
+    </div>
+  </div>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-in">
+    <div class="ftr-brand">
+      <span class="ftr-lockup" role="img" aria-label="زرار — BUTTON"></span>
+      <p>قطع قليلة، نقصّها مرة واحدة صح، وتسيبها تعيش معاك سنين. الكولكشن الأول: تيشيرتات، بناطيل واسعة، وسنيكرز.</p>
+    </div>
+    <div class="ftr-col">
+      <h4>الموقع</h4>
+      <ul>
+        <li><a href="shop.html">المتجر</a></li>
+        <li><a href="sneakers.html">سنيكرز</a></li>
+        <li><a href="index.html">اللوكات</a></li>
+        <li><a href="about.html">الحكاية</a></li>
+        <li><a href="bag.html">السلة</a></li>
+      </ul>
+    </div>
+    <div class="ftr-col">
+      <h4>الطلب</h4>
+      <ul>
+        <li class="off">الطلب على واتساب — الرقم لسه ما اتحددش</li>
+        <li>الأسعار بالجنيه المصري</li>
+        <li>الشحن لكل المحافظات</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ftr-bar"><span>© <span id="yr">2026</span> زرار — BUTTON</span><span>CAIRO · EGYPT</span></div>
+</footer>
+
+<div class="lsheet" id="lsheet" aria-hidden="true">
+  <div class="lscrim" data-close></div>
+  <div class="lcard">
+    <button class="lx" data-close type="button" aria-label="اقفل">✕</button>
+    <div id="lsheetbody"></div>
+  </div>
+</div>
+<div class="ltoast" id="ltoast" role="status"></div>
+
+
+<script>window.LOOK_STORY_EMBED=true;</script>
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/look.js?v=4"></script>
 <script>
 /* ---------- DATA ---------- */
-const LOOKS=[
+const GLOOKS=[
  {name:"أسود على أسود", cw:"ink", img:"assets/img/fig-1.webp?v=2",
   pieces:[["تيشيرت","تيشيرت قطن تقيل",null,"assets/img/p-tee-black.jpg"],
           ["بنطلون","بنطلون واسع",null,"assets/img/p-pants-black.jpg"],
@@ -165,26 +241,35 @@ const LOOKS=[
   pieces:[["لونج سليف","لونج سليف ضيّق",null,"assets/img/p-top-black.jpg"],
           ["بنطلون","بنطلون واسع",null,"assets/img/p-pants-black.jpg"],
           ["سنيكرز","سنيكرز جلد",null,"assets/img/p-sneaker-white.jpg"]]},
- {name:"الاتنين", cw:"paper", img:"assets/img/fig-4.webp?v=2",
+ {name:"الاتنين", cw:"paper", img:"assets/img/fig-4.webp?v=3",
   pieces:[["لونج سليف","لونج سليف ضيّق",null,"assets/img/p-top-black.jpg"],
           ["تيشيرت","تيشيرت قطن تقيل",null,"assets/img/p-tee-black.jpg"],
           ["بنطلون","بنطلون واسع",null,"assets/img/p-pants-black.jpg"]]}
 ];
-const SIZES=["S","M","L","XL"];
+const GSIZES=["S","M","L","XL"];
 const PINSETS=[[[.50,.33],[.50,.59],[.48,.945]],[[.50,.33],[.50,.59],[.48,.945]],[[.50,.32],[.50,.58],[.47,.945]],[[.34,.44],[.68,.33]],[[.50,.33],[.50,.59],[.48,.945]],[[.50,.34],[.50,.60]]];
 
 /* ---------- state ---------- */
-const N=LOOKS.length;
-let pos=0, target=0, bag=0, open=-1, activePin=-1, lastCw=-1;
+const N=GLOOKS.length;
+let pos=0, target=0, bag=0, open=-1, activePin=-1, lastCw=-1, lastSel=-1;
+const PID={'p-tee-black.jpg':'tee-black','p-tee-white.jpg':'tee-white','p-top-black.jpg':'top-black',
+  'p-pants-black.jpg':'pants-black','p-pants-teal.jpg':'pants-teal','p-jeans-blue.jpg':'jeans-blue',
+  'p-sneaker-white.jpg':'sneaker-white'};
+function syncStory(i){
+  if(!window.LookStory) return;
+  const L=GLOOKS[i]; if(!L) return;
+  const pins=L.pieces.map(p=>PID[(p[3]||'').split('/').pop()]).filter(Boolean);
+  LookStory.mount({name:L.name, pins:pins});
+}
 const $=s=>document.querySelector(s);
 const stage=$("#stage"), prog=$("#prog");
 
-const figs=LOOKS.map((L,i)=>{
+const figs=GLOOKS.map((L,i)=>{
   const d=document.createElement("div");d.className="fig";
   d.innerHTML=`<div class="floor"></div><img src="${L.img}" alt="${L.name}">`;
   stage.appendChild(d);return d;
 });
-prog.innerHTML=LOOKS.map(()=>"<i></i>").join("");
+prog.innerHTML=GLOOKS.map(()=>"<i></i>").join("");
 
 function wrap(d){d=((d%N)+N)%N;return d>N/2?d-N:d}
 function render(){
@@ -218,7 +303,8 @@ function render(){
   const cur=((Math.round(pos)%N)+N)%N;
   [...prog.children].forEach((b,i)=>b.classList.toggle("on",i===cur));
   if(lastCw<0)lastCw=cur;
-  else if(cur!==lastCw){lastCw=cur;if(window.BTN&&LOOKS[cur].cw)BTN.setCw(LOOKS[cur].cw)}
+  else if(cur!==lastCw){lastCw=cur;if(window.BTN&&GLOOKS[cur].cw)BTN.setCw(GLOOKS[cur].cw)}
+  if(cur!==lastSel){lastSel=cur;syncStory(cur)}
 }
 function loop(){ pos+=(target-pos)*.14; if(Math.abs(target-pos)<.001)pos=target; render(); requestAnimationFrame(loop)}
 loop();
@@ -231,7 +317,6 @@ stage.addEventListener("pointerup",e=>{dragging=false;
   if(moved<6){ const cur=Math.round(pos);openLook(((cur%N)+N)%N); }
   else target=Math.round(target);
 });
-stage.addEventListener("wheel",e=>{e.preventDefault();target=Math.round(target+Math.sign(e.deltaY||e.deltaX))},{passive:false});
 
 /* ---------- detail ---------- */
 const dfig=$("#dfig"),cards=$("#cards");
@@ -243,7 +328,7 @@ function layoutDetail(){
 }
 function money(p){return p==null?"السعر عند الطلب":p+" ج.م"}
 function openLook(i){
-  open=((i%N)+N)%N;const L=LOOKS[open];activePin=-1;
+  open=((i%N)+N)%N;const L=GLOOKS[open];activePin=-1;
   $("#dNum").textContent="لوك 0"+(open+1);
   $("#dName").textContent=L.name;$("#sName").textContent=L.name;
   $("#sCount").textContent=L.pieces.length+" قطع";
@@ -251,7 +336,7 @@ function openLook(i){
   cards.innerHTML=L.pieces.map((p,k)=>`<div class="card" data-k="${k}"><div class="th"><img src="${p[3]}" alt=""><em>${k+1}</em></div>
    <div class="meta"><small>زرار</small><b>${p[1]}</b><div class="pr">${money(p[2])}</div></div>
    <button class="add" aria-label="ضيف">+</button>
-   <div class="sizes">${SIZES.map(s=>`<button data-s="${s}">${s}</button>`).join("")}</div></div>`).join("");
+   <div class="sizes">${GSIZES.map(s=>`<button data-s="${s}">${s}</button>`).join("")}</div></div>`).join("");
   cards.scrollLeft=0;
   document.body.classList.add("detail");layoutDetail();
 }
@@ -266,7 +351,7 @@ cards.addEventListener("click",e=>{
   const card=e.target.closest(".card");if(!card)return;
   if(e.target.closest(".add")){card.classList.add("pick");return}
   const sb=e.target.closest(".sizes button");
-  if(sb){addToBag(1,LOOKS[open].pieces[+card.dataset.k][1]+" · "+sb.dataset.s);card.classList.remove("pick")}
+  if(sb){addToBag(1,GLOOKS[open].pieces[+card.dataset.k][1]+" · "+sb.dataset.s);card.classList.remove("pick")}
 });
 function closeLook(){document.body.classList.remove("detail");open=-1;target=pos=Math.round(pos)}
 $("#dClose").onclick=closeLook;var _nh=$("#navHome");if(_nh)_nh.onclick=e=>{e.preventDefault();closeLook()};
@@ -274,7 +359,7 @@ addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(1);if(e.key==="ArrowR
 function step(d){ if(open>=0)openLook(open+d); else target=Math.round(target)+d }
 $("#build").onclick=()=>{
   const i=open>=0?open:((Math.round(pos)%N)+N)%N;
-  addToBag(LOOKS[i].pieces.length,"اللوك كامل · "+LOOKS[i].name);
+  addToBag(GLOOKS[i].pieces.length,"اللوك كامل · "+GLOOKS[i].name);
 };
 function addToBag(n,label){bag+=n;$("#count").textContent=bag;toast("اتضاف: "+label)}
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),1800)}

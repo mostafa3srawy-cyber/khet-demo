@@ -11,13 +11,6 @@
   var AR = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   var BAGKEY = 'button-bag-v1';
 
-  /* ---------- اللوك اللي في الرابط ---------- */
-  var q = new URLSearchParams(location.search);
-  var wantId = q.get('id') || 'look-3';
-  var li = 0, look = null;
-  for (var i = 0; i < LOOKS.length; i++) { if (LOOKS[i].id === wantId) { li = i; look = LOOKS[i]; } }
-  if (!look) { li = 2; look = LOOKS[2]; }
-
   function prod(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
   function money(p) { return (!p || p.price == null || !KHET.prices) ? KHET.priceLabel : p.price + ' ج.م'; }
 
@@ -35,31 +28,7 @@
   var LAT = { 'top-black': 'SLEEVE', 'tee-black': 'TEE', 'tee-white': 'TEE', 'jeans-blue': 'JEANS', 'pants-black': 'PANTS', 'pants-teal': 'PANTS', 'sneaker-white': 'ORIGIN' };
   var PAL_OF_SHOE = { 'sneaker-white': 'paper', 'sn-black': 'ink', 'sn-teal': 'teal', 'sn-rust': 'clay', 'sn-sand': 'sand' };
 
-  /* ---------- المراحل ---------- */
-  var stages = [], lookTotal = 0;
-  look.pins.forEach(function (pin) { var p = prod(pin.product); if (p && p.price) lookTotal += p.price; });
-
-  stages.push({
-    kind: 'look', name: look.name, sub: AR(look.pins.length) + ' قطع',
-    latin: 'LOOK', cw: 'paper', fig: true,
-    img: 'assets/img/fig-' + (li + 1) + '.webp',
-    price: lookTotal || null, priceLabel: 'مجموع ' + AR(look.pins.length) + ' قطع',
-    det: 'index.html', detText: 'كل اللوكات', addText: 'شوف المتجر', pid: null
-  });
-
-  look.pins.forEach(function (pin) {
-    var p = prod(pin.product); if (!p) return;
-    stages.push({
-      kind: 'piece', name: p.name, sub: p.colour,
-      latin: LAT[p.id] || 'PIECE', cw: CW_OF[p.colour] || 'paper',
-      img: PIECE[p.id] || p.images[0],
-      price: p.price, priceLabel: 'السعر',
-      det: 'product.html?id=' + p.id, detText: 'التفاصيل', addText: 'ضيف للسلة',
-      pid: p.id, shoe: p.cat === 'shoes'
-    });
-  });
-
-  /* ---------- نسخ الألوان لكل قطعة (زي صف ألوان السنيكرز) ---------- */
+  /* ---------- نسخ الألوان لكل قطعة ---------- */
   var SHOEVAR = SHOES.map(function (s) {
     return { id: s.id, colour: s.colour, img: s.hero, cw: PAL_OF_SHOE[s.id] || 'paper', price: (prod(s.id) || {}).price, name: 'سنيكرز ' + s.name, sub: s.colour };
   });
@@ -72,23 +41,63 @@
       return { id: q.id, colour: q.colour, img: PIECE[q.id] || q.images[0], cw: CW_OF[q.colour] || 'paper', price: q.price, name: q.name, sub: q.colour };
     });
   }
-  stages.forEach(function (st) { st.vars = variantsOf(st); st.vcur = 0; if (st.vars) { st.vars.forEach(function (v, i) { if (v.id === st.pid) st.vcur = i; }); } });
 
-  var N = stages.length;
-  var story = $('story'), stick = $('stick'), stack = $('stack'), ghost = $('ghost'),
-      rail = $('rail'), prog = $('prog'), hint = $('hint');
+  /* ---------- الحالة ---------- */
+  var stages = [], layers = [], N = 0, cur = -1, varBtns = [];
+  var story = null, stick = null, stack = null, ghost = null, rail = null, prog = null, hint = null;
 
-  /* ---------- بناء طبقات القطع ---------- */
-  var layers = stages.map(function (s, k) {
-    var d = document.createElement('div');
-    d.className = 'lpiece' + (s.fig ? ' fig' : '');
-    var im = new Image();
-    im.src = s.img; im.alt = s.name; im.decoding = 'async';
-    d.appendChild(im);
-    stack.appendChild(d);
-    return d;
-  });
-  layers[0].style.opacity = 1;
+  function stageFor(pid) {
+    var p = prod(pid); if (!p) return null;
+    return { kind: 'piece', name: p.name, sub: p.colour, latin: LAT[p.id] || 'PIECE',
+      cw: CW_OF[p.colour] || 'paper', img: PIECE[p.id] || p.images[0],
+      price: p.price, priceLabel: 'السعر', det: 'product.html?id=' + p.id,
+      detText: 'التفاصيل', addText: 'ضيف للسلة', pid: p.id, shoe: p.cat === 'shoes' };
+  }
+
+  /* opts = { pins:[productIds], name, fig? }  — من غير fig مفيش مرحلة شخصية */
+  function mount(opts) {
+    story = $('story'); stick = $('stick'); stack = $('stack');
+    ghost = $('ghost'); rail = $('rail'); prog = $('lprog') || $('prog'); hint = $('lhint') || $('hint');
+    if (!story) return;
+    opts = opts || {};
+    var pins = opts.pins || [];
+    stages = [];
+    if (opts.fig) {
+      var total = 0;
+      pins.forEach(function (pid) { var p = prod(pid); if (p && p.price) total += p.price; });
+      stages.push({ kind: 'look', name: opts.name || 'اللوك', sub: AR(pins.length) + ' قطع',
+        latin: 'LOOK', cw: 'paper', fig: true, img: opts.fig, price: total || null,
+        priceLabel: 'مجموع ' + AR(pins.length) + ' قطع',
+        det: 'index.html', detText: 'كل اللوكات', addText: 'شوف المتجر', pid: null });
+    }
+    pins.forEach(function (pid) { var s = stageFor(pid); if (s) stages.push(s); });
+    if (!stages.length) return;
+    stages.forEach(function (st) {
+      st.vars = variantsOf(st); st.vcur = 0;
+      if (st.vars) st.vars.forEach(function (v, k) { if (v.id === st.pid) st.vcur = k; });
+    });
+    N = stages.length;
+    stack.innerHTML = '';
+    layers = stages.map(function (s) {
+      var d = document.createElement('div');
+      d.className = 'lpiece' + (s.fig ? ' fig' : '');
+      var im = new Image();
+      im.src = s.img; im.alt = s.name; im.decoding = 'async';
+      d.appendChild(im);
+      stack.appendChild(d);
+      return d;
+    });
+    layers[0].style.opacity = 1;
+    prog.innerHTML = '';
+    for (var j = 0; j < N; j++) prog.appendChild(document.createElement('i'));
+    cur = -1; curCw = '';
+    buildGhost(stages[0].latin);
+    setCw(stages[0].cw);
+    setActive(0);
+    story.style.height = (N * (stick.offsetHeight || 1)) + 'px';
+    measure();
+  }
+  window.LookStory = { mount: mount };
 
   /* ---------- شريط ألوان السنيكرز ---------- */
   var varBtns = [];
@@ -131,10 +140,47 @@
   })();
 
   var curCw = '';
+  var EMBED = !!window.LOOK_STORY_EMBED;
+  var PAL = ['--bg', '--surface', '--ink', '--ink2', '--muted', '--line', '--pill', '--accent', '--accent-ink'];
+
+  /* بنقرا باليت اللون من نفس متغيرات الموقع، من غير ما نكتبها تاني هنا */
+  function paletteOf(name) {
+    var prev = root.getAttribute('data-cw'), out = {};
+    root.setAttribute('data-cw', name);
+    var cs = getComputedStyle(root);
+    for (var i = 0; i < PAL.length; i++) out[PAL[i]] = cs.getPropertyValue(PAL[i]).trim();
+    if (prev) root.setAttribute('data-cw', prev); else root.removeAttribute('data-cw');
+    return out;
+  }
+
+  /* الصفحة بتاخد لون القطعة بس وهي جوه الاستوري، وبترجع للونها فوق */
+  var pageCwSaved = null;
+  function syncPageCw() {
+    var sec = $('story'); if (!sec) return;
+    var hdr = document.querySelector('.hdr');
+    var hh = hdr ? hdr.offsetHeight : 0;
+    var on = sec.getBoundingClientRect().top <= hh;
+    if (on) {
+      var want = sec.getAttribute('data-pal');
+      if (!want) return;
+      if (pageCwSaved === null) pageCwSaved = root.getAttribute('data-cw') || '';
+      if (root.getAttribute('data-cw') !== want) root.setAttribute('data-cw', want);
+    } else {
+      if (pageCwSaved === null) return;
+      if (pageCwSaved) root.setAttribute('data-cw', pageCwSaved); else root.removeAttribute('data-cw');
+      pageCwSaved = null;
+    }
+  }
+
   function setCw(name) {
     if (!name || name === curCw) return;
     curCw = name;
-    root.setAttribute('data-cw', name);
+    if (!EMBED) { root.setAttribute('data-cw', name); return; }
+    var sec = $('story'); if (!sec) return;
+    var pal = paletteOf(name);
+    for (var i = 0; i < PAL.length; i++) if (pal[PAL[i]]) sec.style.setProperty(PAL[i], pal[PAL[i]]);
+    sec.setAttribute('data-pal', name);
+    syncPageCw();
   }
 
   /* ---------- الكلمة الكبيرة ورا القطعة ---------- */
@@ -257,12 +303,12 @@
   /* ---------- المقاسات والسلة ---------- */
   function bagGet() { try { return JSON.parse(localStorage.getItem(BAGKEY) || '[]'); } catch (e) { return []; } }
   function bagSet(b) { try { localStorage.setItem(BAGKEY, JSON.stringify(b)); } catch (e) {} if (window.BTN && BTN.paintBag) BTN.paintBag(); }
-  var sheet = $('sheet'), sheetBody = $('sheetbody'), chosen = null, tt;
+  var sheet = $('lsheet') || $('sheet'), sheetBody = $('lsheetbody') || $('sheetbody'), chosen = null, tt;
   function openSheet(html) { sheetBody.innerHTML = html; sheet.classList.add('on'); sheet.setAttribute('aria-hidden', 'false'); }
   function closeSheet() { sheet.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true'); }
   sheet.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) closeSheet(); });
   function say(t) {
-    var el = $('toast'); el.textContent = t; el.classList.add('on');
+    var el = $('ltoast') || $('toast'); el.textContent = t; el.classList.add('on');
     clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('on'); }, 1800);
   }
   function openSizes(p) {
@@ -296,16 +342,20 @@
   });
 
   /* ---------- تشغيل ---------- */
-  for (var j = 0; j < N; j++) { var bi = document.createElement('i'); prog.appendChild(bi); }
-  buildGhost(stages[0].latin);
-  setCw(stages[0].cw);
-  setActive(0);
-  measure();
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', measure);
-  addEventListener('orientationchange', function () { setTimeout(measure, 150); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitGhost(); measure(); });
-  setTimeout(measure, 300);
-  setTimeout(measure, 1200);
+  if (EMBED) addEventListener('scroll', syncPageCw, { passive: true });
+  addEventListener('resize', function () { if (story) measure(); });
+  addEventListener('orientationchange', function () { setTimeout(function () { if (story) measure(); }, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (story) { fitGhost(); measure(); } });
   var yr = $('yr'); if (yr) yr.textContent = new Date().getFullYear();
+
+  if (!window.LOOK_STORY_EMBED) {
+    var q = new URLSearchParams(location.search);
+    var wantId = q.get('id') || 'look-3';
+    var li = 0, look = null;
+    for (var i = 0; i < LOOKS.length; i++) { if (LOOKS[i].id === wantId) { li = i; look = LOOKS[i]; } }
+    if (!look) { li = 2; look = LOOKS[2]; }
+    mount({ name: look.name, fig: 'assets/img/fig-' + (li + 1) + '.webp',
+            pins: look.pins.map(function (p) { return p.product; }) });
+  }
 })();
