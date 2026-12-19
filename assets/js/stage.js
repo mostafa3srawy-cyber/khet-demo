@@ -139,8 +139,8 @@
     if (i === cur) return;
     if (busy) { queued = i; return; }
     busy = true;
-    /* اتجاه واحد ثابت: الجديد دايمًا بيدخل من نفس الناحية والقديم بيخرج للعكس */
-    var dir = 1, old = layers[cur], nw = layers[i], s = SHOES[i];
+    /* يمين يمين وشمال شمال: اللي رقمه أقل بيقعد على اليمين في الشريط */
+    var dir = (i < cur) ? -1 : 1, old = layers[cur], nw = layers[i], s = SHOES[i];
     cur = i;
     theme(i); setThumbs(i); placeRail(i); swapGiant(s.latin);
     slideText($('mname'), s.name);

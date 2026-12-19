@@ -122,6 +122,21 @@
   function mount(opts) {
     story = $('story'); stick = $('stick'); stack = $('stack');
     pick = $('pick'); aPrev = $('lprev'); aNext = $('lnext'); heroEl = $('hero');
+    /* الأسهم بتتحط هنا لأن العناصر بتتقرا جوه mount مش قبلها */
+    if (aPrev && !aPrev.dataset.wired) {
+      aPrev.dataset.wired = '1';
+      aPrev.addEventListener('click', function () {
+        var st = stages[cur];
+        if (st && st.vars && st.vcur > 0) pickVar(st.vcur - 1, -1);   /* سهم اليمين */
+      });
+    }
+    if (aNext && !aNext.dataset.wired) {
+      aNext.dataset.wired = '1';
+      aNext.addEventListener('click', function () {
+        var st = stages[cur];
+        if (st && st.vars && st.vcur < st.vars.length - 1) pickVar(st.vcur + 1, 1);  /* سهم الشمال */
+      });
+    }
     ghost = $('ghost'); rail = $('rail'); prog = $('lprog'); hint = $('lhint');
     if (!story) return;
     opts = opts || {};
@@ -201,14 +216,14 @@
     var a = el.getBoundingClientRect(), b = box.getBoundingClientRect();
     box.scrollLeft += (a.left - b.left) - (box.clientWidth - a.width) / 2;
   }
-  function applyVar(k) {
+  function applyVar(k, dir) {
     var st = stages[cur];
     if (!st || !st.vars || !st.vars[k]) return;
     st.vcur = k;
     var v = st.vars[k];
     st.img = v.img; st.cw = v.cw; st.sub = v.sub; st.price = v.price; st.desc = v.desc;
     if (v.latin && v.latin !== st.latin) { st.latin = v.latin; swapGhost(v.latin); }
-    slidePiece(v, k);
+    slidePiece(v, k, dir);
     pulseShadow(curImg());
     varBtns.forEach(function (b, j) {
       var on = j === k;
@@ -226,13 +241,13 @@
   }
   /* نفس حركة صفحة السنيكرز بالظبط: القديمة تلف وتخرج، والجديدة تدخل وراها */
   var pBusy = false;
-  function slidePiece(v, k) {
+  function slidePiece(v, k, dirIn) {
     var st = stages[cur];
     var layer = layers[cur];
     var im = curImg();
     if (!layer || !im) return;
-    /* اتجاه واحد ثابت لكل الألوان: لون قبل أو بعد الحالي، اللفة ناحية واحدة */
-    var dir = 1;
+    /* الاتجاه بيتبع اللي اتضغط: يمين = يمين، شمال = شمال */
+    var dir = (dirIn === -1) ? -1 : 1;
     st.lastK = k;
     im.getAnimations().forEach(function (a) { a.cancel(); });
     im.style.transform = ''; im.style.opacity = '';
@@ -306,11 +321,14 @@
     io.observe(target);
   }
 
-  function pickVar(k) {
+  function pickVar(k, dir) {
     var st = stages[cur];
+    if (!st) return;
     /* نفس اللون المختار: مفيش لفة تانية */
-    if (st && st.lastK != null && k === st.vcur) return;
-    applyVar(k);
+    if (st.lastK != null && k === st.vcur) return;
+    /* الدوت اللي على يمين الحالي رقمه أقل (الشريط RTL) = لفة يمين */
+    var d = (dir === -1 || dir === 1) ? dir : (k < st.vcur ? -1 : 1);
+    applyVar(k, d);
   }
 
   /* ---------- الثيم ---------- */
@@ -576,7 +594,7 @@
     if (k < 0 || k >= st.vars.length) { springBack(); return; }
     var im = curImg();
     if (im) { im.getAnimations().forEach(function (a) { a.cancel(); }); im.style.transform = ''; im.style.opacity = ''; }
-    applyVar(k);
+    applyVar(k, dir < 0 ? 1 : -1);
   }
   var swallowClick = false;
   function attachSwipe(el) {
@@ -624,8 +642,6 @@
   }, true);
 
   /* ---------- أسهم صف الألوان ---------- */
-  if (aPrev) aPrev.addEventListener('click', function () { var st = stages[cur]; if (st && st.vcur > 0) pickVar(st.vcur - 1); });
-  if (aNext) aNext.addEventListener('click', function () { var st = stages[cur]; if (st && st.vars && st.vcur < st.vars.length - 1) pickVar(st.vcur + 1); });
 
   /* ---------- تشغيل ---------- */
   addEventListener('scroll', onScroll, { passive: true });
