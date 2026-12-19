@@ -143,6 +143,26 @@ body.detail #gallery{opacity:0;visibility:hidden}
   .psheet.on{transform:none;opacity:1;pointer-events:auto}
 }
 </style>
+<style>
+/* v39: الدوس على نقطة يودّي لسكرول ألوان القطعة */
+#detail{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#pblocks{position:relative;padding:0 16px 44px;display:grid;gap:12px}
+.pblock{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);transition:border-color .25s,box-shadow .25s}
+.pblock.on{border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.pbhead{display:flex;gap:12px;align-items:center}
+.pbhead img{width:44px;height:56px;object-fit:contain;background:#F4F1EC;border-radius:8px;padding:2px}
+.pbname{display:block;font-size:14px;font-weight:700;line-height:1.3}
+.pbcol{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.pbprice{font-size:13px;font-weight:700;margin-top:4px}
+.pblbl{display:block;font-size:11px;color:var(--muted);margin:12px 0 7px}
+.pbsw{display:flex;gap:9px;overflow-x:auto;padding-bottom:2px}
+.pbsw button{width:32px;height:32px;border-radius:50%;flex:none;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.pbsw button.on{border-color:#111}
+.pbsz{display:flex;gap:7px;flex-wrap:wrap}
+.pbsz button{min-width:44px;height:38px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;font-weight:600;background:var(--surface);color:var(--ink)}
+.pbsz button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.pbadd{width:100%;height:44px;border-radius:999px;background:var(--ink);color:var(--surface);font-size:13px;font-weight:700;margin-top:12px}
+</style>
 </head>
 
 <body>
@@ -180,6 +200,7 @@ body.detail #gallery{opacity:0;visibility:hidden}
   <div id="dfig"></div>
   <div class="hint" id="hint">دوس على النقطة أو على القطعة تشوف تفاصيلها</div>
   <div class="pstrip" id="pstrip"></div>
+  <div id="pblocks"></div>
   <div class="sheet" id="sheet">
     <header><b id="sName">أسود على أسود</b><span id="sCount">٣ قطع</span><button id="build" class="full">ضيف اللوك كامل</button></header>
     <div class="cards" id="cards"></div>
@@ -187,7 +208,6 @@ body.detail #gallery{opacity:0;visibility:hidden}
 </section>
 
 <div class="toast" id="toast"></div>
-<div class="psheet" id="psheet" aria-hidden="true"></div>
 
 <main class="story" id="story" style="height:calc(3 * 100svh)">
   <div class="lstick" id="stick">
@@ -372,6 +392,7 @@ function layoutDetail(){
   dfig.style.height=h+"px";dfig.style.width=(h*0.40)+"px";
   const top=84; dfig.style.top=top+"px";
   const hint=$("#hint");hint.style.top=(top+h+8+56)+"px";
+  const pb=$("#pblocks");if(pb)pb.style.marginTop=(top+h+70)+"px";
 }
 function money(p){return p==null?"السعر عند الطلب":p+" ج.م"}
 function openLook(i){
@@ -385,14 +406,14 @@ function openLook(i){
    <button class="add" aria-label="ضيف">+</button>
    <div class="sizes">${GSIZES.map(s=>`<button data-s="${s}">${s}</button>`).join("")}</div></div>`).join("");
   cards.scrollLeft=0;
-  document.body.classList.add("detail");layoutDetail();paintStrip();closePiece();
+  document.body.classList.add("detail");layoutDetail();paintStrip();paintBlocks();
 }
 dfig.addEventListener("click",e=>{
   const pin=e.target.closest(".pin"); if(!pin)return;
   const k=+pin.dataset.k;activePin=k;
   dfig.querySelectorAll(".pin").forEach((b,j)=>b.classList.toggle("on",j===k));
   [...cards.children].forEach((x,j)=>x.classList.toggle("on",j===k));
-  openPiece(k);
+  scrollToPiece(k);
 });
 cards.addEventListener("click",e=>{
   const card=e.target.closest(".card");if(!card)return;
@@ -421,9 +442,15 @@ function prodForPiece(pc){
   var f=String((pc&&pc[3])||'').split('/').pop().split('?')[0];
   var hit=PRODUCTS.filter(function(x){return (x.images||[]).some(function(im){return im.split('/').pop()===f})})[0];
   if(hit)return hit;
-  return PRODUCTS.filter(function(x){return x.name===pc[1]})[0];
+  var byName=PRODUCTS.filter(function(x){return x.name===pc[1]})[0];
+  if(byName)return byName;
+  var t=String((pc&&(pc[0]+' '+pc[1]+' '+pc[3]))||'');
+  if(/sneaker|سنيكرز|جزمة/.test(t)) return PRODUCTS.filter(function(x){return x.cat==='shoes'})[0];
+  if(/بنطلون|جينز|pants|jeans/.test(t)) return PRODUCTS.filter(function(x){return x.cat==='pants'})[0];
+  if(/تيشيرت|سليف|tee|top/.test(t)) return PRODUCTS.filter(function(x){return x.cat==='tees'})[0];
+  return null;
 }
-function sameColours(p){return PRODUCTS.filter(function(x){return x.name===p.name&&x.cat===p.cat})}
+function sameColours(p){return PRODUCTS.filter(function(x){return p.cat==='shoes'?x.cat==='shoes':(x.name===p.name&&x.cat===p.cat)})}
 let psPiece=-1,psProduct=null,psSize=null;
 function openPiece(k){
   const L=GLOOKS[open]; if(!L)return;
@@ -464,17 +491,69 @@ function paintPiece(p){
     closePiece();
   };
 }
-function closePiece(){const sh=$("#psheet");sh.classList.remove('on');sh.setAttribute('aria-hidden','true')}
+/* ---------- بلوكات القطع: ألوان ومقاسات تحت الموديل ---------- */
 
-/* شريط القطع تحت الموديل */
 function paintStrip(){
   const L=GLOOKS[open]; if(!L)return;
   $("#pstrip").innerHTML=L.pieces.map(function(pc,k){
     const pp=prodForPiece(pc); const src=(pp&&pp.images[0])||pc[3];
     return '<button type="button" data-k="'+k+'"><span><img src="'+src+'" alt=""></span>'+pc[0]+'</button>';
   }).join('');
-  $("#pstrip").onclick=function(e){const b=e.target.closest('button');if(b)openPiece(+b.dataset.k)};
+  $("#pstrip").onclick=function(e){const b=e.target.closest('button');if(b)scrollToPiece(+b.dataset.k)};
 }
+
+function paintBlocks(){
+  const L=GLOOKS[open]; if(!L)return;
+  const host=$("#pblocks"); if(!host)return;
+  host.innerHTML=L.pieces.map(function(pc,k){
+    const p=prodForPiece(pc);
+    if(!p) return '<div class="pblock" id="pb'+k+'"><b class="pbname">'+pc[1]+'</b><span class="pbcol">قريبًا</span></div>';
+    const cols=sameColours(p);
+    const sizes=(p.cat==='shoes')?['40','41','42','43','44','45']:GSIZES;
+    return '<div class="pblock" id="pb'+k+'" data-k="'+k+'" data-id="'+p.id+'">'+
+      '<div class="pbhead"><img src="'+p.images[0]+'" alt=""><div><b class="pbname">'+p.name+'</b>'+
+        '<span class="pbcol">'+p.colour+'</span><div class="pbprice">'+money(p.price)+'</div></div></div>'+
+      '<span class="pblbl">الألوان ('+cols.length+')</span><div class="pbsw">'+
+        cols.map(function(c){return '<button type="button" data-id="'+c.id+'" class="'+(c.id===p.id?'on':'')+'" style="background:'+(c.hex||'#ddd')+'" aria-label="'+c.colour+'"></button>'}).join('')+'</div>'+
+      '<span class="pblbl">المقاس</span><div class="pbsz">'+
+        sizes.map(function(s){return '<button type="button" data-s="'+s+'">'+s+'</button>'}).join('')+'</div>'+
+      '<button class="pbadd" type="button">ضيف للسلة</button></div>';
+  }).join('');
+  host.onclick=function(e){
+    const blk=e.target.closest('.pblock'); if(!blk)return;
+    const sw=e.target.closest('.pbsw button');
+    if(sw){
+      const q=PRODUCTS.filter(function(x){return x.id===sw.dataset.id})[0];
+      if(q){
+        blk.dataset.id=q.id;
+        blk.querySelector('.pbhead img').src=q.images[0];
+        blk.querySelector('.pbname').textContent=q.name;
+        blk.querySelector('.pbcol').textContent=q.colour;
+        blk.querySelector('.pbprice').textContent=money(q.price);
+        [].forEach.call(blk.querySelectorAll('.pbsw button'),function(x){x.classList.toggle('on',x===sw)});
+      }
+      return;
+    }
+    const sz=e.target.closest('.pbsz button');
+    if(sz){blk.dataset.size=sz.dataset.s;[].forEach.call(blk.querySelectorAll('.pbsz button'),function(x){x.classList.toggle('on',x===sz)});return}
+    if(e.target.closest('.pbadd')){
+      const size=blk.dataset.size;
+      if(!size){blk.querySelector('.pbsz').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:320});return}
+      const id=blk.dataset.id, pr=PRODUCTS.filter(function(x){return x.id===id})[0]; if(!pr)return;
+      const b=bagGet(); const l=b.filter(function(x){return x.id===id&&x.size===size})[0];
+      if(l)l.qty++; else b.push({id:id,size:size,qty:1});
+      bagSet(b); toast('اتضاف: '+pr.name+' · '+pr.colour+' · '+size);
+    }
+  };
+}
+function scrollToPiece(k){
+  document.querySelectorAll('.pin').forEach(function(b,j){b.classList.toggle('on',j===k)});
+  document.querySelectorAll('#pstrip button').forEach(function(b,j){b.classList.toggle('on',j===k)});
+  document.querySelectorAll('.pblock').forEach(function(b,j){b.classList.toggle('on',j===k)});
+  const el=document.getElementById('pb'+k);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),1800)}
 addEventListener("resize",()=>{if(open>=0)layoutDetail()});
 </script>
