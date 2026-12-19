@@ -100,7 +100,7 @@ body.detail #gallery{opacity:0;visibility:hidden}
 </style>
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
 <link rel="stylesheet" href="assets/css/chrome.css?v=3">
-<link rel="stylesheet" href="assets/css/look.css?v=3">
+<link rel="stylesheet" href="assets/css/look.css?v=4">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 </head>
 <body>
@@ -155,6 +155,8 @@ body.detail #gallery{opacity:0;visibility:hidden}
           <small class="mask"><span id="sb">—</span></small>
         </div>
       </div>
+      <div class="lchips" id="chips"></div>
+
       <div class="lhero" id="hero">
         <div class="lspot" aria-hidden="true"></div>
         <div class="lghost" id="ghost" aria-hidden="true"></div>
@@ -170,7 +172,12 @@ body.detail #gallery{opacity:0;visibility:hidden}
           <button class="lcta" id="add" type="button">ضيف للسلة</button>
         </div>
       </div>
-      <div class="lrail" id="rail" aria-label="ألوان القطعة"></div>
+      <div class="lpick" id="pick">
+        <button class="larw" id="lprev" type="button" aria-label="اللون اللي قبله">›</button>
+        <div class="lshots" id="rail" aria-label="ألوان القطعة"></div>
+        <button class="larw" id="lnext" type="button" aria-label="اللون اللي بعده">‹</button>
+      </div>
+      <p class="lline" id="lndesc"></p>
       <div class="lprog" id="lprog" aria-hidden="true"></div>
       <div class="lhint" id="lhint" aria-hidden="true"><svg width="11" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>
     </div>
@@ -216,8 +223,8 @@ body.detail #gallery{opacity:0;visibility:hidden}
 
 
 <script>window.LOOK_STORY_EMBED=true;</script>
-<script src="assets/js/data.js?v=6"></script>
-<script src="assets/js/look.js?v=5"></script>
+<script src="assets/js/data.js?v=7"></script>
+<script src="assets/js/look.js?v=6"></script>
 <script>
 /* ---------- DATA ---------- */
 const GLOOKS=[

@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="favicon-180.png">
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
 <link rel="stylesheet" href="assets/css/chrome.css?v=3">
-<link rel="stylesheet" href="assets/css/look.css?v=2">
+<link rel="stylesheet" href="assets/css/look.css?v=4">
 <script>try{document.documentElement.setAttribute("data-cw","paper")}catch(e){}</script>
 </head>
 <body class="lookbody">
@@ -46,6 +46,8 @@
         </div>
       </div>
 
+      <div class="lchips" id="chips"></div>
+
       <div class="lhero" id="hero">
         <div class="lspot" aria-hidden="true"></div>
         <div class="lghost" id="ghost" aria-hidden="true"></div>
@@ -63,7 +65,12 @@
         </div>
       </div>
 
-      <div class="lrail" id="rail" aria-label="لون السنيكرز"></div>
+      <div class="lpick" id="pick">
+        <button class="larw" id="lprev" type="button" aria-label="اللون اللي قبله">›</button>
+        <div class="lshots" id="rail" aria-label="ألوان القطعة"></div>
+        <button class="larw" id="lnext" type="button" aria-label="اللون اللي بعده">‹</button>
+      </div>
+      <p class="lline" id="lndesc"></p>
       <div class="lprog" id="prog" aria-hidden="true"></div>
       <div class="lhint" id="hint" aria-hidden="true"><svg width="11" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>
 
@@ -108,8 +115,8 @@
 </div>
 <div class="ltoast" id="toast" role="status"></div>
 
-<script src="assets/js/data.js?v=6"></script>
-<script src="assets/js/look.js?v=5"></script>
+<script src="assets/js/data.js?v=7"></script>
+<script src="assets/js/look.js?v=6"></script>
 <script src="assets/js/chrome.js?v=2"></script>
 </body>
 </html>

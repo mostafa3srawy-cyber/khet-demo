@@ -14,6 +14,55 @@
   function prod(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
   function money(p) { return (!p || p.price == null || !KHET.prices) ? KHET.priceLabel : p.price + ' ج.م'; }
 
+  /* القطعة الأساسية اللي ليها نفس الاسم (الألوان المولّدة بتاخد مواصفاتها منها) */
+  function baseOf(p) {
+    if (!p) return null;
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      var q = PRODUCTS[i];
+      if (q.cat === p.cat && q.name === p.name && q.sw !== 1) return q;
+    }
+    return p;
+  }
+  var HX = '<svg class="hx" width="30" height="34" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg>';
+  function icn(k) {
+    var o = '<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    if (k === 'fabric') return o + '<path d="M3 8c2.4 0 2.4 2 4.8 2S10.2 8 12.6 8s2.4 2 4.8 2S19.8 8 22 8"/><path d="M3 13.4c2.4 0 2.4 2 4.8 2s2.4-2 4.8-2 2.4 2 4.8 2 2.4-2 4.6-2"/><path d="M3 18.4h18"/></svg>';
+    if (k === 'fit')    return o + '<path d="M4 12h16"/><path d="M7 9l-3 3 3 3"/><path d="M17 9l3 3-3 3"/></svg>';
+    if (k === 'neck')   return o + '<path d="M8.4 4c0 4 1.6 6 3.6 6s3.6-2 3.6-6"/><path d="M4.4 20c0-5.6 3.4-9.4 7.6-9.4s7.6 3.8 7.6 9.4"/></svg>';
+    if (k === 'waist')  return o + '<rect x="3" y="9" width="18" height="6" rx="3"/><path d="M9 9v6M15 9v6"/></svg>';
+    if (k === 'pocket') return o + '<path d="M6 5h12v7.5a6 6 0 01-12 0z"/><path d="M6 9.4h12"/></svg>';
+    if (k === 'size')   return o + '<path d="M3 9h18v6H3z"/><path d="M7.5 9v3M12 9v3M16.5 9v3"/></svg>';
+    if (k === 'sole')   return o + '<path d="M3 15.5c3.4-3.6 8-5.2 12-3.6 2.6 1 4 2.3 6 5.6"/><path d="M3 19h18"/></svg>';
+    if (k === 'upper')  return o + '<circle cx="12" cy="12" r="7.2" stroke-dasharray="1.4 2.6"/></svg>';
+    return o + '<path d="M6 5.5l11 4.2-11 4.3 11 4.2"/></svg>';
+  }
+  function specsOf(pid) {
+    var p = prod(pid); if (!p) return null;
+    if (p.cat === 'shoes') return (typeof SHOE_SPECS !== 'undefined') ? SHOE_SPECS : null;
+    var b = baseOf(p);
+    return (b && b.specs && b.specs.length) ? b.specs : null;
+  }
+  function descOf(pid) {
+    var p = prod(pid); if (!p) return '';
+    if (p.cat === 'shoes') {
+      for (var i = 0; i < SHOES.length; i++) if (SHOES[i].id === pid) return SHOES[i].desc || '';
+    }
+    return p.desc || p.short || '';
+  }
+  function buildChips(pid) {
+    var box = $('chips'); if (!box) return;
+    var sp = specsOf(pid);
+    if (!sp || !sp.length) { box.innerHTML = ''; box.classList.add('off'); return; }
+    box.classList.remove('off');
+    box.innerHTML = sp.map(function (x) {
+      return '<span class="lchip"><span class="lhex">' + HX + icn(x.icon) + '</span><b>' + x.t + '<i>' + x.s + '</i></b></span>';
+    }).join('');
+  }
+  function setDesc(txt) {
+    var el = $('lndesc'); if (!el) return;
+    el.textContent = txt || '';
+  }
+
   /* القصّات الشفافة — الخلفية البيضا اتشالت عشان القطعة تقعد على أي لون */
   var PIECE = {
     'top-black': 'assets/img/piece-top-black.webp',
@@ -46,7 +95,7 @@
 
   /* ---------- نسخ الألوان لكل قطعة ---------- */
   var SHOEVAR = SHOES.map(function (s) {
-    return { id: s.id, colour: s.colour, img: s.hero, cw: PAL_OF_SHOE[s.id] || 'paper', price: (prod(s.id) || {}).price, name: 'سنيكرز ' + s.name, sub: s.colour };
+    return { id: s.id, colour: s.colour, img: s.hero, cw: PAL_OF_SHOE[s.id] || 'paper', price: (prod(s.id) || {}).price, name: 'سنيكرز ' + s.name, sub: s.colour, desc: s.desc || '' };
   });
   function variantsOf(st) {
     if (st.shoe) return SHOEVAR;
@@ -54,7 +103,7 @@
     if (!base) return null;
     var same = PRODUCTS.filter(function (q) { return q.cat === base.cat && q.name === base.name && q.story !== false; });
     return same.map(function (q) {
-      return { id: q.id, colour: q.colour, img: PIECE[q.id] || q.images[0], cw: CW_OF[q.colour] || 'paper', price: q.price, name: q.name, sub: q.colour };
+      return { id: q.id, colour: q.colour, img: PIECE[q.id] || q.images[0], cw: CW_OF[q.colour] || 'paper', price: q.price, name: q.name, sub: q.colour, desc: q.desc || q.short || '' };
     });
   }
 
@@ -66,13 +115,14 @@
     var p = prod(pid); if (!p) return null;
     return { kind: 'piece', name: p.name, sub: p.colour, latin: LAT[p.id] || 'PIECE',
       cw: CW_OF[p.colour] || 'paper', img: PIECE[p.id] || p.images[0],
-      price: p.price, priceLabel: 'السعر', det: 'product.html?id=' + p.id,
+      price: p.price, priceLabel: 'السعر', desc: p.desc || p.short || '', det: 'product.html?id=' + p.id,
       detText: 'التفاصيل', addText: 'ضيف للسلة', pid: p.id, shoe: p.cat === 'shoes' };
   }
 
   /* opts = { pins:[productIds], name, fig? }  — من غير fig مفيش مرحلة شخصية */
   function mount(opts) {
     story = $('story'); stick = $('stick'); stack = $('stack');
+    pick = $('pick'); aPrev = $('lprev'); aNext = $('lnext');
     ghost = $('ghost'); rail = $('rail'); prog = $('lprog') || $('prog'); hint = $('lhint') || $('hint');
     if (!story) return;
     opts = opts || {};
@@ -117,19 +167,39 @@
 
   /* ---------- شريط ألوان السنيكرز ---------- */
   var varBtns = [];
+  var pick = null, aPrev = null, aNext = null;
+  function railOverflow() { return rail.scrollWidth > rail.clientWidth + 2; }
+  function updateArrows() {
+    if (!pick) return;
+    var over = railOverflow();
+    pick.classList.toggle('has', over);
+    if (!over) return;
+    var max = rail.scrollWidth - rail.clientWidth;
+    var at = Math.abs(rail.scrollLeft);
+    aPrev.disabled = at <= 1;
+    aNext.disabled = at >= max - 1;
+  }
   function buildRail(i) {
     var st = stages[i];
     rail.innerHTML = ''; varBtns = [];
     if (!st.vars) return;
     st.vars.forEach(function (v, k) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'lsh';
+      b.type = 'button'; b.className = 'lshot';
       b.setAttribute('aria-label', v.colour);
       b.setAttribute('aria-pressed', String(k === st.vcur));
-      b.style.setProperty('--sw', (prod(v.id) || {}).hex || '#888');
-      b.innerHTML = '<span class="dot"></span>';
+      b.innerHTML = '<img src="' + v.img + '" alt="' + v.colour + '"><em>' + v.colour + '</em>';
       b.addEventListener('click', function () { pickVar(k); });
       rail.appendChild(b); varBtns.push(b);
+    });
+    rail.scrollLeft = 0;
+    requestAnimationFrame(function () {
+      var on = varBtns[st.vcur];
+      if (on) {
+        var r = rail.getBoundingClientRect(), b = on.getBoundingClientRect();
+        rail.scrollLeft += (b.left - r.left) - (r.width - b.width) / 2;
+      }
+      updateArrows();
     });
   }
   function pickVar(k) {
@@ -142,6 +212,12 @@
     im.src = v.img;
     varBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === k)); });
     setCw(v.cw); slide($('sb'), v.sub); slide($('prc'), money(v.price ? { price: v.price } : null));
+    setDesc(v.desc);
+    if (varBtns[k]) {
+      var r = rail.getBoundingClientRect(), b = varBtns[k].getBoundingClientRect();
+      rail.scrollLeft += (b.left - r.left) - (r.width - b.width) / 2;
+      setTimeout(updateArrows, 240);
+    }
   }
 
   /* ---------- الثيم ---------- */
@@ -273,7 +349,9 @@
     det.href = s.det; det.textContent = s.detText;
     add.textContent = s.addText;
     buildRail(i);
-    rail.classList.toggle('on', !!(s.vars && s.vars.length));
+    buildChips(s.pid);
+    setDesc(s.desc);
+    if (pick) pick.classList.toggle('on', !!(s.vars && s.vars.length));
     document.title = s.name + ' — زرار';
     [].forEach.call(prog.children, function (b, j) { b.style.background = j === i ? 'var(--ink)' : 'var(--line)'; });
   }
@@ -356,6 +434,19 @@
     var p = prod(s.pid);
     if (p) openSizes(p);
   });
+
+  /* ---------- أسهم صف الألوان ---------- */
+  function step(k) {
+    var max = rail.scrollWidth - rail.clientWidth;
+    var cur = Math.abs(rail.scrollLeft);
+    var t = Math.min(max, Math.max(0, cur + k * Math.max(40, rail.clientWidth * 0.6)));
+    var sign = rail.scrollLeft <= 0 ? -1 : 1;
+    rail.scrollTo({ left: sign * t, behavior: 'smooth' });
+    setTimeout(updateArrows, 320);
+  }
+  if (aPrev) aPrev.addEventListener('click', function () { step(-1); });
+  if (aNext) aNext.addEventListener('click', function () { step(1); });
+  if (rail) rail.addEventListener('scroll', function () { updateArrows(); }, { passive: true });
 
   /* ---------- تشغيل ---------- */
   addEventListener('scroll', onScroll, { passive: true });

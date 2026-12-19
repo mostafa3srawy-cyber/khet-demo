@@ -33,6 +33,12 @@ const PRODUCTS = [
     name: 'تيشيرت قطن تقيل',
     colour: 'أسود', hex: '#17161A',
     price: 450,
+    specs: [
+      { icon: 'fabric', t: 'قطن ٢٤٠ جم', s: 'القماش' },
+      { icon: 'fit',    t: 'واسعة شوية',  s: 'القصّة' },
+      { icon: 'neck',   t: 'رقبة مدورة',  s: 'الرقبة' },
+      { icon: 'size',   t: 'S – XL',      s: 'المقاسات' }
+    ],
     images: ['assets/img/p-tee-black.jpg', 'assets/img/p-tee-black-2.jpg'],
     short: 'قطن تقيل، قصّة واسعة، رقبة مدورة.',
     desc: 'قطن تقيل ٢٤٠ جرام، قصّة واسعة شوية على الجسم، ورقبة مدورة بتقعد مظبوطة بعد الغسيل. القطعة اللي بتلبسها لوحدها أو تحت حاجة.'
@@ -78,6 +84,11 @@ const PRODUCTS = [
     name: 'لونج سليف ضيّق',
     colour: 'أسود', hex: '#17161A',
     price: 550,
+    specs: [
+      { icon: 'fabric', t: 'ليكرا خفيفة', s: 'القماش' },
+      { icon: 'fit',    t: 'على الجسم',   s: 'القصّة' },
+      { icon: 'size',   t: 'S – XL',      s: 'المقاسات' }
+    ],
     images: ['assets/img/p-top-black.jpg', 'assets/img/p-top-1.jpg'],
     short: 'كم طويل، قصّة على الجسم.',
     desc: 'لونج سليف قصّة على الجسم، قماش فيه ليكرا خفيفة فبيتحرك معاك من غير ما يشد. بيتلبس تحت تيشيرت أو لوحده.'
@@ -114,6 +125,12 @@ const PRODUCTS = [
     name: 'بنطلون واسع',
     colour: 'أسود', hex: '#17161A',
     price: 750,
+    specs: [
+      { icon: 'fit',    t: 'واسع',        s: 'القصّة' },
+      { icon: 'waist',  t: 'حزام مطاط',   s: 'الوسط' },
+      { icon: 'pocket', t: 'جيوب جناب',   s: 'الجيوب' },
+      { icon: 'size',   t: 'S – XL',      s: 'المقاسات' }
+    ],
     images: ['assets/img/p-pants-black.jpg', 'assets/img/p-pants-black-2.jpg'],
     short: 'واسع من فوق لتحت، حزام مطاط.',
     desc: 'بنطلون واسع من الوسط لحد الكعب، حزام مطاط مخفي وجيوب على الجناب. القصّة بتخلي السنيكرز تبين.'
@@ -150,6 +167,11 @@ const PRODUCTS = [
     name: 'جينز واسع',
     colour: 'أزرق', hex: '#2E5C8A',
     price: 850,
+    specs: [
+      { icon: 'fabric', t: 'دنيم تقيل',  s: 'القماش' },
+      { icon: 'fit',    t: 'واسع',       s: 'القصّة' },
+      { icon: 'size',   t: 'S – XL',     s: 'المقاسات' }
+    ],
     images: ['assets/img/p-jeans-blue.jpg', 'assets/img/p-jeans-2.jpg'],
     short: 'دنيم تقيل، واسع من الوسط.',
     desc: 'دنيم تقيل بلون أزرق متوسط، واسع من الوسط وبيقع على الكعب. بياخد شكله أحسن مع كل لبسة.'
