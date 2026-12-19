@@ -57,6 +57,11 @@ html[data-cw="ink"]  {--bg:#0E0E10;--surface:#16161A;--ink:#F5F2EC;--ink2:#DAD6C
 html,body{background:var(--bg)}
 body{color:var(--ink)}
 
+/* ---------- ديسكتوب واسع: كونتينر وقياس أكبر ---------- */
+@media (min-width:1100px){
+  :root{--maxw:1280px;--fs-body:15px;--gutter:clamp(24px,3.2vw,60px)}
+}
+
 /* ---------- الهيدر ---------- */
 .hdr{
   position:fixed;inset:0 0 auto 0;height:var(--head);z-index:60;
@@ -80,8 +85,8 @@ html[data-cw="clay"] .hdr-mark,html[data-cw="teal"] .hdr-mark,html[data-cw="ink"
 .hdr-nav a.on{opacity:1;border-bottom-color:currentColor}
 
 .hdr-acts{justify-self:end;display:flex;align-items:center;gap:clamp(6px,1.6vw,12px)}
-.hdr-cw{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;background:var(--pill)}
-.hdr-cw .cw-dot{display:block;width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line)}
+.hdr-cw{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;background:var(--pill)}
+.hdr-cw .cw-dot{display:block;width:15px;height:15px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line)}
 .hdr-cw[aria-expanded="true"]{border-color:var(--ink)}
 .hdr-bag{display:flex;align-items:center;gap:5px;font-size:11px;color:inherit;flex:none;text-decoration:none;padding:6px 0}
 .hdr-bag svg{width:19px;height:21px;display:block}
