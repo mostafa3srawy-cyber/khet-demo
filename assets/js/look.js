@@ -140,6 +140,8 @@
     ghost = $('ghost'); rail = $('rail'); prog = $('lprog'); hint = $('lhint');
     if (!story) return;
     opts = opts || {};
+    /* مسرح اللوك: بياخد ارتفاع صورة الموديل نفسها */
+    if (heroEl) heroEl.classList.toggle('figstage', !!opts.fig);
     var pins = opts.pins || [];
     stages = [];
     if (opts.fig) {

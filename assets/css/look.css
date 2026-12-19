@@ -46,7 +46,7 @@ body.lookbody{padding-top:0;background:var(--bg);color:var(--ink)}
 .lpiece img{display:block;height:82vw;max-height:44vh;width:auto;max-width:none;
   object-fit:contain;pointer-events:none;user-select:none;
   filter:drop-shadow(0 20px 22px rgba(0,0,0,.42))}
-.lpiece.fig img{height:auto;max-height:100%;max-width:min(100%,calc(300 * var(--u)));filter:drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.22))}
+.lpiece.fig img{height:auto;max-height:44vh;max-width:min(100%,calc(340 * var(--u)));filter:drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.22))}
 
 /* ===== تحت: السعر + الأزرار ===== */
 .lbar{display:flex;align-items:center;justify-content:space-between;gap:calc(10 * var(--u));flex:none}
@@ -65,6 +65,11 @@ body.lookbody{padding-top:0;background:var(--bg);color:var(--ink)}
    اللي تحت ده بس بيخلي ألوان النص تتبع لون صفحة القطعة (السنيكرز بيستخدم أبيض ثابت
    وبيبان مقطوع على الصفحات الفاتحة). */
 .skstage{height:82vw;max-height:44vh;touch-action:pan-y}
+/* مسرح اللوك بياخد ارتفاع الصورة نفسها بدل نسبة من الشاشة */
+.skstage.figstage{height:auto;max-height:none;display:flex;justify-content:center;align-items:flex-end}
+.skstage.figstage .lstack{position:relative;inset:auto;width:100%}
+.skstage.figstage .lpiece{position:relative;inset:auto}
+.skstage.figstage .lpiece + .lpiece{position:absolute;inset:0}
 .skpin .skdots{touch-action:pan-y}
 
 /* القطعة ما تتقصّش: صورة أعرض من المسرح كانت بتتقص من الجنبين */
