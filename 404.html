@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>زرار BUTTON — جرّب اللوك</title>
+<title>الصفحة مش موجودة — زرار</title>
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="favicon-180.png">
@@ -97,8 +97,14 @@ body.detail #gallery{opacity:0;visibility:hidden}
 }
 </style>
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
-<link rel="stylesheet" href="assets/css/chrome.css?v=3">
+<link rel="stylesheet" href="assets/css/chrome.css?v=4">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
+<style>
+.e404{display:inline-flex;align-items:center;gap:7px;margin:16px max(var(--gutter,16px),calc((100% - var(--maxw,1100px))/2 + var(--gutter,16px))) 0;
+  height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);
+  font-size:13px;font-weight:700;text-decoration:none;border:0}
+.e404::before{content:"→";font-size:15px;transform:scaleX(-1)}
+</style>
 </head>
 <body>
 <header class="hdr">
@@ -123,8 +129,9 @@ body.detail #gallery{opacity:0;visibility:hidden}
 </div>
 
 <section class="view" id="gallery">
-  <h1>جرّب اللوك.</h1>
-  <p class="sub">ست لوكات، متنسقين من فوق لتحت. دوس على النقطة تشوف القطعة.</p>
+  <h1>الصفحة دي مش موجودة.</h1>
+  <p class="sub">يمكن اللينك قديم أو اتكتب غلط. تحت اللوكات، أو ارجع من هنا.</p>
+  <a class="e404" href="index.html">رجّعني للرئيسية</a>
   <div id="stage"></div>
   <div class="prog" id="prog"></div>
 </section>

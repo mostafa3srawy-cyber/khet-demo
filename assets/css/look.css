@@ -66,15 +66,34 @@ body.lookbody{padding-top:0;background:var(--bg);color:var(--ink)}
    وبيبان مقطوع على الصفحات الفاتحة). */
 .skstage{height:82vw;max-height:44vh;touch-action:pan-y}
 .skpin .skdots{touch-action:pan-y}
+
+/* القطعة ما تتقصّش: صورة أعرض من المسرح كانت بتتقص من الجنبين */
+.skpin .skstage img{max-width:100%;object-fit:contain}
+
+/* سهم مالوش لازمة = ميتشافش، مش دايرة رمادية قافلة الصف */
+.skpin .arw[disabled]{opacity:0;pointer-events:none}
+.skpin .skpick{gap:5px}
+.skpin .skdots{gap:6px;padding:0 1px 14px}
+
+/* نص أصغر من ١٠px مش بيتقري على الموبايل */
+.skpin .skchip .sctx i{font-size:9px}
+.skpin .skchip .sctx b{font-size:11.5px}
+.skpin .dot em{font-size:10px;bottom:-14px}
+.skpin .skprice .ship{font-size:10px;line-height:1.25}
+.skpin .skbar2 .gd{font-size:10.5px;line-height:1.25}
+.skpin .skline{font-size:12.5px;line-height:1.55}
+.skpin .sknm small{font-size:11px}
+
 .skpin .sknm small{color:color-mix(in srgb,var(--ink) 62%,transparent)}
 .skpin .hexw{color:color-mix(in srgb,var(--ink) 92%,transparent)}
 .skpin .skchip .sctx i{color:color-mix(in srgb,var(--ink) 55%,transparent)}
 .skpin .skline{color:color-mix(in srgb,var(--ink) 92%,transparent)}
 .skpin .skprice .pill{border-color:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--ink)}
 .skpin .skprice .ship{color:color-mix(in srgb,var(--ink) 88%,transparent)}
+.skpin .hexbox{color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .skpin .skbar2 .gd{color:var(--ink)}
 .skpin .skadd{color:var(--ink)}
-.skpin .skghost b{color:var(--ink);opacity:.10}
+.skpin .skghost b{color:var(--ink);opacity:.075}
 .skpin .arw{background:color-mix(in srgb,var(--ink) 96%,transparent);color:var(--bg)}
 .skpin .dot{background:color-mix(in srgb,var(--ink) 92%,transparent)}
 .skpin .dot.on em{color:var(--ink)}

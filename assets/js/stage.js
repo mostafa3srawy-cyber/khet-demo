@@ -44,6 +44,12 @@
     track.appendChild(b); thumbs.push(b);
   });
 
+  /* ---- السعر ---- */
+  function setPrice(i) {
+    var el = document.querySelector('.sipill2 span'), s = SHOES[i];
+    if (el) el.textContent = (s && s.price) ? s.price + ' ج.م' : 'السعر عند الطلب';
+  }
+
   /* ---- الثيم ---- */
   function theme(i, instant) {
     var t = SHOES[i].theme;
@@ -139,6 +145,7 @@
     slideText($('num'), AR(i + 1));
     slideText($('sub'), s.sub);
     slideText($('desc'), s.desc);
+    setPrice(i);
     document.title = 'سنيكرز ' + s.name + ' — زرار';
     var link = $('more'); if (link) link.href = 'sneaker.html?id=' + s.id;
     var done = function () { busy = false; if (queued !== null) { var q = queued; queued = null; go(q); } };
@@ -159,6 +166,8 @@
         .finished.then(done);
     }, 170);
   }
+
+  setPrice(cur);
 
   /* ---- مدخلات ---- */
   /* مفيش تنقل أوتوماتيك: الصفحة مش بتغيّر اللون المختار لوحدها */

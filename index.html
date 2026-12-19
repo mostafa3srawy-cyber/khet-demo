@@ -99,9 +99,9 @@ body.detail #gallery{opacity:0;visibility:hidden}
 }
 </style>
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
-<link rel="stylesheet" href="assets/css/chrome.css?v=3">
-<link rel="stylesheet" href="assets/css/sneakers.css?v=4">
-<link rel="stylesheet" href="assets/css/look.css?v=7">
+<link rel="stylesheet" href="assets/css/chrome.css?v=4">
+<link rel="stylesheet" href="assets/css/sneakers.css?v=7">
+<link rel="stylesheet" href="assets/css/look.css?v=9">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 </head>
 <body>
@@ -165,7 +165,7 @@ body.detail #gallery{opacity:0;visibility:hidden}
       </div>
       <p class="skline" id="lndesc"></p>
       <div class="skprice">
-        <span class="hexbox"><svg width="28" height="32" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg><svg width="14" height="14" viewBox="0 0 24 24" style="position:absolute;width:14px;height:14px" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l7 3.9v9.8l-7 3.9-7-3.9V7.1z"/><path d="M5 7.1l7 3.9 7-3.9M12 11v9.8"/></svg></span>
+        <span class="hexbox"><svg width="28" height="32" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg><svg width="14" height="14" viewBox="0 0 24 24" style="position:absolute;width:14px;height:14px" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l7 3.9v9.8l-7 3.9-7-3.9V7.1z"/><path d="M5 7.1l7 3.9 7-3.9M12 11v9.8"/></svg></span>
         <span class="pill" id="prc">—</span>
         <span class="ship"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h5l3 3.2V16h-8z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>الشحن على الواتساب</span>
       </div>
@@ -196,7 +196,7 @@ body.detail #gallery{opacity:0;visibility:hidden}
     <div class="ftr-col">
       <h4>الطلب</h4>
       <ul>
-        <li class="off">الطلب على واتساب — الرقم لسه ما اتحددش</li>
+        <li class="off">الطلب على واتساب — الرقم هيتضاف قريب</li>
         <li>الأسعار بالجنيه المصري</li>
         <li>الشحن لكل المحافظات</li>
       </ul>
@@ -216,8 +216,8 @@ body.detail #gallery{opacity:0;visibility:hidden}
 
 
 <script>window.LOOK_STORY_EMBED=true;</script>
-<script src="assets/js/data.js?v=7"></script>
-<script src="assets/js/look.js?v=9"></script>
+<script src="assets/js/data.js?v=9"></script>
+<script src="assets/js/look.js?v=11"></script>
 <script>
 /* ---------- DATA ---------- */
 const GLOOKS=[
@@ -279,7 +279,7 @@ function render(){
   /* wide screens: one continuous chain, each figure tucked behind the one in front */
   let wx=null;
   if(wide){ wx=[]; let edge=0;
-    for(let k=0;k<N;k++){ wx.push(edge); edge+=fw*(1/(1+.20*k))*0.82; }
+    for(let k=0;k<N;k++){ wx.push(edge); edge+=fw*(1/(1+.20*k))*0.95; }
   }
   const chainAt=d=>{ const a=Math.floor(d), f=d-a;
     const g=i=>i<wx.length?wx[i]:wx[wx.length-1]+(i-wx.length+1)*fw*0.5;
@@ -289,7 +289,7 @@ function render(){
     el.style.width=fw+"px";el.style.height=fh+"px";
     let s,x,op=1,bl=0;
     if(wide){
-      if(d>=0){ s=1/(1+.20*d); x=-chainAt(d); bl=Math.min(d,3)*.45; op=d>3.4?0:1; }
+      if(d>=0){ s=1/(1+.20*d); x=-chainAt(d); bl=Math.min(d,3)*.45; op=d>5.4?0:1; }
       else { s=1-d*.30; x=-(d*fw*1.05); op=Math.max(0,1+d*1.3); bl=Math.min(-d,1)*10; }
     } else {
       if(d>=0){ s=1/(1+.46*d); x=-(W*.80*d/(d+.95)); bl=Math.min(d,3)*.35; op=d>3.4?0:1; }

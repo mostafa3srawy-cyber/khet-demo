@@ -324,6 +324,12 @@ SHOES.forEach(function (s) {
   });
 });
 
+/* السنيكرز بياخدوا السعر من نفس بيانات المتجر */
+SHOES.forEach(function (s) {
+  var p = PRODUCTS.filter(function (x) { return x.id === s.id; })[0];
+  if (p) s.price = p.price;
+});
+
 const FEATURED = ['tee-black', 'pants-black', 'tee-white', 'pants-teal', 'jeans-blue', 'sneaker-white', 'top-black'];
 
 /* الصور: Pexels — رخصة Pexels (استخدام مجاني، تجاري، من غير إسناد إلزامي).

@@ -4,7 +4,8 @@
 /* ===== الصفحة (شاشة واحدة، مفيش سكرول) ===== */
 .skp{position:fixed;inset:var(--head) 0 0 0;display:flex;justify-content:center;overflow-x:hidden;overflow-y:auto;
   background:none;color:#fff}
-body.skbody{background:linear-gradient(180deg,var(--b1,#1f2e5b) 0%,var(--b2,#3b4689) 100%);background-attachment:fixed}
+/* .skp مثبّت، فبدن الصفحة ارتفاعه صفر والتدرّج مش بيبان — لازم ارتفاع أدنى */
+body.skbody{min-height:100svh;background:linear-gradient(180deg,var(--b1,#1f2e5b) 0%,var(--b2,#3b4689) 100%);background-attachment:fixed}
 .skpin{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:10px 16px 14px;min-height:0}
 .skp a{color:inherit;text-decoration:none}
 
@@ -41,12 +42,13 @@ body.skbody{background:linear-gradient(180deg,var(--b1,#1f2e5b) 0%,var(--b2,#3b4
 .skghost{position:absolute;inset:0;display:grid;place-items:start center;padding-top:2px;pointer-events:none;user-select:none}
 .skghost b{font-size:56px;font-weight:800;line-height:.92;letter-spacing:.01em;color:#fff;white-space:nowrap;text-transform:uppercase}
 .skstage img{position:relative;z-index:2;height:82vw;max-height:44vh;width:auto;max-width:none;
+  max-width:100%;object-fit:contain;
   filter:drop-shadow(0 20px 22px rgba(0,0,0,.42))}
 
 /* سترب الألوان */
 .skpick{position:relative;display:flex;align-items:center;gap:7px;flex:none;margin-top:2px}
 .arw{width:34px;height:34px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;flex:none;font-size:15px;line-height:1;padding-bottom:2px}
-.arw[disabled]{opacity:.35}
+.arw[disabled]{opacity:0;pointer-events:none}
 .skdots{display:flex;align-items:center;gap:7px;flex:1;overflow-x:auto;scrollbar-width:none;padding:0 2px 12px}
 .skdots::-webkit-scrollbar{display:none}
 .dot{position:relative;flex:none;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:width .18s,height .18s,border-radius .18s}
@@ -112,9 +114,30 @@ body.skbody{background:linear-gradient(180deg,var(--b1,#1f2e5b) 0%,var(--b2,#3b4
   .skline{font-size:11.5px}
 }
 
-/* شاشات واسعة: نفس الشاشة في نص الصفحة */
-@media(min-width:820px){
-  .skpin{max-width:460px;padding:16px 18px 20px}
+/* شاشات واسعة: القطعة على جنب والتفاصيل على الجنب التاني — مش عمود موبايل في النص */
+@media(min-width:900px){
+  .skpin{max-width:1080px;display:grid;height:auto;min-height:100%;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    grid-template-areas:"head stage" "chips stage" "pick stage" "desc stage" "price stage" "bar stage";
+    align-content:center;column-gap:56px;row-gap:0;
+    padding:24px 28px 28px}
+  .skid{grid-area:head}
+  .skchips{grid-area:chips;margin-top:14px;gap:8px 14px}
+  .skstage{grid-area:stage;height:min(64vh,560px);max-height:none;margin:0}
+  .skstage img{height:min(60vh,520px);max-height:none}
+  .skpick{grid-area:pick;margin-top:16px}
+  .skline{grid-area:desc;margin-top:14px;max-width:44ch;font-size:13.5px}
+  .skprice{grid-area:price;margin-top:14px;max-width:420px}
+  .skbar2{grid-area:bar;margin-top:16px;max-width:420px}
+  .sknm h1,.sknm b{font-size:34px}
+  .sknm small{font-size:12px}
+  .skchip .sctx b{font-size:12.5px}
+  .skchip .sctx i{font-size:9.5px}
+  .sknum{width:58px;height:65px}
+  .sknum b{font-size:22px}
+  .dot{width:44px;height:44px}
+  .dot.on{width:54px;height:76px;border-radius:26px}
+  .arw{width:40px;height:40px}
 }
 
 /* حماية: مقاسات ثابتة للسداسيات لو الستايل اتأخر في التحميل */

@@ -283,12 +283,18 @@
   function fitGhost() {
     var st = $('hero'), im = curImg();
     if (!st || !ghost) return;
+    /* b جوه جريد، فبياخد عرض الحاوية. لازم inline-block عشان نقيس عرض الكلمة نفسها */
+    var prevDisp = ghost.style.display;
+    ghost.style.display = 'inline-block';
     ghost.style.fontSize = '100px';
     var w = ghost.getBoundingClientRect().width || 1;
     var h = (im && im.getBoundingClientRect().height) || 300;
-    var cap = h * 0.46;
-    var fs = Math.min(cap, Math.max(40, 100 * (st.clientWidth * 0.97) / w));
+    var avail = Math.max(120, st.clientWidth * 0.99);
+    var fit = 100 * avail / w;
+    /* الكلمة بتاخد عرض المسرح بالكامل — وإلا بتبان شرايط رمادية ورا القطعة */
+    var fs = Math.min(fit, h * 0.60);
     ghost.style.fontSize = fs.toFixed(1) + 'px';
+    ghost.style.display = prevDisp || '';
   }
   function swapGhost(txt) { buildGhost(txt); }
 

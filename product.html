@@ -7,8 +7,8 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="favicon-180.png">
-<link rel="stylesheet" href="assets/css/pages.css?v=6">
-<link rel="stylesheet" href="assets/css/chrome.css?v=3">
+<link rel="stylesheet" href="assets/css/pages.css?v=7">
+<link rel="stylesheet" href="assets/css/chrome.css?v=4">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 </head>
 <body>
@@ -53,7 +53,7 @@
     <div class="ftr-col">
       <h4>الطلب</h4>
       <ul>
-        <li class="off">الطلب على واتساب — الرقم لسه ما اتحددش</li>
+        <li class="off">الطلب على واتساب — الرقم هيتضاف قريب</li>
         <li>الأسعار بالجنيه المصري</li>
         <li>الشحن لكل المحافظات</li>
       </ul>
@@ -61,7 +61,7 @@
   </div>
   <div class="ftr-bar"><span>© <span id="yr">2026</span> زرار — BUTTON</span><span>CAIRO · EGYPT</span></div>
 </footer>
-<script src="assets/js/data.js?v=6"></script>
+<script src="assets/js/data.js?v=9"></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 var BAGKEY='button-bag-v1';
@@ -82,16 +82,17 @@ document.getElementById('pdp').innerHTML=
  '<div class="info"><h1>'+p.name+'</h1><div class="price">'+money(p)+' · '+p.colour+'</div>'+
  '<p class="desc">'+p.desc+'</p>'+
  '<span class="lbl">المقاس</span><div class="sizes" id="sizes">'+SIZES.map(function(s){return '<button data-s="'+s+'">'+s+'</button>'}).join('')+'</div>'+
- '<span class="lbl">اللون</span><div style="font-size:12.5px;color:#6b6b6b">'+p.colour+'</div>'+
- '<div class="act"><button class="btn" id="add" disabled>اختار المقاس الأول</button>'+
- '<a class="btn ghost" href="bag.html">السلة</a></div>'+
+ '<span class="lbl">اللون</span><div class="swatch"><i style="background:'+(p.hex||'#ddd')+'"></i>'+p.colour+'</div>'+
+ '<div class="act"><button class="btn" id="add">ضيف للسلة</button>'+
+ '<a class="btn ghost" href="bag.html">شوف السلة</a></div>'+
  '<div class="acc"><details open><summary>المقاسات والقصّة</summary><p>'+p.short+' المقاسات من S لـ XL. لو بين مقاسين، خد الأكبر.</p></details>'+
  '<details><summary>الشحن والاستبدال</summary><p>الشحن لكل المحافظات، والاستبدال خلال ١٤ يوم بشرط إن القطعة ما اتلبستش.</p></details>'+
  '<details><summary>الغسيل</summary><p>غسيل بارد، مقلوب على وشه، من غير مبيض.</p></details></div></div>';
 document.getElementById('sizes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  size=b.dataset.s;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',String(x===b))});
- var a=document.getElementById('add');a.disabled=false;a.textContent='ضيف للسلة'});
-document.getElementById('add').addEventListener('click',function(){if(!size)return;
+ this.classList.remove('hint')});
+document.getElementById('add').addEventListener('click',function(){
+ if(!size){var r=document.getElementById('sizes');r.classList.add('hint');r.scrollIntoView({behavior:'smooth',block:'center'});return}
  var b=bagGet();var l=b.filter(function(x){return x.id===p.id&&x.size===size})[0];
  if(l)l.qty++;else b.push({id:p.id,size:size,qty:1});bagSet(b);location.href='bag.html'});
 </script>

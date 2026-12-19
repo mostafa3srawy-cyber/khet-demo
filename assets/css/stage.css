@@ -81,7 +81,7 @@ body.stagebody{padding-top:var(--head);overflow-x:hidden;overflow-y:auto;backgro
 /* ===== الجزمة + الاسم الكبير ===== */
 .sihero{position:relative;flex:1 1 auto;min-height:calc(170 * var(--u));margin:calc(2 * var(--u)) 0;overflow:hidden}
 .sighost{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);display:flex;white-space:nowrap;
-  font-weight:800;letter-spacing:-.045em;line-height:.92;color:var(--pale);direction:ltr;pointer-events:none;user-select:none;opacity:.97}
+  font-weight:800;letter-spacing:-.045em;line-height:.92;color:var(--pale);direction:ltr;pointer-events:none;user-select:none;opacity:.16}
 .sighost .w{display:flex;overflow:hidden;padding:0 .02em .1em;margin-bottom:-.1em}
 .sighost .ch{display:inline-block}
 .sighost .sp{width:1.1em;display:inline-block}
@@ -126,7 +126,7 @@ body.stagebody{padding-top:var(--head);overflow-x:hidden;overflow-y:auto;backgro
 .sihexbox svg.box{position:relative;width:calc(13 * var(--u));height:calc(13 * var(--u))}
 .sipill2{position:relative;flex:0 0 auto;width:calc(196 * var(--u));display:flex;align-items:center;justify-content:center;height:calc(34 * var(--u));
   border:1.5px solid var(--pale);border-radius:999px;font-size:max(11px, calc(12 * var(--u)));font-weight:800;overflow:hidden}
-.sipill2::after{content:'';position:absolute;inset-inline-end:0;top:0;bottom:0;width:calc(24 * var(--u));background:var(--gold)}
+.sipill2::after{content:'';position:absolute;inset-inline-end:0;top:0;bottom:0;width:calc(8 * var(--u));background:var(--gold)}
 .sipill2 span{position:relative;z-index:1}
 .siship{display:flex;align-items:center;gap:calc(6 * var(--u));flex:0 0 auto;width:calc(134 * var(--u));
   font-size:max(12px, calc(12.5 * var(--u)));line-height:1.25;color:var(--ink);opacity:.95}

@@ -7,8 +7,8 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="favicon-180.png">
-<link rel="stylesheet" href="assets/css/pages.css?v=6">
-<link rel="stylesheet" href="assets/css/chrome.css?v=3">
+<link rel="stylesheet" href="assets/css/pages.css?v=7">
+<link rel="stylesheet" href="assets/css/chrome.css?v=4">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 </head>
 <body>
@@ -40,12 +40,12 @@
     <div><div id="list"></div></div>
     <div>
       <div class="sum" id="sum"></div>
-      <form id="order">
+      <form id="order" hidden>
         <div class="fld"><label>الاسم</label><input name="name" required></div>
         <div class="fld"><label>الموبايل</label><input name="phone" inputmode="tel" required></div>
         <div class="fld"><label>العنوان بالتفصيل</label><textarea name="address" required></textarea></div>
         <div class="fld"><label>ملاحظات (اختياري)</label><input name="notes"></div>
-        <div class="note"><b>رقم الواتساب لسه ما اتحددش</b> — زرار التأكيد مقفول لحد ما صاحب البراند يبعته. البيانات مش بتتخزن، بتروح في رسالة الواتساب بس.</div>
+        <div class="note">الطلب بيتبعت على واتساب. <b>الرقم هيتضاف قريب</b>، عشان كده التأكيد مقفول دلوقتي. بياناتك مش بتتخزن على السايت.</div>
         <button class="btn" id="confirm" type="submit" disabled>تأكيد الطلب</button>
       </form>
     </div>
@@ -71,7 +71,7 @@
     <div class="ftr-col">
       <h4>الطلب</h4>
       <ul>
-        <li class="off">الطلب على واتساب — الرقم لسه ما اتحددش</li>
+        <li class="off">الطلب على واتساب — الرقم هيتضاف قريب</li>
         <li>الأسعار بالجنيه المصري</li>
         <li>الشحن لكل المحافظات</li>
       </ul>
@@ -79,7 +79,7 @@
   </div>
   <div class="ftr-bar"><span>© <span id="yr">2026</span> زرار — BUTTON</span><span>CAIRO · EGYPT</span></div>
 </footer>
-<script src="assets/js/data.js?v=6"></script>
+<script src="assets/js/data.js?v=9"></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 var BAGKEY='button-bag-v1';
@@ -93,7 +93,9 @@ bagPaint();
 
 function paintBag(){
  var b=bagGet(),list=document.getElementById('list'),sum=document.getElementById('sum');
- if(!b.length){list.innerHTML='<div class="empty">السلة فاضية. <a href="shop.html" style="border-bottom:1px solid #111">اتفرج على القطع</a></div>';sum.innerHTML='';return}
+ var f=document.getElementById('order');
+ if(!b.length){list.innerHTML='<div class="empty">السلة فاضية لسه.<br><a href="shop.html" style="border-bottom:1px solid currentColor">اتفرج على القطع</a></div>';sum.innerHTML='';if(f)f.hidden=true;return}
+ if(f)f.hidden=false;
  list.innerHTML=b.map(function(l,i){var p=prod(l.id);if(!p)return '';
   return '<div class="cart"><img'+(p.cat==='shoes'?' class="shoe"':'')+' src="'+p.images[0]+'" alt=""><div class="ci"><b>'+p.name+'</b><small>'+p.colour+(l.size?' · مقاس '+l.size:'')+'</small>'+
   '<div class="qty"><button data-q="-1" data-i="'+i+'">–</button><span>'+l.qty+'</span><button data-q="1" data-i="'+i+'">+</button></div></div>'+
