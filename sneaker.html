@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="favicon-180.png">
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
 <link rel="stylesheet" href="assets/css/pages.css?v=9">
-<link rel="stylesheet" href="assets/css/chrome.css?v=4">
+<link rel="stylesheet" href="assets/css/chrome.css?v=5">
 <link rel="stylesheet" href="assets/css/sneakers.css?v=8">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/splash.css?v=1">
@@ -147,8 +147,8 @@ function fitGhost(){
   var prev=g.style.display; g.style.display='inline-block';
   g.style.fontSize='100px';
   var w=g.getBoundingClientRect().width||1;
-  var cap=(im.getBoundingClientRect().height||300)*0.46;
-  var fs=Math.min(cap,Math.max(28,100*(Math.max(120,st.clientWidth*0.96))/w));
+  var cap=(st.clientHeight||360)*0.62;
+  var fs=Math.min(cap,Math.max(28,100*(Math.max(120,st.clientWidth*0.98))/w));
   g.style.fontSize=fs.toFixed(1)+'px';
   g.style.display=prev||'';
 }

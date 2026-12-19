@@ -165,6 +165,7 @@
     setActive(0);
     story.style.height = (N * (stick.offsetHeight || 1)) + 'px';
     measure();
+    watchEntrance();
   }
   window.LookStory = { mount: mount };
 
@@ -209,6 +210,7 @@
     st.img = v.img; st.cw = v.cw; st.sub = v.sub; st.price = v.price; st.desc = v.desc;
     if (v.latin && v.latin !== st.latin) { st.latin = v.latin; swapGhost(v.latin); }
     slidePiece(v, k);
+    pulseShadow(curImg());
     varBtns.forEach(function (b, j) {
       var on = j === k;
       b.classList.toggle('on', on);
@@ -256,6 +258,47 @@
       { transform: 'none', opacity: 1 }],
       { duration: 820, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
   }
+  /* نبض الظل مع كل تبديل لون — زي صفحة السنيكرز */
+  function pulseShadow(im) {
+    if (!im || RM || !im.animate) return;
+    im.animate([
+      { filter: 'drop-shadow(0 14px 18px rgba(0,0,0,.30))' },
+      { filter: 'drop-shadow(0 34px 34px rgba(0,0,0,.55))' },
+      { filter: 'drop-shadow(0 14px 18px rgba(0,0,0,.30))' }
+    ], { duration: 1100, easing: 'ease-in-out' });
+  }
+
+  /* دخول القطعة مرة واحدة أول ما القسم يبان: طلعة بأوفرشوت */
+  var entered = false;
+  function entrance() {
+    if (entered || RM) { entered = true; return; }
+    entered = true;
+    var im = curImg();
+    if (im && im.animate) {
+      im.animate([
+        { opacity: 0, transform: 'translateY(-14%) scale(.94) rotate(-4deg)' },
+        { opacity: 1, offset: .35 },
+        { transform: 'translateY(1.2%) scale(1.005) rotate(.4deg)', offset: .72 },
+        { opacity: 1, transform: 'translateY(0) scale(1) rotate(0deg)' }
+      ], { duration: 1500, delay: 380, easing: 'cubic-bezier(.33,1,.68,1)', fill: 'backwards' });
+    }
+    if (ghost) {
+      [].slice.call(ghost.querySelectorAll('.ch')).forEach(function (c, k) {
+        c.animate([{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }],
+          { duration: 1000, delay: 120 + k * 45, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      });
+    }
+  }
+  function watchEntrance() {
+    if (!story || !window.IntersectionObserver) { entrance(); return; }
+    var io = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) {
+        if (es[i].isIntersecting) { entrance(); io.disconnect(); break; }
+      }
+    }, { threshold: .35 });
+    io.observe(story);
+  }
+
   function pickVar(k) { applyVar(k); }
 
   /* ---------- الثيم ---------- */
@@ -343,7 +386,7 @@
       buildGhost(txt);
       [].slice.call(ghost.querySelectorAll('.ch')).forEach(function (c, k) {
         c.animate([{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }],
-          { duration: 760, delay: k * 30, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+          { duration: 1000, delay: k * 40, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
       });
     });
   }
@@ -359,7 +402,7 @@
     var avail = Math.max(120, st.clientWidth * 0.99);
     var fit = 100 * avail / w;
     /* الكلمة بتاخد عرض المسرح بالكامل — وإلا بتبان شرايط رمادية ورا القطعة */
-    var fs = Math.min(fit, h * 0.60);
+    var fs = Math.min(fit, h * 0.85);
     ghost.style.fontSize = fs.toFixed(1) + 'px';
     ghost.style.display = prevDisp || '';
   }

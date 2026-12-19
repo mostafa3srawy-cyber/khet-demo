@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="favicon-180.png">
 <link rel="stylesheet" href="assets/css/pages.css?v=9">
-<link rel="stylesheet" href="assets/css/chrome.css?v=4">
+<link rel="stylesheet" href="assets/css/chrome.css?v=5">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/splash.css?v=1">
 </head>
@@ -91,8 +91,28 @@ function card(p){return '<a class="pc'+(p.cat==='shoes'?' shoe':'')+'" href="'+(
  '<div class="tx"><b>'+p.name+'</b><span>'+p.colour+'</span><span>'+money(p)+'</span></div></a>'}
 function paint(){var g=document.getElementById('grid');
  g.innerHTML=PRODUCTS.filter(function(p){return p.sw!==1&&(cur==='all'||p.cat===cur)}).map(card).join('');
- [].forEach.call(document.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',String(c.dataset.c===cur))})}
+ [].forEach.call(document.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',String(c.dataset.c===cur))});
+ if(typeof watchCards==='function')watchCards()}
 document.getElementById('filters').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;cur=c.dataset.c;paint()});
+
+/* دخول الكروت مرة واحدة، بتتابع خفيف */
+var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var cardIO = null;
+if (!RM && window.IntersectionObserver) {
+  cardIO = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target, k = +el.dataset.k || 0;
+      el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 600, delay: (k % 4) * 45, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+      cardIO.unobserve(el);
+    });
+  }, { threshold: .15 });
+}
+function watchCards() {
+  if (!cardIO) return;
+  [].forEach.call(document.querySelectorAll('.pc'), function (c, i) { c.dataset.k = i; cardIO.observe(c); });
+}
 paint();
 </script>
 <script src="assets/js/chrome.js?v=2"></script>

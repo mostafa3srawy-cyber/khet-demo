@@ -67,8 +67,9 @@
     var maxW = heroEl.clientWidth * 0.99;
     ghost.style.fontSize = '100px';
     var w = ghost.getBoundingClientRect().width || 1;
-    var base = (isDesk() ? 205 : 136) * UP;
-    var fs = Math.min(base, (maxW / w) * 100);
+    /* الكلمة بتتمدد على عرض المسرح دايمًا — الطول بس هو اللي بيتغيّر */
+    var cap = heroEl.clientHeight * (isDesk() ? .62 : .55);
+    var fs = Math.min(cap, (maxW / w) * 100);
     ghost.style.fontSize = fs.toFixed(1) + 'px';
   }
   function buildGiant(name) {
