@@ -40,7 +40,6 @@
     <div><div id="list"></div></div>
     <div>
       <div class="sum" id="sum"></div>
-      <div class="note">الأسعار لسه ما اتحددتش، فالإجمالي مش بيتحسب. أول ما تتحدد هيتحسب لوحده.</div>
       <form id="order">
         <div class="fld"><label>الاسم</label><input name="name" required></div>
         <div class="fld"><label>الموبايل</label><input name="phone" inputmode="tel" required></div>
@@ -73,14 +72,14 @@
       <h4>الطلب</h4>
       <ul>
         <li class="off">الطلب على واتساب — الرقم لسه ما اتحددش</li>
-        <li class="off">الأسعار عند الطلب</li>
+        <li>الأسعار بالجنيه المصري</li>
         <li>الشحن لكل المحافظات</li>
       </ul>
     </div>
   </div>
   <div class="ftr-bar"><span>© <span id="yr">2026</span> زرار — BUTTON</span><span>CAIRO · EGYPT</span></div>
 </footer>
-<script src="assets/js/data.js"></script>
+<script src="assets/js/data.js?v=5"></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 var BAGKEY='button-bag-v1';
@@ -101,7 +100,7 @@ function paintBag(){
   '<div style="text-align:left"><div style="font-size:12px">'+money(p)+'</div><button class="rm" data-rm="'+i+'">شيل</button></div></div>'}).join('');
  sum.innerHTML='<div class="r"><span>عدد القطع</span><span>'+bagCount()+'</span></div>'+
   '<div class="r"><span>الشحن</span><span>بيتحسب عند التأكيد</span></div>'+
-  '<div class="r t"><span>الإجمالي</span><span>—</span></div>';
+  '<div class="r t"><span>الإجمالي</span><span>'+(function(){var t=0;b.forEach(function(l){var p=prod(l.id);if(p&&p.price)t+=p.price*l.qty});return t+' ج.م'})()+'</span></div>';
 }
 document.addEventListener('click',function(e){var q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]'),b=bagGet();
  if(q){var i=+q.dataset.i;b[i].qty+=+q.dataset.q;if(b[i].qty<1)b.splice(i,1);bagSet(b);paintBag();return}

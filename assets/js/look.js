@@ -1,0 +1,298 @@
+/* ==========================================================================
+   زرار / BUTTON — look.js
+   سكرول واحد بيقسّم الطقم لقطعه. القطعة بتدخل من تحت بنفس آلية السنيكرز،
+   ولما تعدّي بتصغر وتقوم من مكانها، واللي بعدها بياخد مكانها.
+   مفيش سحب من الإصبع: بنقرا مكان السكرول بس.
+   ========================================================================== */
+(function () {
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+  var AR = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var BAGKEY = 'button-bag-v1';
+
+  /* ---------- اللوك اللي في الرابط ---------- */
+  var q = new URLSearchParams(location.search);
+  var wantId = q.get('id') || 'look-3';
+  var li = 0, look = null;
+  for (var i = 0; i < LOOKS.length; i++) { if (LOOKS[i].id === wantId) { li = i; look = LOOKS[i]; } }
+  if (!look) { li = 2; look = LOOKS[2]; }
+
+  function prod(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
+  function money(p) { return (!p || p.price == null || !KHET.prices) ? KHET.priceLabel : p.price + ' ج.م'; }
+
+  /* القصّات الشفافة — الخلفية البيضا اتشالت عشان القطعة تقعد على أي لون */
+  var PIECE = {
+    'top-black': 'assets/img/piece-top-black.webp',
+    'tee-black': 'assets/img/piece-tee-black.webp',
+    'tee-white': 'assets/img/p-tee-white.jpg',
+    'jeans-blue': 'assets/img/piece-jeans-blue.webp',
+    'pants-black': 'assets/img/piece-pants-black.webp',
+    'pants-teal': 'assets/img/piece-pants-teal.webp',
+    'sneaker-white': 'assets/img/sn-white-hero.webp'
+  };
+  var CW_OF = { 'أسود': 'ink', 'أبيض': 'paper', 'أزرق': 'indigo', 'تركواز': 'teal', 'رملي': 'sand', 'طوب': 'clay' };
+  var LAT = { 'top-black': 'SLEEVE', 'tee-black': 'TEE', 'tee-white': 'TEE', 'jeans-blue': 'JEANS', 'pants-black': 'PANTS', 'pants-teal': 'PANTS', 'sneaker-white': 'ORIGIN' };
+  var PAL_OF_SHOE = { 'sneaker-white': 'paper', 'sn-black': 'ink', 'sn-teal': 'teal', 'sn-rust': 'clay', 'sn-sand': 'sand' };
+
+  /* ---------- المراحل ---------- */
+  var stages = [], lookTotal = 0;
+  look.pins.forEach(function (pin) { var p = prod(pin.product); if (p && p.price) lookTotal += p.price; });
+
+  stages.push({
+    kind: 'look', name: look.name, sub: AR(look.pins.length) + ' قطع',
+    latin: 'LOOK', cw: 'paper', fig: true,
+    img: 'assets/img/fig-' + (li + 1) + '.webp',
+    price: lookTotal || null, priceLabel: 'مجموع ' + AR(look.pins.length) + ' قطع',
+    det: 'index.html', detText: 'كل اللوكات', addText: 'شوف المتجر', pid: null
+  });
+
+  look.pins.forEach(function (pin) {
+    var p = prod(pin.product); if (!p) return;
+    stages.push({
+      kind: 'piece', name: p.name, sub: p.colour,
+      latin: LAT[p.id] || 'PIECE', cw: CW_OF[p.colour] || 'paper',
+      img: PIECE[p.id] || p.images[0],
+      price: p.price, priceLabel: 'السعر',
+      det: 'product.html?id=' + p.id, detText: 'التفاصيل', addText: 'ضيف للسلة',
+      pid: p.id, shoe: p.cat === 'shoes'
+    });
+  });
+
+  var N = stages.length;
+  var story = $('story'), stick = $('stick'), stack = $('stack'), ghost = $('ghost'),
+      rail = $('rail'), prog = $('prog'), hint = $('hint');
+
+  /* ---------- بناء طبقات القطع ---------- */
+  var layers = stages.map(function (s, k) {
+    var d = document.createElement('div');
+    d.className = 'lpiece' + (s.fig ? ' fig' : '');
+    var im = new Image();
+    im.src = s.img; im.alt = s.name; im.decoding = 'async';
+    d.appendChild(im);
+    stack.appendChild(d);
+    return d;
+  });
+  layers[0].style.opacity = 1;
+
+  /* ---------- شريط ألوان السنيكرز ---------- */
+  var shoeBtns = [], shoeIdx = 0;
+  SHOES.forEach(function (s, k) {
+    if (s.id === 'sneaker-white') shoeIdx = k;
+  });
+  SHOES.forEach(function (s, k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'lsh';
+    b.setAttribute('aria-label', 'لون ' + s.colour);
+    b.setAttribute('aria-pressed', String(k === shoeIdx));
+    var im = new Image(); im.src = s.thumb; im.alt = ''; b.appendChild(im);
+    b.addEventListener('click', function () { pickShoe(k); });
+    rail.appendChild(b); shoeBtns.push(b);
+  });
+
+  var shoeStage = -1;
+  for (var k = 0; k < stages.length; k++) if (stages[k].shoe) shoeStage = k;
+
+  function pickShoe(k) {
+    shoeIdx = k;
+    var s = SHOES[k];
+    shoeBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === k)); });
+    if (shoeStage > -1) {
+      var st = stages[shoeStage];
+      st.img = s.hero; st.cw = PAL_OF_SHOE[s.id] || 'paper';
+      st.sub = s.colour;
+      var im = layers[shoeStage].querySelector('img');
+      im.src = s.hero;
+      if (cur === shoeStage) { setCw(st.cw); slide($('sb'), st.sub); }
+    }
+  }
+
+  /* ---------- الثيم ---------- */
+  /* --u ممكن تكون clamp، فبنقيسها بالبكسل مرة واحدة */
+  var UP = 1;
+  (function () {
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;width:calc(1000 * var(--u))';
+    document.body.appendChild(probe);
+    UP = (probe.offsetWidth / 1000) || 1;
+    probe.remove();
+  })();
+
+  var curCw = '';
+  function setCw(name) {
+    if (!name || name === curCw) return;
+    curCw = name;
+    root.setAttribute('data-cw', name);
+  }
+
+  /* ---------- الكلمة الكبيرة ورا القطعة ---------- */
+  function buildGhost(txt) {
+    ghost.innerHTML = '';
+    txt.split(' ').forEach(function (w, wi) {
+      var m = document.createElement('span'); m.className = 'w';
+      w.split('').forEach(function (c) {
+        var ch = document.createElement('span'); ch.className = 'ch'; ch.textContent = c; m.appendChild(ch);
+      });
+      ghost.appendChild(m);
+      if (wi < txt.split(' ').length - 1) {
+        var sp = document.createElement('span'); sp.className = 'w'; sp.style.width = '.34em'; ghost.appendChild(sp);
+      }
+    });
+    fitGhost();
+  }
+  function fitGhost() {
+    var hero = $('hero'); if (!hero || !ghost) return;
+    var maxW = hero.clientWidth * 0.94;
+    ghost.style.fontSize = '100px';
+    var w = ghost.getBoundingClientRect().width || 1;
+    var base = Math.min(150, 190 * UP);
+    var fs = Math.min(base, (maxW / w) * 100);
+    ghost.style.fontSize = fs.toFixed(1) + 'px';
+  }
+  var gTok = 0;
+  function swapGhost(txt) {
+    if (RM) { buildGhost(txt); return; }
+    var tok = ++gTok;
+    var old = [].slice.call(ghost.querySelectorAll('.ch'));
+    var out = old.map(function (c, k) {
+      return c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(112%)' }],
+        { duration: 260, delay: k * 12, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+    });
+    Promise.all(out.map(function (a) { return a.finished.catch(function () {}); })).then(function () {
+      if (tok !== gTok) return;
+      buildGhost(txt);
+      [].slice.call(ghost.querySelectorAll('.ch')).forEach(function (c, k) {
+        c.animate([{ transform: 'translateY(112%)' }, { transform: 'translateY(0)' }],
+          { duration: 720, delay: k * 26, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      });
+    });
+  }
+
+  /* ---------- النصوص المقنّعة ---------- */
+  function slide(el, txt) {
+    if (!el) return;
+    if (RM) { el.textContent = txt; return; }
+    var tok = el.__tok = (el.__tok || 0) + 1;
+    el.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-105%)', opacity: 0 }],
+      { duration: 200, easing: 'ease-in', fill: 'forwards' }).finished.then(function () {
+      if (el.__tok !== tok) return;
+      el.textContent = txt;
+      el.animate([{ transform: 'translateY(105%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }],
+        { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+    });
+  }
+
+  /* ---------- المرحلة النشطة ---------- */
+  var cur = -1;
+  function setActive(i) {
+    if (i === cur) return;
+    cur = i;
+    var s = stages[i];
+    setCw(s.cw);
+    swapGhost(s.latin);
+    slide($('num'), AR(i + 1));
+    slide($('nm'), s.name);
+    slide($('sb'), s.sub);
+    slide($('prc'), money(s.price ? { price: s.price } : null));
+    $('prcl').textContent = s.priceLabel;
+    var det = $('det'), add = $('add');
+    det.href = s.det; det.textContent = s.detText;
+    add.textContent = s.addText;
+    rail.classList.toggle('on', s.shoe === true);
+    document.title = s.name + ' — زرار';
+    [].forEach.call(prog.children, function (b, j) { b.style.background = j === i ? 'var(--ink)' : 'var(--line)'; });
+  }
+
+  /* ---------- السكرول ---------- */
+  var storyTop = 0, span = 1, ticking = false;
+  function measure() {
+    var vh = stick.offsetHeight || 1;
+    story.style.height = (N * vh) + 'px';
+    var r = story.getBoundingClientRect();
+    storyTop = r.top + window.scrollY;
+    span = Math.max(1, story.offsetHeight - vh);
+    fitGhost();
+    paint();
+  }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  function paint() {
+    ticking = false;
+    var p = clamp((window.scrollY - storyTop) / span, 0, 1) * (N - 1);
+    for (var i = 0; i < N; i++) {
+      var local = p - i;
+      var e = 1 - Math.pow(1 - clamp((local + 0.55) / 0.55, 0, 1), 2);   /* داخل */
+      var x = clamp((local - 0.28) / 0.47, 0, 1); x = Math.pow(x, 1.6);  /* خارج */
+      var ty = (1 - e) * 46 - x * 52;
+      var sc = 0.93 + 0.07 * e - 0.26 * x;
+      var op = Math.min(1, e * 1.6) * (1 - x);
+      var el = layers[i];
+      if (RM) {
+        el.style.transform = 'none';
+        el.style.opacity = op;
+      } else {
+        el.style.transform = 'translate3d(0,' + ty.toFixed(2) + '%,0) scale(' + sc.toFixed(3) + ') rotate(' + ((1 - e) * -2.2 + x * 1.4).toFixed(2) + 'deg)';
+        el.style.opacity = op.toFixed(3);
+      }
+    }
+    var act = Math.max(0, Math.min(N - 1, Math.floor(p + 0.45)));
+    if (act !== cur) setActive(act);
+    hint.classList.toggle('off', p > 0.18);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+
+  /* ---------- المقاسات والسلة ---------- */
+  function bagGet() { try { return JSON.parse(localStorage.getItem(BAGKEY) || '[]'); } catch (e) { return []; } }
+  function bagSet(b) { try { localStorage.setItem(BAGKEY, JSON.stringify(b)); } catch (e) {} if (window.BTN && BTN.paintBag) BTN.paintBag(); }
+  var sheet = $('sheet'), sheetBody = $('sheetbody'), chosen = null, tt;
+  function openSheet(html) { sheetBody.innerHTML = html; sheet.classList.add('on'); sheet.setAttribute('aria-hidden', 'false'); }
+  function closeSheet() { sheet.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true'); }
+  sheet.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) closeSheet(); });
+  function say(t) {
+    var el = $('toast'); el.textContent = t; el.classList.add('on');
+    clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('on'); }, 1800);
+  }
+  function openSizes(p) {
+    chosen = null;
+    var list = p.sizes || SIZES;
+    openSheet('<h3>' + p.name + ' — ' + p.colour + '</h3><p>' + money(p) + ' · اختار المقاس</p>' +
+      '<div class="lsizes" id="sz">' + list.map(function (s) {
+        return '<button type="button" data-s="' + s + '" aria-pressed="false">' + AR(s) + '</button>';
+      }).join('') + '</div><button class="lgo" id="go" type="button">ضيف للسلة</button>');
+    $('sz').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      chosen = b.dataset.s;
+      [].forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+    $('go').addEventListener('click', function () {
+      if (!chosen) {
+        $('sz').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 280 });
+        return;
+      }
+      var b = bagGet(), line = b.filter(function (l) { return l.id === p.id && l.size === chosen; })[0];
+      if (line) line.qty++; else b.push({ id: p.id, size: chosen, qty: 1 });
+      bagSet(b); closeSheet(); say('اتضاف للسلة · مقاس ' + AR(chosen));
+    });
+  }
+  $('add').addEventListener('click', function () {
+    var s = stages[cur];
+    if (!s) return;
+    if (s.kind === 'look') { location.href = 'shop.html'; return; }
+    var p = prod(s.pid);
+    if (p) openSizes(p);
+  });
+
+  /* ---------- تشغيل ---------- */
+  for (var j = 0; j < N; j++) { var bi = document.createElement('i'); prog.appendChild(bi); }
+  buildGhost(stages[0].latin);
+  setCw(stages[0].cw);
+  setActive(0);
+  measure();
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('orientationchange', function () { setTimeout(measure, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitGhost(); measure(); });
+  setTimeout(measure, 300);
+  setTimeout(measure, 1200);
+  var yr = $('yr'); if (yr) yr.textContent = new Date().getFullYear();
+})();
