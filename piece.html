@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="preload">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E10">
+<title>القطعة — زرار</title>
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="stylesheet" href="assets/css/fonts.css?v=1">
+<link rel="stylesheet" href="assets/css/chrome.css?v=10">
+<link rel="stylesheet" href="assets/css/sneakers.css?v=10">
+<link rel="stylesheet" href="assets/css/piece.css?v=1">
+<link rel="stylesheet" href="assets/css/splash.css?v=1">
+<style>html.preload{transition:none!important}</style>
+<script>
+/* باليت الصفحة بتتحط قبل أول رسم عشان مفيش وميض أبيض على قطعة غامقة */
+try{
+  var _id=new URLSearchParams(location.search).get('id')||'tee-black';
+  var _CW={'tee-black':'ink','tee-white':'paper','tee-clay':'clay','tee-sand':'sand','tee-teal':'teal',
+           'top-black':'ink','top-clay':'clay','top-sand':'sand','top-teal':'teal',
+           'pants-black':'ink','pants-sand':'sand','pants-clay':'clay','pants-teal':'teal',
+           'jeans-blue':'indigo','jeans-black':'ink','jeans-sand':'sand','jeans-teal':'teal'};
+  var _SH={'sneaker-white':'paper','sn-black':'ink','sn-teal':'teal','sn-rust':'clay','sn-sand':'sand'};
+  document.documentElement.setAttribute('data-cw',_SH[_id]||_CW[_id]||'ink');
+}catch(e){}
+</script>
+</head>
+<body class="piecebody">
+<header class="hdr">
+  <a class="hdr-brand" href="index.html" aria-label="زرار BUTTON — الرئيسية">
+    <span class="hdr-mark" aria-hidden="true"></span>
+    <span class="hdr-name"><b>BUTTON</b><i>زرار</i></span>
+  </a>
+  <nav class="hdr-nav" aria-label="أقسام الموقع">
+    <a href="index.html" data-nav="index">الرئيسية</a>
+    <a href="shop.html" data-nav="shop">المتجر</a>
+    <a href="sneakers.html" data-nav="sneakers">سنيكرز</a>
+    <a href="about.html" data-nav="about">الحكاية</a>
+  </nav>
+  <div class="hdr-acts">
+    <button class="hdr-cw" id="cwBtn" type="button" aria-expanded="false" aria-controls="cwPanel" aria-label="غيّر لون الموقع"><span class="cw-dot"></span></button>
+    <a class="hdr-bag" href="bag.html" aria-label="السلة"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><em id="count">٠</em></a>
+  </div>
+</header>
+<div class="cwp" id="cwPanel" hidden>
+  <b>لون الموقع</b>
+  <div class="cwp-list" id="cwList"></div>
+</div>
+
+<div class="skp" id="page">
+  <div class="skpin">
+    <div class="skid">
+      <span class="sknum"><svg class="hx" width="34" height="38" viewBox="0 0 34 38" preserveAspectRatio="none" aria-hidden="true"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10" fill="#fff" stroke="#F3D26D" stroke-width="2.6"/></svg><b id="no">١</b></span>
+      <div class="sknm"><h1 id="name">—</h1><small id="sub">—</small></div>
+    </div>
+
+    <div class="skchips" id="specs"></div>
+
+    <div class="skstage"><span class="skghost"><b id="ghost">—</b></span><img id="hero" src="" alt=""></div>
+
+    <div class="skpick">
+      <button class="arw" id="prev" type="button" aria-label="اللون اللي قبله">›</button>
+      <div class="skdots" id="dots" aria-label="ألوان القطعة"></div>
+      <button class="arw" id="next" type="button" aria-label="اللون اللي بعده">‹</button>
+    </div>
+
+    <p class="skline" id="desc"></p>
+
+    <div class="skprice">
+      <span class="hexbox"><svg width="28" height="32" viewBox="0 0 34 38" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polygon points="17,1.8 32.4,10 32.4,28 17,36.2 1.6,28 1.6,10"/></svg><svg width="14" height="14" viewBox="0 0 24 24" style="position:absolute;width:14px;height:14px" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l7 3.9v9.8l-7 3.9-7-3.9V7.1z"/><path d="M5 7.1l7 3.9 7-3.9M12 11v9.8"/></svg></span>
+      <span class="pill" id="price">—</span>
+      <span class="ship"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h5l3 3.2V16h-8z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>الشحن على واتساب</span>
+    </div>
+
+    <div class="skbar2">
+      <button class="gd" id="guide" type="button">دليل المقاسات</button>
+      <button class="skadd" id="add" type="button">ضيف للسلة<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="card">
+    <button class="x" data-close type="button" aria-label="اقفل">✕</button>
+    <div id="sheetbody"></div>
+  </div>
+</div>
+<div class="sktoast" id="toast" role="status"></div>
+
+<script src="assets/js/data.js?v=13"></script>
+<script src="assets/js/piece.js?v=1"></script>
+<script>try{document.documentElement.classList.remove('preload')}catch(e){}</script>
+<script src="assets/js/chrome.js?v=2"></script>
+<script src="assets/js/splash.js?v=1" defer></script>
+</body>
+</html>

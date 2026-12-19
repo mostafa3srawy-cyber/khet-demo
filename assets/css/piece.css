@@ -1,0 +1,60 @@
+/* ==========================================================================
+   زرار / BUTTON — piece.css
+   صفحة القطعة الكاملة. نفس بنية شاشة السنيكرز بالحرف (سكشن skpin)، بس
+   بياناتها بتيجي من القطعة نفسها: مواصفاتها، ألوانها، سعرها، ومقاساتها.
+   الخلفية والنصوص بياخدوا باليت لون القطعة، مش أبيض ثابت.
+   ========================================================================== */
+
+/* ريسِت الزراير: من غير السطر ده الزراير بتاخد خلفية المتصفح الرمادية */
+*,*::before,*::after{box-sizing:border-box}
+button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
+
+html,body{height:100%;overflow:hidden}
+body.piecebody{min-height:100svh;background:var(--bg);color:var(--ink)}
+.piecebody .skp{background:none;color:var(--ink)}
+.piecebody .skpin{max-width:440px}
+
+/* ---------- النصوص بتتبع باليت القطعة ---------- */
+.sknm small{color:color-mix(in srgb,var(--ink) 62%,transparent)}
+.skchip .sctx b{color:var(--ink)}
+.skchip .sctx i{color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.hexw{color:color-mix(in srgb,var(--ink) 92%,transparent)}
+.skline{color:color-mix(in srgb,var(--ink) 92%,transparent);text-align:center;margin:4px auto 0;max-width:36ch}
+.skprice .pill{border-color:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--ink)}
+.skprice .ship{color:color-mix(in srgb,var(--ink) 88%,transparent)}
+.skprice .hexbox{color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.skprice{margin-top:6px}
+.skbar2{margin-top:8px}
+.skbar2 .gd{color:var(--ink)}
+.skadd{color:var(--ink)}
+.skghost b{color:var(--ink);opacity:.075}
+.arw{background:color-mix(in srgb,var(--ink) 96%,transparent);color:var(--bg)}
+
+/* ---------- صف ألوان القطعة ---------- */
+.skpick{margin-top:2px}
+.skdots{padding:4px 2px 16px;align-items:flex-start}
+.dot{background:#fff;border:1.5px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.dot img{width:80%;height:80%;object-fit:contain}
+.dot.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.skpin .dot em{color:var(--ink);bottom:-15px;font-size:10px;display:none}
+.skpin .dot.on em{color:var(--ink);display:block;position:absolute;bottom:-15px;inset-inline:0;text-align:center;font-style:normal;font-weight:700}
+.dot.season::before{background:var(--ink)}
+
+/* ---------- الصورة ---------- */
+.skstage img{max-width:100%;object-fit:contain}
+.skstage img{filter:drop-shadow(0 18px 20px rgba(0,0,0,.30))}
+.skghost{padding-top:0;place-items:center center}
+
+/* ---------- موبايل: كل حاجة على شاشة واحدة من غير سكرول ---------- */
+@media(max-width:899px){
+  .piecebody .skpin{padding:10px 16px 10px}
+  .skstage{margin:4px 0 2px;height:76vw;max-height:40vh}
+}
+
+/* ---------- شاشات أوسع ---------- */
+@media(min-width:900px){
+  .piecebody .skpin{max-width:1080px}
+  .skline{text-align:start;margin-inline:0}
+  .dot{width:44px;height:44px}
+  .dot.on{width:54px;height:76px;border-radius:26px}
+}
