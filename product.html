@@ -63,6 +63,7 @@
     <div class="ftr-col">
       <h4>مساعدة</h4>
       <ul>
+        <li><a href="size-guide.html">دليل المقاسات</a></li>
         <li><a href="shipping.html">الشحن والتوصيل</a></li>
         <li><a href="returns.html">الاستبدال والاسترجاع</a></li>
         <li><a href="privacy.html">الخصوصية</a></li>
@@ -72,7 +73,7 @@
   </div>
   <div class="ftr-bar"><span>© <span id="yr">2026</span> زرار — BUTTON</span><span>CAIRO · EGYPT</span></div>
 </footer>
-<script src="assets/js/data.js?v=12"></script>
+<script src="assets/js/data.js?v=13"></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 var BAGKEY='button-bag-v1';
@@ -96,9 +97,10 @@ document.getElementById('pdp').innerHTML=
  '<span class="lbl">اللون</span><div class="swatch"><i style="background:'+(p.hex||'#ddd')+'"></i>'+p.colour+'</div>'+
  '<div class="act"><button class="btn" id="add">ضيف للسلة</button>'+
  '<a class="btn ghost" href="bag.html">شوف السلة</a></div>'+
- '<div class="acc"><details open><summary>المقاسات والقصّة</summary><p>'+p.short+' المقاسات من S لـ XL. لو بين مقاسين، خد الأكبر.</p></details>'+
- '<details><summary>الشحن والاستبدال</summary><p>الشحن لكل المحافظات، والاستبدال خلال ١٤ يوم بشرط إن القطعة ما اتلبستش.</p></details>'+
- '<details><summary>الغسيل</summary><p>غسيل بارد، مقلوب على وشه، من غير مبيض.</p></details></div></div>';
+ '<div class="acc"><details open><summary>المقاسات والقصّة</summary><p>'+p.short+' '+SIZE_RULE+'</p><p><a href="size-guide.html" style="border-bottom:1px solid currentColor">دليل المقاسات كامل</a></p></details>'+
+ '<details><summary>القماش والقصّة</summary><p>'+(CARE[p.cat]||CARE.tees).fabric+' — '+(CARE[p.cat]||CARE.tees).fit+'.</p></details>'+
+ '<details><summary>الغسيل والعناية</summary><p>'+(CARE[p.cat]||CARE.tees).wash+'</p><p>'+(CARE[p.cat]||CARE.tees).shrink+'</p></details>'+
+ '<details><summary>الشحن والاستبدال</summary><p>الشحن لكل المحافظات، والدفع عند الاستلام. الاستبدال خلال ١٤ يوم بشرط إن القطعة ما اتلبستش. <a href="returns.html" style="border-bottom:1px solid currentColor">التفاصيل</a></p></details></div></div>';
 document.getElementById('sizes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  size=b.dataset.s;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',String(x===b))});
  this.classList.remove('hint')});

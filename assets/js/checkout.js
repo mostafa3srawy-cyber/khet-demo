@@ -29,7 +29,8 @@
   }
 
   /* ---------- واتساب: بيشتغل أول ما الرقم يتحط في data.js ---------- */
-  function waNumber() { return ((window.KHET && KHET.whatsapp) || '').replace(/[^0-9]/g, '') }
+  function brand() { return (typeof KHET !== 'undefined' && KHET) || window.KHET || {} }
+  function waNumber() { return String(brand().whatsapp || '').replace(/[^0-9]/g, '') }
   function waHref(text) { var n = waNumber(); return n ? 'https://wa.me/' + n + '?text=' + encodeURIComponent(text) : '' }
   function orderText(o) {
     var lines = ['طلب جديد من زرار — ' + o.no, ''];

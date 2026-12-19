@@ -191,3 +191,10 @@ main{padding-top:var(--head)}
 @media(min-width:900px){.prose h2{font-size:18px}.prose p,.prose li{font-size:14.5px}}
 /* فوتر: عمود رابع */
 @media(max-width:860px){.ftr-in{grid-template-columns:1fr 1fr}}
+
+/* جدول المقاسات */
+.prose table.sz{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:13px}
+.prose table.sz th,.prose table.sz td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right;vertical-align:top}
+.prose table.sz th{font-weight:500;color:var(--muted);width:34%}
+.prose table.sz thead th{color:var(--ink);font-weight:700;border-bottom:1px solid var(--ink)}
+.prose table.sz td{color:var(--ink2)}

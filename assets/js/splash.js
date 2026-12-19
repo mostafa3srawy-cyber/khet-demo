@@ -6,6 +6,8 @@
 (function () {
   var KEY = 'btn-splash-v1';
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+  /* ملفات الفيديو لسه ما اتوفرتش — KHET.splash = false بيمنع طلب الملفات الناقصة */
+  if (typeof KHET !== 'undefined' && KHET.splash === false) return;
 
   var BASE = 'assets/video/splash-';
   var wide = false;
