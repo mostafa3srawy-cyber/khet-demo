@@ -5,7 +5,15 @@
    ========================================================================== */
 
 :root{
+  /* ---- مقياس واحد للموقع كله: الهيدر والفوتر والصفحات والسنيكرز ---- */
   --head:56px;
+  --gutter:clamp(16px,4vw,48px);
+  --maxw:1100px;
+  --fs-body:14px;
+  --lh:1.65;
+  --section:clamp(26px,4.6vw,44px);
+  --ratio-card:4/5;
+  --radius:14px;
   --surface:#fff; --ink2:#333;
   --ease:.45s cubic-bezier(.4,0,.2,1);
 }
@@ -15,6 +23,7 @@ html[data-cw="paper"]{--bg:#FBFAF7;--surface:#FFFFFF;--ink:#111111;--ink2:#33333
 html[data-cw="sand"] {--bg:#F1E8DA;--surface:#FBF6EC;--ink:#241E17;--ink2:#4A3F33;--muted:#7C6B57;--line:#DFD1BC;--pill:#EAE0CE;--accent:#A9703F;--accent-ink:#FFF8EE}
 html[data-cw="clay"] {--bg:#241C19;--surface:#2B211D;--ink:#F7EDE5;--ink2:#E2D2C7;--muted:#B9A79C;--line:#3E302A;--pill:#332823;--accent:#D2664A;--accent-ink:#1A1210}
 html[data-cw="teal"] {--bg:#10201F;--surface:#162A28;--ink:#EAF6F2;--ink2:#CFE6E0;--muted:#93B3AC;--line:#25423E;--pill:#1B312E;--accent:#39BFA9;--accent-ink:#06201D}
+html[data-cw="indigo"]{--bg:#12182B;--surface:#182034;--ink:#EDF1FA;--ink2:#D3DAEB;--muted:#9AA6C4;--line:#26314C;--pill:#1B2438;--accent:#4F73D8;--accent-ink:#FFFFFF}
 html[data-cw="ink"]  {--bg:#0E0E10;--surface:#16161A;--ink:#F5F2EC;--ink2:#DAD6CE;--muted:#9E9EA4;--line:#28282E;--pill:#1D1D22;--accent:#D8323F;--accent-ink:#FFFFFF}
 
 html,body{background:var(--bg)}
@@ -25,14 +34,14 @@ body{color:var(--ink);transition:background-color var(--ease),color var(--ease)}
   position:fixed;inset:0 0 auto 0;height:var(--head);z-index:60;
   display:grid;grid-template-columns:auto 1fr auto;align-items:center;
   gap:clamp(8px,2vw,24px);
-  padding-inline:clamp(12px,4vw,48px);
+  padding-inline:var(--gutter);
   background:var(--bg);color:var(--ink);
   transition:background-color var(--ease),border-color var(--ease),color var(--ease);
 }
 .hdr-brand{display:flex;align-items:center;gap:9px;min-width:0}
 .hdr-mark{display:block;width:30px;height:30px;flex:none;
   background:url(../img/brand-mark-160.png) center/contain no-repeat}
-html[data-cw="clay"] .hdr-mark,html[data-cw="teal"] .hdr-mark,html[data-cw="ink"] .hdr-mark{
+html[data-cw="clay"] .hdr-mark,html[data-cw="teal"] .hdr-mark,html[data-cw="ink"] .hdr-mark,html[data-cw="indigo"] .hdr-mark{
   background-image:url(../img/brand-mark-inverse-160.png)}
 .hdr-name{display:flex;flex-direction:column;line-height:1;min-width:0}
 .hdr-name b{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:14px;letter-spacing:.16em}
@@ -53,7 +62,7 @@ html[data-cw="clay"] .hdr-mark,html[data-cw="teal"] .hdr-mark,html[data-cw="ink"
 .hdr-bag em:empty,.hdr-bag em[data-zero="1"]{display:none}
 
 /* ---------- لوحة لون الموقع ---------- */
-.cwp{position:fixed;top:calc(var(--head) + 8px);inset-inline-end:clamp(12px,4vw,48px);z-index:61;
+.cwp{position:fixed;top:calc(var(--head) + 8px);inset-inline-end:var(--gutter);z-index:61;
   width:190px;padding:12px;border-radius:16px;background:var(--surface);color:var(--ink);
   border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.16)}
 .cwp[hidden]{display:none}
@@ -67,11 +76,11 @@ html[data-cw="clay"] .hdr-mark,html[data-cw="teal"] .hdr-mark,html[data-cw="ink"
 /* ---------- الفوتر ---------- */
 .ftr{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);margin-top:36px;
   transition:background-color var(--ease),border-color var(--ease)}
-.ftr-in{max-width:1100px;margin:0 auto;padding:34px clamp(16px,4vw,40px) 0;
+.ftr-in{max-width:var(--maxw);margin:0 auto;padding:34px var(--gutter) 0;
   display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px;align-items:start}
 .ftr-lockup{display:block;width:186px;height:auto;
   background:url(../img/brand-lockup-720.png) center/contain no-repeat;aspect-ratio:1308/443}
-html[data-cw="clay"] .ftr-lockup,html[data-cw="teal"] .ftr-lockup,html[data-cw="ink"] .ftr-lockup{
+html[data-cw="clay"] .ftr-lockup,html[data-cw="teal"] .ftr-lockup,html[data-cw="ink"] .ftr-lockup,html[data-cw="indigo"] .ftr-lockup{
   background-image:url(../img/brand-lockup-inverse-720.png)}
 .ftr-brand p{font-size:12px;line-height:1.75;color:var(--muted);margin-top:12px;max-width:34ch}
 .ftr h4{font-size:10.5px;font-weight:500;color:var(--muted);margin-bottom:10px}
@@ -80,7 +89,7 @@ html[data-cw="clay"] .ftr-lockup,html[data-cw="teal"] .ftr-lockup,html[data-cw="
 .ftr li a{color:inherit;opacity:.85}
 .ftr li a:hover{opacity:1}
 .ftr li.off{color:var(--muted);font-size:12px}
-.ftr-bar{max-width:1100px;margin:26px auto 0;padding:13px clamp(16px,4vw,40px) 18px;
+.ftr-bar{max-width:var(--maxw);margin:26px auto 0;padding:13px var(--gutter) 18px;
   border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;
   font-size:10.5px;color:var(--muted)}
 

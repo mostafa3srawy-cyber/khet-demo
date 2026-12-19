@@ -7,6 +7,7 @@
     { k: 'sand',  ar: 'رمل',    bg: '#F1E8DA', ac: '#A9703F' },
     { k: 'clay',  ar: 'طوبي',   bg: '#241C19', ac: '#D2664A' },
     { k: 'teal',  ar: 'تركواز', bg: '#10201F', ac: '#39BFA9' },
+    { k: 'indigo', ar: 'نيلي',  bg: '#12182B', ac: '#4F73D8' },
     { k: 'ink',   ar: 'أسود',   bg: '#0E0E10', ac: '#D8323F' }
   ];
   var BAGKEY = 'button-bag-v1';

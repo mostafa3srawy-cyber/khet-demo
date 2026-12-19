@@ -30,7 +30,7 @@
 :root.notr{transition:none}
 
 html,body{height:100%}
-body.stagebody{padding-top:var(--head);overflow-x:hidden;overflow-y:hidden;background:
+body.stagebody{padding-top:var(--head);overflow-x:hidden;overflow-y:auto;background:
     radial-gradient(64% 40% at 50% 2%, color-mix(in srgb, var(--glow) 26%, transparent), color-mix(in srgb, var(--glow) 0%, transparent) 72%),
     radial-gradient(70% 26% at 50% 58%, color-mix(in srgb, var(--glow) 34%, transparent), color-mix(in srgb, var(--glow) 0%, transparent) 76%),
     linear-gradient(180deg, var(--bgA) 0%, color-mix(in oklab, var(--bgA) 88%, var(--bgB)) 24%,
@@ -40,8 +40,8 @@ body.stagebody{padding-top:var(--head);overflow-x:hidden;overflow-y:hidden;backg
 
 /* ===== الخلفية ===== */
 .stage{position:relative;height:calc(100svh - var(--head));min-height:calc(100svh - var(--head));display:flex;justify-content:center;overflow:hidden;background:none}
-.si{position:relative;z-index:2;width:min(100%, calc(1440 * var(--u)));display:flex;flex-direction:column;
-  padding:calc(12 * var(--u)) max(16px, calc(16 * var(--u))) calc(14 * var(--u));row-gap:calc(5 * var(--u));min-height:0}
+.si{position:relative;z-index:2;width:min(100%, var(--maxw,calc(1440 * var(--u))));display:flex;flex-direction:column;
+  padding:calc(12 * var(--u)) max(var(--gutter,16px), calc(16 * var(--u))) calc(14 * var(--u));row-gap:calc(5 * var(--u));min-height:0}
 
 /* ===== فوق ===== */
 .sitop{display:flex;align-items:center;justify-content:space-between;flex:none;height:calc(28 * var(--u))}
@@ -158,11 +158,11 @@ body.stagebody{padding-top:var(--head);overflow-x:hidden;overflow-y:hidden;backg
 /* ===== واسع ===== */
 @media(min-width:820px) and (min-aspect-ratio:1/1){
   :root{--u:clamp(0.55px, min(100vw / 1440, (100svh - 56px) / 900), 1.6px)}
-  .si{padding:calc(26 * var(--u)) calc(56 * var(--u)) calc(30 * var(--u));row-gap:calc(6 * var(--u))}
+  .si{padding:calc(26 * var(--u)) var(--gutter,calc(56 * var(--u))) calc(30 * var(--u));row-gap:calc(6 * var(--u))}
   .sitop{height:calc(34 * var(--u))}
   /* بلوك المنتج على اليمين، فوق صورة الجزمة زي المرجع */
-  .siprod{position:absolute;top:calc(96 * var(--u));inset-inline-start:calc(56 * var(--u));align-self:auto;margin-top:0}
-  .sichips{position:absolute;top:calc(200 * var(--u));inset-inline-start:calc(56 * var(--u));width:calc(320 * var(--u));max-width:none;
+  .siprod{position:absolute;top:calc(96 * var(--u));inset-inline-start:var(--gutter,calc(56 * var(--u)));align-self:auto;margin-top:0}
+  .sichips{position:absolute;top:calc(200 * var(--u));inset-inline-start:var(--gutter,calc(56 * var(--u)));width:calc(320 * var(--u));max-width:none;
     gap:calc(7 * var(--u));align-self:auto}
   .sinhex{width:calc(64 * var(--u));height:calc(72 * var(--u))}
   .sinhex .mask{position:relative;z-index:1}

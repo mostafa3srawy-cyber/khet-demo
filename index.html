@@ -15,7 +15,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{font-family:'Almarai',Helvetica Neue,Helvetica,Arial,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:'Almarai',Helvetica Neue,Helvetica,Arial,system-ui,sans-serif;font-size:var(--fs-body,14px);line-height:var(--lh,1.65);color:var(--ink);background:var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* header */
@@ -29,8 +29,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* gallery */
 .view{position:fixed;inset:var(--head) 0 0 0;transition:opacity .45s,visibility .45s}
-#gallery h1{font-weight:400;font-size:28px;letter-spacing:0;padding:22px 20px 0}
-#gallery p.sub{font-size:11.5px;white-space:nowrap;color:var(--muted);padding:12px 20px 0}
+#gallery h1{font-weight:400;font-size:28px;letter-spacing:0;padding:22px max(var(--gutter,16px), calc((100% - var(--maxw,1100px))/2 + var(--gutter,16px))) 0}
+#gallery p.sub{font-size:11.5px;white-space:nowrap;color:var(--muted);padding:12px max(var(--gutter,16px), calc((100% - var(--maxw,1100px))/2 + var(--gutter,16px))) 0}
 #stage{position:absolute;left:0;right:0;top:130px;bottom:0;touch-action:pan-y;cursor:grab;overflow:hidden}
 #stage:active{cursor:grabbing}
 .fig{position:absolute;right:14px;bottom:44px;transform-origin:100% 100%;will-change:transform,filter,opacity;transition:none}
@@ -87,8 +87,8 @@ body.detail #gallery{opacity:0;visibility:hidden}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media (min-width:820px){
-  #gallery h1{padding:34px 48px 0;font-size:40px}
-  #gallery p.sub{padding:14px 48px 0;font-size:15px}
+  #gallery h1{padding:34px max(var(--gutter,16px), calc((100% - var(--maxw,1100px))/2 + var(--gutter,16px))) 0;font-size:40px}
+  #gallery p.sub{padding:14px max(var(--gutter,16px), calc((100% - var(--maxw,1100px))/2 + var(--gutter,16px))) 0;font-size:15px}
   .top{padding:0 48px}
   #stage{top:150px}
   .fig{bottom:34px;right:6%}
@@ -97,7 +97,7 @@ body.detail #gallery{opacity:0;visibility:hidden}
 }
 </style>
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
-<link rel="stylesheet" href="assets/css/chrome.css?v=2">
+<link rel="stylesheet" href="assets/css/chrome.css?v=3">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 </head>
 <body>
@@ -145,27 +145,27 @@ body.detail #gallery{opacity:0;visibility:hidden}
 <script>
 /* ---------- DATA ---------- */
 const LOOKS=[
- {name:"أسود على أسود", img:"assets/img/fig-1.webp",
+ {name:"أسود على أسود", cw:"ink", img:"assets/img/fig-1.webp?v=2",
   pieces:[["تيشيرت","تيشيرت قطن تقيل",null,"assets/img/p-tee-black.jpg"],
           ["بنطلون","بنطلون واسع",null,"assets/img/p-pants-black.jpg"],
           ["سنيكرز","سنيكرز جلد",null,"assets/img/p-sneaker-white.jpg"]]},
- {name:"تركواز", img:"assets/img/fig-2.webp",
+ {name:"تركواز", cw:"teal", img:"assets/img/fig-2.webp?v=2",
   pieces:[["تيشيرت","تيشيرت قطن تقيل",null,"assets/img/p-tee-white.jpg"],
           ["بنطلون","بنطلون واسع تركواز",null,"assets/img/p-pants-teal.jpg"],
           ["سنيكرز","سنيكرز جلد",null,"assets/img/p-sneaker-white.jpg"]]},
- {name:"جينز", img:"assets/img/fig-3.webp",
+ {name:"جينز", cw:"indigo", img:"assets/img/fig-3.webp?v=2",
   pieces:[["لونج سليف","لونج سليف ضيّق",null,"assets/img/p-top-black.jpg"],
           ["جينز","جينز واسع",null,"assets/img/p-jeans-blue.jpg"],
           ["سنيكرز","سنيكرز جلد",null,"assets/img/p-sneaker-white.jpg"]]},
- {name:"تركواز تاني", img:"assets/img/fig-5.webp",
+ {name:"تركواز تاني", cw:"sand", img:"assets/img/fig-5.webp?v=2",
   pieces:[["لونج سليف","لونج سليف ضيّق",null,"assets/img/p-top-black.jpg"],
           ["بنطلون","بنطلون واسع تركواز",null,"assets/img/p-pants-teal.jpg"],
           ["سنيكرز","سنيكرز جلد",null,"assets/img/p-sneaker-white.jpg"]]},
- {name:"أسود طويل", img:"assets/img/fig-6.webp",
+ {name:"أسود طويل", cw:"ink", img:"assets/img/fig-6.webp?v=2",
   pieces:[["لونج سليف","لونج سليف ضيّق",null,"assets/img/p-top-black.jpg"],
           ["بنطلون","بنطلون واسع",null,"assets/img/p-pants-black.jpg"],
           ["سنيكرز","سنيكرز جلد",null,"assets/img/p-sneaker-white.jpg"]]},
- {name:"الاتنين", img:"assets/img/fig-4.webp",
+ {name:"الاتنين", cw:"paper", img:"assets/img/fig-4.webp?v=2",
   pieces:[["لونج سليف","لونج سليف ضيّق",null,"assets/img/p-top-black.jpg"],
           ["تيشيرت","تيشيرت قطن تقيل",null,"assets/img/p-tee-black.jpg"],
           ["بنطلون","بنطلون واسع",null,"assets/img/p-pants-black.jpg"]]}
@@ -175,7 +175,7 @@ const PINSETS=[[[.50,.33],[.50,.59],[.48,.945]],[[.50,.33],[.50,.59],[.48,.945]]
 
 /* ---------- state ---------- */
 const N=LOOKS.length;
-let pos=0, target=0, bag=0, open=-1, activePin=-1;
+let pos=0, target=0, bag=0, open=-1, activePin=-1, lastCw=-1;
 const $=s=>document.querySelector(s);
 const stage=$("#stage"), prog=$("#prog");
 
@@ -217,6 +217,8 @@ function render(){
   });
   const cur=((Math.round(pos)%N)+N)%N;
   [...prog.children].forEach((b,i)=>b.classList.toggle("on",i===cur));
+  if(lastCw<0)lastCw=cur;
+  else if(cur!==lastCw){lastCw=cur;if(window.BTN&&LOOKS[cur].cw)BTN.setCw(LOOKS[cur].cw)}
 }
 function loop(){ pos+=(target-pos)*.14; if(Math.abs(target-pos)<.001)pos=target; render(); requestAnimationFrame(loop)}
 loop();
@@ -278,6 +280,6 @@ function addToBag(n,label){bag+=n;$("#count").textContent=bag;toast("اتضاف:
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),1800)}
 addEventListener("resize",()=>{if(open>=0)layoutDetail()});
 </script>
-<script src="assets/js/chrome.js?v=1"></script>
+<script src="assets/js/chrome.js?v=2"></script>
 </body>
 </html>
