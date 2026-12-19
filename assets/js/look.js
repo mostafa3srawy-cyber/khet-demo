@@ -231,7 +231,8 @@
     var layer = layers[cur];
     var im = curImg();
     if (!layer || !im) return;
-    var dir = (k > (st.lastK == null ? k : st.lastK)) ? 1 : -1;
+    /* الاتجاه بيتبع ترتيب شريط الألوان: رايح = لفة ناحية، راجع = العكس */
+    var dir = (k >= (st.lastK == null ? -1 : st.lastK)) ? 1 : -1;
     st.lastK = k;
     im.getAnimations().forEach(function (a) { a.cancel(); });
     im.style.transform = ''; im.style.opacity = '';
@@ -247,15 +248,15 @@
       'width:' + ir.width + 'px;height:' + ir.height + 'px';
     layer.appendChild(old);
     old.animate([{ transform: 'none', opacity: 1 },
-      { transform: 'translateX(' + (-dir * 34) + '%) rotate(' + (-dir * 7) + 'deg)', opacity: 0 }],
-      { duration: 476, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
+      { transform: 'translateX(' + (-dir * 34) + '%) rotate(' + (-dir * 16) + 'deg)', opacity: 0 }],
+      { duration: 476, easing: 'cubic-bezier(.45,0,.35,1)', fill: 'forwards' });
     setTimeout(function () { if (old.parentNode) old.remove(); }, 980);
 
     im.src = v.img;
-    im.animate([{ transform: 'translateX(' + (dir * 30) + '%) rotate(' + (dir * 6) + 'deg)', opacity: 0 },
-      { opacity: 1, offset: .3 },
+    im.animate([{ transform: 'translateX(' + (dir * 30) + '%) rotate(' + (dir * 14) + 'deg)', opacity: 0 },
+      { opacity: 1, offset: .35 },
       { transform: 'none', opacity: 1 }],
-      { duration: 1148, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+      { duration: 1148, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'backwards' });
   }
   /* نبض الظل مع كل تبديل لون — زي صفحة السنيكرز */
   function pulseShadow(im) {
@@ -305,7 +306,12 @@
     io.observe(target);
   }
 
-  function pickVar(k) { applyVar(k); }
+  function pickVar(k) {
+    var st = stages[cur];
+    /* نفس اللون المختار: مفيش لفة تانية */
+    if (st && st.lastK != null && k === st.vcur) return;
+    applyVar(k);
+  }
 
   /* ---------- الثيم ---------- */
   /* --u ممكن تكون clamp، فبنقيسها بالبكسل مرة واحدة */

@@ -155,15 +155,15 @@
     /* الجزمة القديمة بتلف وتخرج، والجديدة بتبدأ تدخل قبل ما القديمة تخلص
        عشان الشاشة ما تفضلش فاضية في النص */
     old.animate([{ transform: 'none', opacity: 1 },
-      { transform: 'translateX(' + (-dir * 34) + '%) rotate(' + (-dir * 7) + 'deg)', opacity: 0 }],
-      { duration: 476, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
+      { transform: 'translateX(' + (-dir * 34) + '%) rotate(' + (-dir * 16) + 'deg)', opacity: 0 }],
+      { duration: 476, easing: 'cubic-bezier(.45,0,.35,1)', fill: 'forwards' });
     setTimeout(function () {
       old.classList.remove('on');
       old.getAnimations().forEach(function (a) { a.cancel(); });
       nw.classList.add('on');
-      nw.animate([{ transform: 'translateX(' + (dir * 30) + '%) rotate(' + (dir * 6) + 'deg)', opacity: 0 },
-        { opacity: 1, offset: .3 },
-        { transform: 'none', opacity: 1 }], { duration: 1148, easing: 'cubic-bezier(.22,1,.36,1)' })
+      nw.animate([{ transform: 'translateX(' + (dir * 30) + '%) rotate(' + (dir * 14) + 'deg)', opacity: 0 },
+        { opacity: 1, offset: .35 },
+        { transform: 'none', opacity: 1 }], { duration: 1148, easing: 'cubic-bezier(.4,0,.3,1)' })
         .finished.then(done);
     }, 238);
   }
