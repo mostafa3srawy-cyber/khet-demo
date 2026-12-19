@@ -36,7 +36,7 @@ body.lookbody{padding-top:0;background:var(--bg);color:var(--ink)}
 .lhero{position:relative;flex:1 1 auto;min-height:calc(180 * var(--u));overflow:hidden;touch-action:pan-y}
 .lspot{position:absolute;inset:-6% -10%;pointer-events:none;
   background:radial-gradient(closest-side at 50% 50%, rgba(255,255,255,.20), rgba(255,255,255,.06) 55%, transparent 74%)}
-.lghost{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);display:flex;width:max-content;
+.lghost{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);display:flex;width:max-content;direction:ltr;
   white-space:nowrap;font-weight:800;letter-spacing:-.045em;line-height:.92;direction:ltr;
   color:var(--ink);opacity:.085;pointer-events:none;user-select:none}
 .lghost .w{display:flex;overflow:hidden;padding:0 .02em .1em;margin-bottom:-.1em}

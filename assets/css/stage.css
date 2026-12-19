@@ -23,9 +23,10 @@
 :root{
   --u:clamp(0.62px, min(100vw / 430, (100svh - 56px) / 860), 1.5px);
   --ease:1.55s cubic-bezier(.45,0,.25,1);
+  --easeText:0.42s cubic-bezier(.45,0,.25,1) 0.4s;
   transition:--bgA var(--ease),--bgB var(--ease),--bgDeep var(--ease),--glow var(--ease),
-    --ink var(--ease),--sub var(--ease),--esp var(--ease),--gold var(--ease),--tip var(--ease),
-    --pale var(--ease),--sh var(--ease),--disc var(--ease),--keyInk var(--ease),--hexS var(--ease);
+    --ink var(--easeText),--sub var(--easeText),--esp var(--ease),--gold var(--ease),--tip var(--ease),
+    --pale var(--ease),--sh var(--ease),--disc var(--ease),--keyInk var(--easeText),--hexS var(--easeText);
 }
 :root.notr{transition:none}
 
@@ -80,7 +81,7 @@ body.stagebody{padding-top:var(--head);overflow-x:hidden;overflow-y:auto;backgro
 
 /* ===== الجزمة + الاسم الكبير ===== */
 .sihero{position:relative;flex:1 1 auto;min-height:calc(170 * var(--u));margin:calc(2 * var(--u)) 0;overflow:hidden}
-.sighost{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);display:flex;white-space:nowrap;
+.sighost{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);display:flex;white-space:nowrap;direction:ltr;
   font-weight:800;letter-spacing:-.045em;line-height:.92;color:var(--pale);direction:ltr;pointer-events:none;user-select:none;opacity:.16}
 .sighost .w{display:flex;overflow:hidden;padding:0 .02em .1em;margin-bottom:-.1em}
 .sighost .ch{display:inline-block}
