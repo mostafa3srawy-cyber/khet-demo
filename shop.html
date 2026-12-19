@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="favicon-180.png">
 <link rel="stylesheet" href="assets/css/pages.css?v=9">
-<link rel="stylesheet" href="assets/css/chrome.css?v=5">
+<link rel="stylesheet" href="assets/css/chrome.css?v=6">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/splash.css?v=1">
 </head>
@@ -104,7 +104,7 @@ if (!RM && window.IntersectionObserver) {
       if (!e.isIntersecting) return;
       var el = e.target, k = +el.dataset.k || 0;
       el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 600, delay: (k % 4) * 45, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+        { duration: 840, delay: (k % 4) * 63, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
       cardIO.unobserve(el);
     });
   }, { threshold: .15 });

@@ -160,7 +160,6 @@
     }
     cur = -1; curCw = '';
     attachSwipe(heroEl); attachSwipe(rail);
-    buildGhost(stages[0].latin);
     setCw(stages[0].cw);
     setActive(0);
     story.style.height = (N * (stick.offsetHeight || 1)) + 'px';
@@ -249,14 +248,14 @@
     layer.appendChild(old);
     old.animate([{ transform: 'none', opacity: 1 },
       { transform: 'translateX(' + (-dir * 34) + '%) rotate(' + (-dir * 7) + 'deg)', opacity: 0 }],
-      { duration: 340, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
-    setTimeout(function () { if (old.parentNode) old.remove(); }, 700);
+      { duration: 476, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
+    setTimeout(function () { if (old.parentNode) old.remove(); }, 980);
 
     im.src = v.img;
     im.animate([{ transform: 'translateX(' + (dir * 30) + '%) rotate(' + (dir * 6) + 'deg)', opacity: 0 },
       { opacity: 1, offset: .3 },
       { transform: 'none', opacity: 1 }],
-      { duration: 820, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+      { duration: 1148, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
   }
   /* نبض الظل مع كل تبديل لون — زي صفحة السنيكرز */
   function pulseShadow(im) {
@@ -265,38 +264,45 @@
       { filter: 'drop-shadow(0 14px 18px rgba(0,0,0,.30))' },
       { filter: 'drop-shadow(0 34px 34px rgba(0,0,0,.55))' },
       { filter: 'drop-shadow(0 14px 18px rgba(0,0,0,.30))' }
-    ], { duration: 1100, easing: 'ease-in-out' });
+    ], { duration: 1540, easing: 'ease-in-out' });
   }
 
   /* دخول القطعة مرة واحدة أول ما القسم يبان: طلعة بأوفرشوت */
   var entered = false;
   function entrance() {
     if (entered || RM) { entered = true; return; }
-    entered = true;
     var im = curImg();
-    if (im && im.animate) {
+    if (!im) { requestAnimationFrame(entrance); return; }
+    entered = true;
+    if (im.animate) {
       im.animate([
         { opacity: 0, transform: 'translateY(-14%) scale(.94) rotate(-4deg)' },
         { opacity: 1, offset: .35 },
         { transform: 'translateY(1.2%) scale(1.005) rotate(.4deg)', offset: .72 },
         { opacity: 1, transform: 'translateY(0) scale(1) rotate(0deg)' }
-      ], { duration: 1500, delay: 380, easing: 'cubic-bezier(.33,1,.68,1)', fill: 'backwards' });
+      ], { duration: 2100, delay: 532, easing: 'cubic-bezier(.33,1,.68,1)', fill: 'backwards' });
     }
     if (ghost) {
       [].slice.call(ghost.querySelectorAll('.ch')).forEach(function (c, k) {
+        c.getAnimations().forEach(function (a) { a.cancel(); });
         c.animate([{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }],
-          { duration: 1000, delay: 120 + k * 45, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+          { duration: 1400, delay: 168 + k * 63, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
       });
     }
   }
   function watchEntrance() {
-    if (!story || !window.IntersectionObserver) { entrance(); return; }
+    var target = stick || story;
+    if (!target || !window.IntersectionObserver) { entrance(); return; }
+    /* لو المسرح ظاهر أصلًا أول ما الصفحة تفتح، الدخول يبدأ فورًا */
+    var r = target.getBoundingClientRect(), vh = window.innerHeight || 1;
+    var vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+    if (vis / Math.max(1, r.height) >= .35) { entrance(); return; }
     var io = new IntersectionObserver(function (es) {
       for (var i = 0; i < es.length; i++) {
         if (es[i].isIntersecting) { entrance(); io.disconnect(); break; }
       }
     }, { threshold: .35 });
-    io.observe(story);
+    io.observe(target);
   }
 
   function pickVar(k) { applyVar(k); }
@@ -379,14 +385,14 @@
     if (!old.length) { buildGhost(txt); return; }
     var anims = old.map(function (c, k) {
       return c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(110%)' }],
-        { duration: 300, delay: k * 14, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+        { duration: 420, delay: k * 20, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
     });
     Promise.all(anims.map(function (a) { return a.finished.catch(function () {}); })).then(function () {
       if (tok !== gTok) return;
       buildGhost(txt);
       [].slice.call(ghost.querySelectorAll('.ch')).forEach(function (c, k) {
         c.animate([{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }],
-          { duration: 1000, delay: k * 40, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+          { duration: 1400, delay: k * 56, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
       });
     });
   }

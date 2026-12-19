@@ -22,7 +22,7 @@
 
 :root{
   --u:clamp(0.62px, min(100vw / 430, (100svh - 56px) / 860), 1.5px);
-  --ease:1.05s cubic-bezier(.45,0,.25,1);
+  --ease:1.55s cubic-bezier(.45,0,.25,1);
   transition:--bgA var(--ease),--bgB var(--ease),--bgDeep var(--ease),--glow var(--ease),
     --ink var(--ease),--sub var(--ease),--esp var(--ease),--gold var(--ease),--tip var(--ease),
     --pale var(--ease),--sh var(--ease),--disc var(--ease),--keyInk var(--ease),--hexS var(--ease);
