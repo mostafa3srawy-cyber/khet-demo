@@ -354,12 +354,13 @@
   function setCw(name) {
     if (!name || name === curCw) return;
     curCw = name;
-    if (!EMBED) { root.setAttribute('data-cw', name); return; }
-    var sec = $('story'); if (!sec) return;
-    var pal = paletteOf(name);
-    for (var i = 0; i < PAL.length; i++) if (pal[PAL[i]]) sec.style.setProperty(PAL[i], pal[PAL[i]]);
-    sec.setAttribute('data-pal', name);
-    syncPageCw();
+    /* باليت واحد على الصفحة كلها: المتغيرات بتتغيّر على html بس،
+       فكل عنصر (المسرح والهيدر والفوتر) بيتحرّك في نفس الحركة */
+    var sec = $('story');
+    if (sec) sec.setAttribute('data-pal', name);
+    /* على الصفحة اللي فيها القسم مدمج، لون الصفحة بيتغيّر بس والقسم في الشاشة */
+    if (EMBED) { syncPageCw(); return; }
+    root.setAttribute('data-cw', name);
   }
 
   /* ---------- الكلمة الكبيرة ورا القطعة ---------- */
