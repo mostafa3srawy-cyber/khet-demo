@@ -7,8 +7,8 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="favicon-180.png">
-<link rel="stylesheet" href="assets/css/pages.css?v=12">
-<link rel="stylesheet" href="assets/css/chrome.css?v=9">
+<link rel="stylesheet" href="assets/css/pages.css?v=13">
+<link rel="stylesheet" href="assets/css/chrome.css?v=10">
 <script>try{var c=localStorage.getItem("button-cw");if(c)document.documentElement.setAttribute("data-cw",c)}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/splash.css?v=1">
 </head>
@@ -26,7 +26,7 @@
   </nav>
   <div class="hdr-acts">
     <button class="hdr-cw" id="cwBtn" type="button" aria-expanded="false" aria-controls="cwPanel" aria-label="غيّر لون الموقع"><span class="cw-dot"></span></button>
-    <a class="hdr-bag" href="bag.html" aria-label="السلة"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><em id="count">٠</em></a>
+    <a class="hdr-bag" href="bag.html" aria-label="السلة"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h18l-1 16H4L3 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg><em id="count">0</em></a>
   </div>
 </header>
 <div class="cwp" id="cwPanel" hidden>
@@ -36,19 +36,13 @@
 <main>
 
 <div class="wrap">
-  <div class="ph"><small>الطلب</small><h1>السلة</h1><p>راجع القطع، وبعدين ابعت الطلب على واتساب.</p></div>
+  <div class="ph"><small>الطلب</small><h1>السلة</h1><p>راجع القطع، وبعدين كمّل بيانات التوصيل والدفع عند الاستلام.</p></div>
   <div class="pdp" style="grid-template-columns:1fr">
     <div><div id="list"></div></div>
     <div>
       <div class="sum" id="sum"></div>
-      <form id="order" hidden>
-        <div class="fld"><label>الاسم</label><input name="name" required></div>
-        <div class="fld"><label>الموبايل</label><input name="phone" inputmode="tel" required></div>
-        <div class="fld"><label>العنوان بالتفصيل</label><textarea name="address" required></textarea></div>
-        <div class="fld"><label>ملاحظات (اختياري)</label><input name="notes"></div>
-        <div class="note">الطلب بيتبعت على واتساب. <b>الرقم هيتضاف قريب</b>، عشان كده التأكيد مقفول دلوقتي. بياناتك مش بتتخزن على السايت.</div>
-        <button class="btn" id="confirm" type="submit" disabled>تأكيد الطلب</button>
-      </form>
+      <a class="btn" id="go" href="checkout.html" style="margin-top:14px" hidden>إتمام الطلب</a>
+      <p class="note" id="bagnote" hidden>الدفع عند الاستلام. بتكتب اسمك وعنوانك ورقمك في الصفحة اللي بعدها، والشحن بيتأكد معاك على التليفون قبل ما الشحنة تطلع.</p>
     </div>
   </div>
 </div>
@@ -74,7 +68,17 @@
       <ul>
         <li class="off">الطلب على واتساب — الرقم هيتضاف قريب</li>
         <li>الأسعار بالجنيه المصري</li>
-        <li>الشحن لكل المحافظات</li>
+        <li><a href="shipping.html">الشحن لكل المحافظات</a></li>
+        <li>الدفع عند الاستلام</li>
+      </ul>
+    </div>
+    <div class="ftr-col">
+      <h4>مساعدة</h4>
+      <ul>
+        <li><a href="shipping.html">الشحن والتوصيل</a></li>
+        <li><a href="returns.html">الاستبدال والاسترجاع</a></li>
+        <li><a href="privacy.html">الخصوصية</a></li>
+        <li><a href="contact.html">تواصل معانا</a></li>
       </ul>
     </div>
   </div>
@@ -94,9 +98,9 @@ bagPaint();
 
 function paintBag(){
  var b=bagGet(),list=document.getElementById('list'),sum=document.getElementById('sum');
- var f=document.getElementById('order');
- if(!b.length){list.innerHTML='<div class="empty">السلة فاضية لسه.<br><a href="shop.html" style="border-bottom:1px solid currentColor">اتفرج على القطع</a></div>';sum.innerHTML='';if(f)f.hidden=true;return}
- if(f)f.hidden=false;
+ var go=document.getElementById('go'),bn=document.getElementById('bagnote');
+ if(!b.length){list.innerHTML='<div class="empty">السلة فاضية لسه.<br><a href="shop.html" style="border-bottom:1px solid currentColor">اتفرج على القطع</a></div>';sum.innerHTML='';if(go)go.hidden=true;if(bn)bn.hidden=true;return}
+ if(go)go.hidden=false;if(bn)bn.hidden=false;
  list.innerHTML=b.map(function(l,i){var p=prod(l.id);if(!p)return '';
   return '<div class="cart"><img'+(p.cat==='shoes'?' class="shoe"':'')+' src="'+p.images[0]+'" alt=""><div class="ci"><b>'+p.name+'</b><small>'+p.colour+(l.size?' · مقاس '+l.size:'')+'</small>'+
   '<div class="qty"><button data-q="-1" data-i="'+i+'">–</button><span>'+l.qty+'</span><button data-q="1" data-i="'+i+'">+</button></div></div>'+

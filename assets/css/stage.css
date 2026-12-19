@@ -202,7 +202,10 @@ svg.hx{width:32px;height:36px}
 
 @media(max-width:559px){
   .siack i{display:none}
-  .siack{font-size:max(11.5px, calc(12 * var(--u)))}
+  .siack{font-size:max(13.5px, calc(13 * var(--u)))}
+  .siarw{width:max(40px, calc(42 * var(--u)));height:max(40px, calc(42 * var(--u)))}
+  .siarw svg{width:42%;height:42%}
+  .siadd{height:max(42px, calc(42 * var(--u)));font-size:max(13px, calc(13 * var(--u)))}
   .siack+.siack{position:relative}
   .siack+.siack::before{content:'·';position:absolute;inset-inline-start:calc(-9 * var(--u));color:var(--ink);opacity:.55}
 }

@@ -141,3 +141,53 @@ main{padding-top:var(--head)}
 
 /* الديسكتوب: كلمة اللون مش فوق الصورة */
 @media(min-width:1100px){.pc .im .pcw{display:none}}
+
+/* ===== v33: إتمام الطلب، التأكيد، السياسات، التواصل ===== */
+.ck{display:grid;gap:20px;padding:18px 0 44px}
+@media(min-width:900px){.ck{grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+  .ck .side{position:sticky;top:calc(var(--head) + 22px)}}
+@media(max-width:899px){.ck .side{order:-1}}
+.ck .grp{border:1px solid var(--line);border-radius:16px;padding:16px 16px 18px;margin-bottom:14px;background:var(--surface)}
+.ck .grp>h2{font-size:11.5px;font-weight:500;color:var(--muted);margin-bottom:2px}
+.fld select{width:100%;border:1px solid var(--line);padding:13px 12px;font-size:14px;font-family:inherit;background:var(--surface);border-radius:10px;min-height:50px;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5l5-5' fill='none' stroke='%23111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position:left 14px center;background-repeat:no-repeat;background-size:12px 8px;padding-left:40px}
+.fld select:focus{outline:none;border-color:var(--ink)}
+.fld .err{display:none;font-size:11.5px;color:#B3131F;margin-top:5px}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#B3131F}
+.fld.bad .err{display:block}
+.opt{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:12px;padding:13px 12px;margin-top:10px}
+.opt input{accent-color:#111;margin-top:3px;width:16px;height:16px;flex:none}
+.opt b{display:block;font-weight:500;font-size:13.5px}
+.opt i{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px}
+.opt.on{border-color:var(--ink)}
+#ckitems{margin-top:14px}
+#ckitems .cart{border-bottom:1px solid var(--line)}
+#ckitems .cart:first-child{padding-top:0}
+.ck .btn{margin-top:4px}
+.ck .btn.ghost{margin-top:14px}
+/* صفحة التأكيد */
+.okwrap{max-width:620px;margin:0 auto;padding:34px 0 56px;text-align:center}
+.okmark{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-size:24px;margin:0 auto 16px}
+.okh{font-weight:400;font-size:26px;line-height:1.25}
+.okp{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.8}
+.okno{font-size:20px;font-weight:700;letter-spacing:.02em;margin-top:6px;direction:ltr}
+.oks{text-align:right;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:22px}
+.oks .cart:last-of-type{border-bottom:0}
+.okaddr{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:grid;gap:4px;font-size:12.5px;color:var(--ink2)}
+.okaddr b{font-size:11.5px;color:var(--muted);font-weight:500;margin-bottom:2px}
+.oklinks{display:flex;justify-content:center;gap:18px;margin-top:20px;font-size:12.5px;color:var(--muted)}
+.oklinks a{border-bottom:1px solid var(--line);padding-bottom:1px}
+.okpre{white-space:pre-wrap;font-size:12.5px;line-height:1.85;background:var(--pill);border-radius:10px;padding:12px;margin-top:10px;text-align:right;max-height:220px;overflow:auto}
+/* السياسات */
+.prose{max-width:70ch;padding:10px 0 48px}
+.prose h2{font-size:16px;font-weight:500;margin:26px 0 8px}
+.prose p{font-size:13.5px;line-height:1.9;color:var(--ink2)}
+.prose ul{list-style:none;padding:0;margin:8px 0}
+.prose li{font-size:13.5px;line-height:1.9;color:var(--ink2);margin-bottom:4px;position:relative;padding-inline-start:16px}
+.prose li::before{content:"•";position:absolute;inset-inline-start:0;top:0;color:var(--muted)}
+.prose .upd{font-size:11.5px;color:var(--muted);margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+@media(min-width:900px){.prose h2{font-size:18px}.prose p,.prose li{font-size:14.5px}}
+/* فوتر: عمود رابع */
+@media(max-width:860px){.ftr-in{grid-template-columns:1fr 1fr}}
